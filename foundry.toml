@@ -1,0 +1,21 @@
+[profile.default]
+src = "contracts"
+out = "out-contracts"
+test = "test"
+script = "script"
+libs = ["node_modules"]
+solc = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"]
+
+[fuzz]
+runs = 1024
+
+[invariant]
+runs = 256
+depth = 64
+
+[fmt]
+line_length = 105

@@ -17,3 +17,13 @@ Read MASTER-BUILD.md, PRODUCT.md, BUILD-STATUS.md, DECISIONS.md and this file. C
 - Use the installed Creative Studio references and relevant design, branding, motion and QA skills before and during frontend work. Verify actual desktop, tablet and mobile screenshots and respect reduced motion.
 - Run `node --test tests/*.test.mjs` for the reference model once present, `forge test` for contracts and project scripts for frontend checks once defined. Update TEST-EVIDENCE.md with actual commands and results.
 - Commit verified milestones and push normally if the configured permissions allow it. The official submission requires the user's explicit authorization.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
