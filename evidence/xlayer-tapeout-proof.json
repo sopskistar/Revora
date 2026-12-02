@@ -1,0 +1,40 @@
+{
+  "network": "X Layer mainnet",
+  "chainId": 196,
+  "block": 77482567,
+  "blockHash": "0x6198a635defc78a725e64a8ba14b4b1492c84deb13440a75fb7800a040d4d40a",
+  "blockTimestampUnix": 1796251603,
+  "factory": "0x1f09DAeFA827f02CBb40967cc91b259763760761",
+  "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "factoryRegistered": true,
+  "circuitId": 1,
+  "circuitInfo": {
+    "inputs": 2,
+    "outputs": 1,
+    "stateBits": 0,
+    "gates": 2
+  },
+  "beacon": "0xf70d1ed4f62CF3780157B0b421b7E2F45bD0991C",
+  "beaconImplementation": "0x977f217887e085d298cb3819cdad5a0ee35f29b2",
+  "netlist": "0x0000000300000200000004000004",
+  "vectors": [
+    {
+      "input": "0x00",
+      "output": "0x00"
+    },
+    {
+      "input": "0x01",
+      "output": "0x00"
+    },
+    {
+      "input": "0x02",
+      "output": "0x00"
+    },
+    {
+      "input": "0x03",
+      "output": "0x01"
+    }
+  ],
+  "evalTransactionGasEstimate": 51183,
+  "evidenceType": "read-only RPC calls pinned to an X Layer mainnet block"
+}
