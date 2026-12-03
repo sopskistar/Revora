@@ -1,0 +1,54 @@
+[
+  {
+    "seconds": 22,
+    "heading": "The sale closes. The liability stays.",
+    "subheading": "A marketplace shares a $100 payment among four independent earners.",
+    "caption": ["A digital marketplace makes a hundred dollar sale. The merchant, affiliate, creator, and marketplace all earn a share.", "Then the buyer asks for a refund. Some of the money has already been withdrawn. Who covers the shortfall?"]
+  },
+  {
+    "seconds": 19,
+    "heading": "Revenue flows both ways.",
+    "subheading": "Commit the refund cap before the buyer pays.",
+    "caption": ["Revora keeps a reserve inside the order. On a hundred dollar sale with forty dollars protected, sixty dollars can move to the four participants.", "An entitlement separates what participants earned from the amount they can safely withdraw."]
+  },
+  {
+    "seconds": 21,
+    "heading": "Set the split before checkout.",
+    "subheading": "A fixed cap and deadline give the buyer clear terms.",
+    "capture": "agreement-desktop.png",
+    "caption": ["The merchant names the buyer and four wallets, then commits their revenue percentages and refund terms.", "The agreement builder previews the reserve immediately. The published checkout link lets the buyer verify the terms before paying."]
+  },
+  {
+    "seconds": 22,
+    "heading": "A protected withdrawal limit.",
+    "subheading": "43 requested. 42 available. 40 stays reserved.",
+    "capture": "unsafe-withdrawal-desktop.png",
+    "caption": ["The buyer funds the order with a demonstration token. The merchant has earned seventy units, with forty two available under the agreed reserve.", "A quote for forty three is rejected. The inspector shows the requested amount, the participant limit, and the remaining obligation."]
+  },
+  {
+    "seconds": 22,
+    "heading": "A 20-unit refund changes the ledger.",
+    "subheading": "Adjusted shares are 56 / 12 / 8 / 4.",
+    "capture": "inspector-desktop.png",
+    "caption": ["The buyer requests twenty units. The merchant authorizes the refund and the vault pays the buyer in one transaction.", "The adjusted allocations become fifty six, twelve, eight, and four. Twenty units remain protected, and each original safe limit remains available."]
+  },
+  {
+    "seconds": 22,
+    "heading": "Every unit has a destination.",
+    "subheading": "100 paid = 40 refunded + 60 withdrawn + 0 remaining.",
+    "capture": "inspector-final-desktop.png",
+    "caption": ["Four participants withdraw sixty units in total. The merchant can still return the remaining twenty to the buyer because it stayed in the vault.", "With protection closed and the balance zero, the order is finalized. Its payment, refunds, withdrawals, and vault balance reconcile."]
+  },
+  {
+    "seconds": 22,
+    "heading": "TapeOut evaluates the withdrawal.",
+    "subheading": "Cerebr circuit #1, verified on X Layer mainnet.",
+    "caption": ["The vault derives two bits from current order state. One checks the participant limit. The other checks the refund reserve.", "Cerebr circuit one combines them. Two independent X Layer endpoints reproduced all four outputs. Solidity independently enforces the same financial limits."]
+  },
+  {
+    "seconds": 22,
+    "heading": "Share the refund responsibility.",
+    "subheading": "For digital-product marketplaces and affiliate platforms.",
+    "caption": ["Digital asset stores and course marketplaces could use Revora to reduce manual commission recovery and reconcile partial refunds.", "The proposed model is a settlement fee or an API subscription. Operators can verify each payment and refund using the same order record."]
+  }
+]

@@ -1,0 +1,42 @@
+# Revora submission package
+
+**Revenue flows both ways.** Share the revenue. Share the refund responsibility.
+
+## Short description
+
+Revora protects capped refunds when a digital-product sale pays multiple earners. An order vault reserves the committed refund amount and lets each participant withdraw only the portion that leaves coverage intact. TapeOut evaluates the withdrawal guard on X Layer.
+
+## Detailed description
+
+Digital marketplaces often pay merchants, affiliates and creators from one sale. A later refund can fall to the platform if recipients already withdrew. Stripe Connect, Adyen and affiliate platforms provide allocation, reversal and negative-balance tools. Revora's approach commits an order-level reserve up front so the marketplace can verify that the promised amount is still available without recovering past payouts.
+
+The initial customer is a digital asset, course or creator marketplace with at least two independent earners per order. A buyer funds a committed agreement. The vault preserves the refund cap, updates proportional entitlements after a refund and lets participants withdraw their safe amounts. The merchant approves refunds. Buyers receive a receipt with the original terms and the entire settlement history.
+
+A 100 rUSD payment with a 40-unit cap leaves 60 available. A proposed 43-unit merchant withdrawal is rejected because the merchant can safely take 42. A 20-unit refund reduces the four adjusted entitlements to 56, 12, 8 and 4. After all 60 available units are withdrawn, the remaining 20 can still refund the buyer. The order ends at 100 = 40 + 60 + 0.
+
+## Ecosystem and evidence
+
+- [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
+- [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
+- [Mainnet read-only proof](evidence/xlayer-tapeout-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault, asset and live demonstration receipts are pending the dedicated signer. The fork uses real upstream code and unbacked demo rUSD.
+- [Settlement inspector screenshots](evidence/screenshots/) and [demo storyboard](video/STORYBOARD.md).
+
+```mermaid
+flowchart LR
+  M[Merchant commits terms] --> V[Revora vault]
+  B[Buyer funds order] --> V
+  V --> R[Protected refund reserve]
+  V --> P[Withdrawable participant earnings]
+  V --> T[TapeOut circuit 1 on X Layer]
+  T --> V
+  R --> A[Merchant authorizes eligible refund]
+  A --> B
+```
+
+## Commercial model
+
+Reach marketplace operators and developers directly and through creator-commerce communities. Pilot a small digital-product cohort and measure reconciliation time, rejected or unrecoverable commission reversals, participant payout time and checkout completion. Charge a proposed percentage settlement fee or a developer subscription if those outcomes justify the switching cost. Buyers would continue using Revora if they can verify coverage and accounting per order, and participants can rely on the same availability rules. These are hypotheses and MVP transactions collect no fees.
+
+## Scope and readiness
+
+Revora focuses on digital-product settlement. It excludes a full marketplace, fiat rails, lending, cross-chain transfers and dispute arbitration. It is tested on an X Layer fork and has live TapeOut read-only proof. Mainnet vault deployment and live transaction verification remain necessary for submission readiness. The official submission form is login-gated in the unauthenticated check. [Competition requirements](HACKATHON-REQUIREMENTS.md)

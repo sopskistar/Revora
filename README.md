@@ -1,2 +1,52 @@
 # Revora
-Programmable refund-aware revenue settlement infrastructure powered by TapeOut and X Layer. Protect customer refunds, distribute revenue fairly, and prevent underfunded refund obligations.
+
+**Revenue flows both ways.**
+
+Revora is reserve-backed revenue settlement for digital-product marketplaces. A merchant commits the revenue split and refund cap before the buyer pays. The vault keeps the protected amount available and pays out participant earnings within that limit.
+
+[Public site](https://revora-six-sand.vercel.app/) · [Developer guide](https://revora-six-sand.vercel.app/developers/) · [Deployment](DEPLOYMENT.md) · [Submission package](HACKATHON-SUBMISSION.md)
+
+![Revora settlement example](evidence/screenshots/landing-desktop.png)
+
+## One sale, four participants
+
+A 100-unit payment earns the merchant 70, the affiliate 15, the creator 10 and the marketplace 5. With a 40-unit cap, they can initially withdraw 42, 9, 6 and 3. After a 20-unit refund, their adjusted entitlements become 56, 12, 8 and 4. The remaining 20-unit refund obligation stays covered. Revora protects the funds for a committed refund. The merchant still approves the request.
+
+## What has been verified
+
+The browser workflow on a pinned X Layer fork created and funded an order, evaluated the unsafe 43-unit withdrawal, paid a 20-unit partial refund, exercised four valid withdrawals, refunded the rest of the cap and finalized. The independent local deployment script reproduced the same reconciliation. The public site currently has no mainnet vault configured. [Test evidence](TEST-EVIDENCE.md)
+
+The unbacked rUSD demo asset has no redemption value.
+
+## TapeOut on X Layer
+
+The vault derives two bits from current state and asks Cerebr circuit **#1** whether both hold. The caller must be within their entitlement, and the remaining vault balance must cover the refund reserve. Solidity independently enforces the limits and requires the processor to agree.
+
+- Network: X Layer mainnet (196), pinned proof block 77,482,567.
+- Processor: [`0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF`](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF).
+- All four outputs were independently reproduced through two official RPC endpoints. The fork vault also evaluated the genuine processor during settlement. [Proof and reproduction](TAPEOUT-INTEGRATION.md)
+
+## Run locally
+
+Install Node.js 22 or newer, Foundry and Chromium via Playwright. The website is a static Next.js app. Financial settlement state comes from the contract.
+
+```sh
+npm ci
+npm run test:model
+forge test
+python3 scripts/tapeout-proof.py
+npm run typecheck
+npm run build
+npx playwright install chromium
+bash scripts/verify-browser.sh
+```
+
+For a manual setup and deployment, see [DEPLOYMENT.md](DEPLOYMENT.md). The [network proof](evidence/xlayer-tapeout-proof.json), [browser evidence](evidence/local-browser-settlement.json) and [fork script evidence](evidence/local-script-settlement.json) state where each operation ran.
+
+## Architecture and limits
+
+[Architecture](ARCHITECTURE.md) · [Security](SECURITY.md) · [Design](DESIGN.md) · [Market research](MARKET-RESEARCH.md) · [Demo rendering](video/README.md)
+
+The initial vault handles one exact-transfer token and up to four participant wallets per order. A fully refundable order keeps all earnings reserved during protection. Timely pending requests hold reserves until resolution. The upstream processor is upgradeable and an outage can interrupt withdrawals. Revora is a tested hackathon MVP with no independent audit.
+
+[MIT License](LICENSE)

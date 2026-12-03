@@ -170,3 +170,11 @@ vite.config.ts.timestamp-*
 /.hallmark/
 
 /out-contracts/
+/.vercel/
+.vercel
+.env*
+
+/evidence/video/*.mp4
+
+!.env.example
+/video/node_modules

@@ -1,0 +1,46 @@
+# Deployment and reproduction
+
+## Mainnet manifest
+
+| Field | Value |
+| --- | --- |
+| Repository | https://github.com/sopskistar/Revora |
+| Chain | X Layer mainnet, 196 |
+| Processor | `0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF` |
+| Circuit | `1`, pinned proof at block 77,482,567 in evidence/xlayer-tapeout-proof.json |
+| Public website | https://revora-six-sand.vercel.app/ (available without signing in) |
+| Settlement vault, payment token and live receipts | Pending the authorized funded signer. Approved maximum gas expenditure 0.005 OKB |
+
+Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. Public deployment is planned with the unbacked demonstration token.
+
+## Reproduce locally
+
+```sh
+npm ci
+forge build
+node scripts/export-abi.mjs
+npm run test:model
+forge test
+npx playwright install chromium
+bash scripts/verify-browser.sh
+```
+
+The browser script starts a pinned mainnet fork on localhost and deploys the local vault with Anvil's fake funded accounts. It uses the actual TapeOut processor code from the fork. It never broadcasts to X Layer. See `.env.example` for manual frontend configuration. Point the local config at the deployed vault address and its receipt block.
+
+## Mainnet launch
+
+1. Create a dedicated encrypted Foundry keystore named `revora-deployer` or equivalent secure signer. It needs a small amount of OKB for gas. Never paste a private key into chat or commit it.
+2. After approving the gas limit and budget, simulate `forge script script/DeployRevora.s.sol:DeployRevora --rpc-url https://rpc.xlayer.tech --account revora-deployer` and review the result. The isolated fork estimated 5,293,443 gas for the two deployments and about 0.000212 native units at that fork's fee. Recheck live fees before signing.
+3. Broadcast with `--broadcast` after explicit approval. Capture both addresses and receipts and verify against the exact source commit and compiler settings following [X Layer contract verification](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/verify-a-smart-contract/verify-with-foundry).
+4. Set the app's public vault address and deployment receipt block, chain 196 and official RPC. Run `npm run build` and deploy the static site from `out/`.
+5. Use the deployed website to fund a canonical order, execute partial and remaining refunds, execute participant withdrawals, close protection and settle. Record transaction hashes and the read-only invalid-withdrawal quote separately.
+
+## Budgeted live workflow
+
+After the dedicated encrypted signer is ready, use its public address for read-only preflight.
+
+```sh
+REVORA_DEPLOYER_ADDRESS=<public-address> node scripts/live-settlement.mjs
+```
+
+The broadcaster verifies the keystore address, checks that the dedicated wallet holds at most 0.005 OKB, estimates the full lifecycle before starting, then separately estimates each transaction and records each receipt. The password file is `~/.config/revora/deployer-password` and must be readable only by its owner. Independent demo wallets use small grants from the same funded balance. Once the signer has been configured and the budget authorized, append `--broadcast`. Completion writes `evidence/xlayer-mainnet-settlement.json`. A recorded nonce without a hash requires manual review before resuming.
