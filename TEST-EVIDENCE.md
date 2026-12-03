@@ -24,12 +24,12 @@ Outputs are in [evidence/](evidence/). The Node suite tests an accounting refere
 | `npm run build` | Next.js static export | Passed. All six user routes exported |
 | `REVORA_E2E_FORK=1 npm run test:e2e` | Chromium and local X Layer fork with injected test wallets | Passed both scenarios. Covered the illustrative landing flow, connected wallets, network switch, agreement, approval, funding, unsafe quote, refund request and approval, four withdrawals and final settlement |
 | `node scripts/live-settlement.mjs --local --broadcast` | Separate vault on the same isolated fork | Completed the canonical lifecycle, confirmed the unsafe `eth_call` reverted and saved full local receipts |
-| Public landing and developer guide | Vercel production alias, unauthenticated HTTP | Both returned content with the Revora headline and pinned block. The site has no configured mainnet vault. |
+| Public landing and developer guide | Vercel production alias, unauthenticated HTTP | All six app routes and the social image returned HTTP 200 after the final production deployment. The developer guide shows the pinned block. The site has no configured mainnet vault. |
 | Official mainnet fee preflight | X Layer RPC | Chain ID 196, gas quote 20,000,001 wei, priority estimation 1 wei and base fee 20,000,000 wei over the five inspected blocks. No transaction was sent |
 
 Browser evidence uses local transactions executed against a fork of the real TapeOut contract. The public RPC truth-table proof remains read-only. See [browser reconciliation](evidence/local-browser-settlement.json), [fork receipts](evidence/local-script-settlement.json) and [screenshots](evidence/screenshots/).
 
 ## Video and dependency verification
 
-- Encoded and decoded `evidence/video/revora-demo-fork.mp4`. FFprobe reports 172 seconds, 1920 × 1080, H.264 at 30 fps and AAC at 48 kHz. Frame review checked the rejection, adjusted ledger, final receipt and mainnet read-only circuit proof. See [FFprobe output](evidence/video/ffprobe-fork.json).
+- Encoded and decoded `evidence/video/revora-demo-fork.mp4`. FFprobe reports 172 seconds, 1920 × 1080, H.264 at 30 fps and AAC at 48 kHz. Frame review checked the rejection, adjusted ledger, final receipt and mainnet read-only circuit proof. The full file decoded with zero errors. Narration mean level was −17.7 dBFS and peak was −2.5 dBFS. See [FFprobe output](evidence/video/ffprobe-fork.json).
 - `npm audit --omit=dev` initially found a high-severity advisory for a transitive WebSocket package. After pinning the patched `ws` 8.23.0 release, the audit reported zero known production vulnerabilities. [Upstream advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr)
