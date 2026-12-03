@@ -16,7 +16,7 @@ A 100-unit payment earns the merchant 70, the affiliate 15, the creator 10 and t
 
 The browser workflow on a pinned X Layer fork created and funded an order, evaluated the unsafe 43-unit withdrawal, paid a 20-unit partial refund, exercised four valid withdrawals, refunded the rest of the cap and finalized. The independent local deployment script reproduced the same reconciliation. The public site currently has no mainnet vault configured. [Test evidence](TEST-EVIDENCE.md)
 
-The unbacked rUSD demo asset has no redemption value.
+The unbacked rUSD demo asset has no redemption value. The 2:52 local-fork demo is available as a workspace MP4 at `evidence/video/revora-demo-fork.mp4`. See the [storyboard](video/STORYBOARD.md) and [rendering instructions](video/README.md).
 
 ## TapeOut on X Layer
 

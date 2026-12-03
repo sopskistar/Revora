@@ -16,6 +16,7 @@
     "heading": "Set the split before checkout.",
     "subheading": "A fixed cap and deadline give the buyer clear terms.",
     "capture": "agreement-desktop.png",
+    "camera": [180, 570],
     "caption": ["The merchant names the buyer and four wallets, then commits their revenue percentages and refund terms.", "The agreement builder previews the reserve immediately. The published checkout link lets the buyer verify the terms before paying."]
   },
   {
@@ -23,6 +24,7 @@
     "heading": "A protected withdrawal limit.",
     "subheading": "43 requested. 42 available. 40 stays reserved.",
     "capture": "unsafe-withdrawal-desktop.png",
+    "camera": [275, 566],
     "caption": ["The buyer funds the order with a demonstration token. The merchant has earned seventy units, with forty two available under the agreed reserve.", "A quote for forty three is rejected. The inspector shows the requested amount, the participant limit, and the remaining obligation."]
   },
   {
@@ -30,6 +32,7 @@
     "heading": "A 20-unit refund changes the ledger.",
     "subheading": "Adjusted shares are 56 / 12 / 8 / 4.",
     "capture": "inspector-desktop.png",
+    "camera": [355, 735],
     "caption": ["The buyer requests twenty units. The merchant authorizes the refund and the vault pays the buyer in one transaction.", "The adjusted allocations become fifty six, twelve, eight, and four. Twenty units remain protected, and each original safe limit remains available."]
   },
   {
@@ -37,6 +40,7 @@
     "heading": "Every unit has a destination.",
     "subheading": "100 paid = 40 refunded + 60 withdrawn + 0 remaining.",
     "capture": "inspector-final-desktop.png",
+    "camera": [470, 910],
     "caption": ["Four participants withdraw sixty units in total. The merchant can still return the remaining twenty to the buyer because it stayed in the vault.", "With protection closed and the balance zero, the order is finalized. Its payment, refunds, withdrawals, and vault balance reconcile."]
   },
   {

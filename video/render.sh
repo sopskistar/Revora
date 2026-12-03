@@ -47,8 +47,8 @@ props="{\"mode\":\"$mode\",\"sceneIndex\":0}"
 "$remotion" still video/index.tsx RevoraScene1 "$assets/proof.png" --public-dir="$assets" --props="$props"
 cp "$assets/proof.png" evidence/video/first-frame.png
 "$remotion" render video/index.tsx Revora "$assets/picture.mp4" --public-dir="$assets" \
-  --props="$props" --codec=h264 --concurrency="${REVORA_RENDER_CONCURRENCY:-4}" --log=warn
+  --props="$props" --codec=h264 --concurrency="${REVORA_RENDER_CONCURRENCY:-4}" --log=error
 ffmpeg -hide_banner -loglevel error -i "$assets/picture.mp4" -f concat -safe 0 -i "$assets/playlist.txt" \
-  -map 0:v -map 1:a -c:v copy -af loudnorm=I=-17:TP=-2:LRA=8 -c:a aac -b:a 160k \
+  -map 0:v -map 1:a -c:v copy -af loudnorm=I=-17:TP=-2:LRA=8,apad -c:a aac -ar 48000 -b:a 160k \
   -shortest -movflags +faststart -y "evidence/video/revora-demo-$mode.mp4"
 ffprobe -v error -show_streams -show_format -of json "evidence/video/revora-demo-$mode.mp4" > "evidence/video/ffprobe-$mode.json"

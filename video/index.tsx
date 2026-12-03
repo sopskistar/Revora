@@ -56,6 +56,9 @@ function Scene({ scene, index, mode }: { scene: SceneData; index: number; mode: 
   const { fps } = useVideoConfig();
   const still = frame === 0;
   const caption = frame < scene.seconds * fps / 2 ? scene.caption[0] : scene.caption[1];
+  const [start, end] = scene.camera ?? [0, 0];
+  const offset = interpolate(frame / (scene.seconds * fps), [0, .26, .59, 1],
+    [-start, -start, -end, -end], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return <AbsoluteFill style={{ background: palette.dark, color: palette.light, fontFamily: "Manrope, Arial, sans-serif", padding: "60px 95px 55px" }}>
     <style>{`@font-face { font-family: Instrument; src: url(${staticFile("instrument-serif.ttf")}); } @font-face { font-family: Manrope; src: url(${staticFile("manrope.woff2")}); }`}</style>
     <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 30 }}>
@@ -69,7 +72,7 @@ function Scene({ scene, index, mode }: { scene: SceneData; index: number; mode: 
       </div>
       {scene.capture ? <div style={{ height: 620, borderRadius: 14, overflow: "hidden", border: "1px solid #496053", background: palette.light }}>
         <Img src={staticFile(scene.capture)} style={{ width: "100%", transformOrigin: "center top",
-          scale: interpolate(frame, [0, scene.seconds * fps], [1.01, 1.06]), display: "block" }} />
+          scale: interpolate(frame, [0, scene.seconds * fps], [1.01, 1.04]), translate: `0 ${offset}px`, display: "block" }} />
       </div> : <ProofGraphic index={index} mode={mode} />}
     </div>
     <div style={{ marginTop: 35 }}>

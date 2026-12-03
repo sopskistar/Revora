@@ -1,0 +1,11 @@
+.env.local
+.env.*.local
+/broadcast/
+/cache/
+/e2e/
+/evidence/
+/out/
+/out-contracts/
+/test/
+/test-results/
+/video/

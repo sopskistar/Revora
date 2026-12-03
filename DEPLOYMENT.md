@@ -44,3 +44,23 @@ REVORA_DEPLOYER_ADDRESS=<public-address> node scripts/live-settlement.mjs
 ```
 
 The broadcaster verifies the keystore address, checks that the dedicated wallet holds at most 0.005 OKB, estimates the full lifecycle before starting, then separately estimates each transaction and records each receipt. The password file is `~/.config/revora/deployer-password` and must be readable only by its owner. Independent demo wallets use small grants from the same funded balance. Once the signer has been configured and the budget authorized, append `--broadcast`. Completion writes `evidence/xlayer-mainnet-settlement.json`. A recorded nonce without a hash requires manual review before resuming.
+
+### Configure the dedicated signer locally
+
+```sh
+umask 077
+mkdir -p "$HOME/.foundry/keystores" "$HOME/.config/revora"
+cast wallet new --eoa "$HOME/.foundry/keystores" revora-deployer
+```
+
+Fund its printed **public address** with at most 0.005 OKB using the **X Layer** network (chain ID 196). Keep the primary wallet separate. To allow this workspace to use the encrypted signer noninteractively, enter its keystore password locally:
+
+```sh
+read -rsp 'Revora keystore password: ' revora_password
+printf '\n'
+printf '%s\n' "$revora_password" > "$HOME/.config/revora/deployer-password"
+chmod 600 "$HOME/.config/revora/deployer-password"
+unset revora_password
+```
+
+Share only the public address and confirmation that the secure signer is configured.

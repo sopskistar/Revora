@@ -10,6 +10,6 @@ Last updated 2026-12-03. Initial repository baseline `7abcf44`. Internal complet
 | 3 — Workflows | Fork verified | Both Playwright scenarios passed. Merchant, buyer, earnings and inspector state used the actual fork vault |
 | 4 — Design | Implemented and screenshot verified | Original brand and responsive screens. See DESIGN.md and desktop, tablet and phone captures |
 | 5 — Deployment | Public website verified. Chain writes pending signer | Production alias works. User approved up to 0.005 OKB in gas. Awaiting confirmation that the dedicated funded keystore is configured. No live Revora settlement transactions yet |
-| 6 — Submission | In progress | Submission copy and storyboard prepared. Fork demo render running. The live version needs mainnet receipts |
+| 6 — Submission | In progress | Submission copy, storyboard and 2:52 fork MP4 verified. The live version needs mainnet receipts |
 
 Resume with the first unfinished gate. Keep independently verifiable research, local computations, read-only onchain evidence, simulated rejections and broadcast receipts distinct.

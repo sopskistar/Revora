@@ -72,6 +72,7 @@ p + p { margin-top: .9em; }
 code { font: .85rem/1.45 var(--font-code); }
 pre { overflow-x: auto; padding: var(--space-4); border: 1px solid var(--edge); background: var(--neutral-bg); }
 .skip { position: fixed; left: var(--space-4); top: var(--space-4); transform: translateY(-200%); z-index: 5; padding: var(--space-3); background: var(--sheet); }
+.skip:not(:focus) { clip-path: inset(50%); }
 .skip:focus { transform: translateY(0); }
 .wide { max-width: var(--content); margin-inline: auto; padding-inline: var(--gutter); }
 .brand { display: inline-flex; gap: .55rem; align-items: center; color: var(--ink); text-decoration: none; font-size: 1.35rem; letter-spacing: -.065em; font-weight: 800; line-height: 1; }
@@ -197,6 +198,7 @@ fieldset p { font-size: .82rem; color: var(--ink-muted); }
   .work-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 650px) {
+  .header-inner nav { column-gap: .5rem; font-size: .8rem; }
   .landing-header { flex-wrap: wrap; padding-block: var(--space-3); }
   .landing-header nav { order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; }
   .hero, .story { grid-template-columns: minmax(0, 1fr); }

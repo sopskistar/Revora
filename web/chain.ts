@@ -36,7 +36,11 @@ export function equalAddress(a?: string, b?: string) {
 }
 export const short = (value: string) => `${value.slice(0, 8)}…${value.slice(-5)}`;
 export const formatAmount = (raw: bigint, decimals = 6) => formatUnits(raw, decimals);
-export const time = (value: bigint) => `${new Date(Number(value) * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC`;
+export function time(value: bigint) {
+  const date = new Date(Number(value) * 1000);
+  if (!Number.isFinite(date.getTime())) return `${value} Unix seconds`;
+  return `${date.toISOString().replace("T", " ").split(".")[0]} UTC`;
+}
 export const statuses = ["Unknown order", "Awaiting payment", "Funded", "Protection closed", "Settled"];
 
 export function amount(text: string, precision: number) {
