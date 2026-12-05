@@ -37,6 +37,7 @@ contract LocalProcessor is ITapeOut {
         require(mode != 1, "processor unavailable");
         if (mode == 2) return hex"02";
         if (mode == 3) return hex"01";
+        if (mode == 4) return hex"0100";
         return abi.encodePacked(input[0] == 0x03 ? bytes1(0x01) : bytes1(0x00));
     }
 }

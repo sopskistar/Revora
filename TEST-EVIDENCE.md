@@ -68,3 +68,10 @@ The approval, refunds and withdrawals in the Foundry tests executed on a fork. T
 | `bash scripts/verify-browser.sh` with installed Chromium and pinned solc | First run passed layout and reached participant withdrawals before a wallet-connect timing failure. After a test helper fix, both scenarios passed and the browser reconciled the settled fork order |
 | Production export, type check and dependency audit | Passed `npm run build` and `npm run typecheck`. `npm audit --omit=dev --json` reported zero known production advisories |
 | Existing Vercel production browser check | Seven routes returned HTTP 200. Five reduced-motion viewport captures showed no horizontal overflow and matched the committed acceptance screenshots byte for byte. Reviewed desktop, tablet and phone captures. [Live browser check](evidence/design/acceptance/refined/public-browser-live.json) |
+
+## Mainnet deployment and defensive acceptance
+
+- `node scripts/verify-mainnet.mjs` independently checked two official X Layer endpoints against both confirmed deployment receipts, constructor inputs, runtime bytecode and immutable configuration. OKLink returned `Pass - Verified` for both sources. [Deployment details](LIVE-SETTLEMENTS.md)
+- `npm run security:generate` and `npm run security:verify` matched **14 of 14** recorded outcomes. Thirteen cases used local Foundry state and one used the pinned X Layer fork with the real Cerebr processor. The verifier replayed every case and checked the source fingerprints and Markdown against the JSON report. [Report](ATTACKS.md)
+- `REVORA_FORK_RPC=https://rpc.xlayer.tech forge test --use /tmp/revora-solc-0.8.28` reported **28 passed** across four suites, including both pinned fork integrations and the settlement invariant.
+- Headless Chromium passed all nine public routes on the static export, read current funded-agreement status and mainnet vault code, and opened the case details by keyboard. Reviewed both new routes at 1440, 768 and 390 pixels with reduced motion.

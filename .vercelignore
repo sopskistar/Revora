@@ -5,6 +5,9 @@
 /e2e/
 /evidence/*
 !/evidence/xlayer-tapeout-proof.json
+!/evidence/xlayer-tapeout-final-proof.json
+!/evidence/xlayer-deployment-verified.json
+!/evidence/break-revora.json
 /out/
 /out-contracts/
 /test/

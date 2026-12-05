@@ -25,3 +25,7 @@ Chromium rendered the [landing](https://pokter.xyz/), [proof](https://pokter.xyz
 2. Dark settlement instrument. A compact tabular lead with stronger dark navigation and a visual ledger on the first screen. It brought working data too close to the marketing fold before any live vault was available and resembled the rejected category convention.
 
 Selected direction 1. The type and composition carry the landing. The unnumbered diagram shows actual product mechanics without presenting illustrative transactions. Operational views use quiet rules, explicit empty states, native forms and receipt links.
+
+## Evidence pages
+
+Kavren's public gallery source and evidence adapter organize expected and observed results with trust layers, source context and transaction provenance. Revora uses a ruled editorial casebook, disclosure controls, and a separate live settlement route. Existing OpenRail and Pokter research informed source-forward navigation and a readable technical hierarchy. Instrument Serif, the original warm paper palette and the dark technical plate carry the established Revora visual language into both routes.

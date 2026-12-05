@@ -70,3 +70,7 @@ Solidity verifies the processor response against the same truth table. The circu
 python3 scripts/tapeout-proof.py --block 0x4a1445a
 python3 scripts/tapeout-proof.py --block 0x4a1445a --rpc https://xlayerrpc.okx.com
 ```
+
+## Defensive acceptance and public deployment
+
+The source-verified mainnet vault binds the Cerebr processor above and circuit 1. Solidity derives both input bits from the caller's remaining allocation and post-withdrawal reserve coverage, and checks that the bounded processor call returns the expected bit. The two checks, the processor response, and the transfer occur in the same withdrawal authorization path. Processor reverts, an out-of-range output and a contradictory positive result were tested with a local fixture. The isolated fork reruns a valid withdrawal and denied quote with actual Cerebr code. These cases do not generate public receipts. Mainnet withdrawal evidence is established only by a confirmed vault withdrawal and its circuit input/output event, or a matching call trace when the endpoint supports tracing. [Defensive cases](ATTACKS.md) · [Mainnet deployment](LIVE-SETTLEMENTS.md)

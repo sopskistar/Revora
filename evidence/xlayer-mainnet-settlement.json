@@ -1,0 +1,53 @@
+{
+  "network": "X Layer mainnet",
+  "chainId": 196,
+  "dedicatedSigner": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+  "sourceCommit": "3bf6b0ff40466ca70ed12b73571fc3fa211814e3",
+  "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "circuitId": 1,
+  "budgetWei": "5000000000000000",
+  "demoAsset": "Unbacked rUSD on X Layer",
+  "actors": {},
+  "transactions": {
+    "Deploy test asset": {
+      "gasEstimate": "542670",
+      "gasLimit": "678338",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 0,
+      "hash": "0x8424a99aae27d326b9e262fb57f3288e8d51510fe8bd1c49f0e6505c492390fc",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x8424a99aae27d326b9e262fb57f3288e8d51510fe8bd1c49f0e6505c492390fc",
+      "block": "77721040",
+      "status": "success",
+      "gasUsed": "537239",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "12893737074478",
+      "contractAddress": "0x390bc613b1856897b8cda1138dbac2bffc20e525"
+    },
+    "Deploy settlement vault": {
+      "gasEstimate": "3563893",
+      "gasLimit": "4454867",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 1,
+      "hash": "0x7173e3c582a37859591118e7bbbd7844e335ad6d95d92dd0d7849897e8cca24e",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x7173e3c582a37859591118e7bbbd7844e335ad6d95d92dd0d7849897e8cca24e",
+      "block": "77721078",
+      "status": "success",
+      "gasUsed": "3534673",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "84832159069346",
+      "contractAddress": "0x950da09a280ff074031dead65c704df760d1b914"
+    }
+  },
+  "totalGasWei": "97725896143824",
+  "token": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+  "vault": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+  "vaultDeploymentBlock": "77721078"
+}

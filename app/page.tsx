@@ -55,6 +55,6 @@ export default function Home() {
         </div>
       </section>
     </main>
-    <footer className="landing-footer wide"><Brand /><p>Share the revenue. Share the refund responsibility.</p><a href={repository}>GitHub repository</a></footer>
+    <footer className="landing-footer wide"><Brand /><p>Share the revenue. Share the refund responsibility.</p><div className="button-row"><a href="/attacks/">Break Revora</a><a href="/settlements/">Live Settlements</a><a href={repository}>GitHub repository</a></div></footer>
   </>;
 }

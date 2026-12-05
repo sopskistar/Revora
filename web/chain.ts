@@ -3,6 +3,7 @@ import {
   padHex, parseEventLogs, toHex, type Address, type Hash,
 } from "viem";
 import { vaultAbi, assetAbi } from "./abi";
+import deployment from "@/evidence/xlayer-deployment-verified.json";
 
 export const repository = "https://github.com/sopskistar/Revora";
 export const mainnetProcessor = getAddress("0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF");
@@ -23,9 +24,10 @@ export const chain = defineChain({
 });
 
 export const client = createPublicClient({ chain, transport: http() });
-const configuredAddress = process.env.NEXT_PUBLIC_VAULT_ADDRESS;
+const mainnetDeployment = chain.id === deployment.chainId ? deployment.contracts.vault : undefined;
+const configuredAddress = process.env.NEXT_PUBLIC_VAULT_ADDRESS || mainnetDeployment?.address;
 export const vaultAddress = configuredAddress && isAddress(configuredAddress) ? getAddress(configuredAddress) : undefined;
-const deployBlock = BigInt(process.env.NEXT_PUBLIC_DEPLOY_BLOCK || "0");
+const deployBlock = BigInt(process.env.NEXT_PUBLIC_DEPLOY_BLOCK || mainnetDeployment?.block || "0");
 
 export function explorerUrl(kind: "address" | "tx" | "block", value: string) {
   return explorer ? `${explorer}/${kind}/${value}` : undefined;

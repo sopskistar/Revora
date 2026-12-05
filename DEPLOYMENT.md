@@ -11,9 +11,9 @@
 | Public website | https://revora-six-sand.vercel.app/ (available without signing in) |
 | Web application acceptance build | December 5, 2026 · `f2f6b1a4a9179e67c802d0f3524f851cc3805012` · [Vercel deployment](https://vercel.com/sopskistars-projects/revora/ETak29wzxHMyTmcwrj2ewvFcaz3S) |
 | Previous web application build | December 4, 2026 · `717683c3c0705a62f15c2e2292d9801ebce7c7c5` · Vercel `dpl_6iYiLP4HUVKvQcxbQPNhTCySPKca` |
-| Settlement vault, payment token and live receipts | Pending the authorized funded signer. Approved maximum gas expenditure 0.005 OKB |
+| Settlement vault, payment token and live receipts | Verified on X Layer mainnet. [Addresses, receipts, fees and continuation](LIVE-SETTLEMENTS.md) |
 
-Vercel automatically published the accepted landing refinement from GitHub. The site still awaits the approved mainnet vault address and deployment block. Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. Public settlement deployment is planned with the unbacked demonstration token.
+Vercel automatically published the accepted landing refinement from GitHub. Use the verified deployment manifest for the default mainnet vault and deployment block. Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. Public settlement deployment is planned with the unbacked demonstration token.
 
 ## Reproduce locally
 
@@ -47,7 +47,7 @@ The fee quote was 20,000,001 wei per gas. At that quote the 8,000,000-gas planni
 
 ### Deploy and verify
 
-From the same interactive terminal:
+The saved mainnet receipts already cover this step. Keep this command for recovery from a genuinely incomplete deployment and use the existing proof file.
 
 ```sh
 flock /tmp/revora-mainnet-settlement.lock node scripts/live-settlement.mjs --broadcast --deploy-only

@@ -1,0 +1,33 @@
+{
+  "chainId": 196,
+  "sourceCommit": "3bf6b0ff40466ca70ed12b73571fc3fa211814e3",
+  "deployer": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+  "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+  "circuitId": 1,
+  "contracts": {
+    "asset": {
+      "address": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+      "transaction": "0x8424a99aae27d326b9e262fb57f3288e8d51510fe8bd1c49f0e6505c492390fc",
+      "block": "77721040",
+      "codeHash": "0x9df3f14a9eedbca356c7125b27402b1c67d76e32fcbd6fe762b89df48f92f439"
+    },
+    "vault": {
+      "address": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "transaction": "0x7173e3c582a37859591118e7bbbd7844e335ad6d95d92dd0d7849897e8cca24e",
+      "block": "77721078",
+      "codeHash": "0xb79cb3bc4ab9527115b9784dca3c746790fdd424093f051856b695344300f57a"
+    }
+  },
+  "explorerVerification": "Pass - Verified",
+  "executionGasOkb": "0.000097725896143824",
+  "rpcChecks": [
+    {
+      "rpc": "https://rpc.xlayer.tech",
+      "block": "77721586"
+    },
+    {
+      "rpc": "https://xlayerrpc.okx.com",
+      "block": "77721585"
+    }
+  ]
+}

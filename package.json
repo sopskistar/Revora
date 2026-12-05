@@ -11,7 +11,9 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "tsc --noEmit",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "security:generate": "node scripts/generate-security.mjs",
+    "security:verify": "node scripts/verify-security.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.6.1",

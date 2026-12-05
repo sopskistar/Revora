@@ -50,3 +50,9 @@ For a manual setup and deployment, see [DEPLOYMENT.md](DEPLOYMENT.md). The [netw
 The initial vault handles one exact-transfer token and up to four participant wallets per order. A fully refundable order keeps all earnings reserved during protection. Timely pending requests hold reserves until resolution. The upstream processor is upgradeable and an outage can interrupt withdrawals. Revora is a tested hackathon MVP with no independent audit.
 
 [MIT License](LICENSE)
+
+## Public verification
+
+- [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Verified deployment](LIVE-SETTLEMENTS.md)
+- [Break Revora](https://revora-six-sand.vercel.app/attacks/) · [Defensive evidence and reproduction](ATTACKS.md)
+- [Submission acceptance checklist](SUBMISSION.md)

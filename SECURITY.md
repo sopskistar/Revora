@@ -15,3 +15,7 @@ Revora is a tested hackathon MVP. It has not received an independent audit. Its 
 | Compromised frontend, wallet or RPC | Solidity is authoritative. Verify configured deployment and check wallet prompts. A dishonest client can still misrepresent policy or transaction information |
 
 Unsolicited transfers do not enter any order's accounting, and the vault offers no recovery method. Native network fees are outside order accounting.
+
+## Defensive verification
+
+[Break Revora](ATTACKS.md) records disposable local tests and a pinned X Layer fork. Rejected actions are checked against a snapshot of the order, allocation balances, accounted assets and token balances of the vault and fixture actors. Rounding checks also cover a full settlement with exact conservation. Processor fault tests use a local fixture, while the pinned fork executes the real upstream code. The deployed contracts accept no administrator withdrawal. These checks describe the tested cases and are not an independent audit.

@@ -11,6 +11,7 @@ import { describeError, useWallet } from "@/web/wallet";
 export const paths = {
   workspace: "/workspace/", checkout: "/checkout/", participants: "/participants/",
   inspect: "/inspect/", proof: "/proof/", developers: "/developers/",
+  attacks: "/attacks/", settlements: "/settlements/",
 };
 export function orderLink(path: string, id: bigint) {
   const query = new URLSearchParams({ order: id.toString() });
@@ -33,7 +34,7 @@ export function WalletControl({ wallet }: { wallet: Wallet }) {
 export function AppShell({ children, title, introduction, screen, wallet }: {
   children: ReactNode; title: string; introduction?: string; screen: keyof typeof paths; wallet?: Wallet;
 }) {
-  const menu = { workspace: "Merchant", checkout: "Checkout", participants: "Earnings", inspect: "Explorer", proof: "Proof", developers: "Developers" };
+  const menu = { workspace: "Merchant", checkout: "Checkout", participants: "Earnings", inspect: "Explorer", proof: "Proof", developers: "Developers", attacks: "Break Revora", settlements: "Settlements" };
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <header className="app-header">

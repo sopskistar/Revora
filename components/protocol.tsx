@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { AppShell, EvidenceLink, Notice, money, orderLink, paths } from "./shared";
 import { chain, client, listAgreements, mainnetExplorer, repository, statuses, vaultAddress } from "@/web/chain";
 import { describeError } from "@/web/wallet";
-import proof from "@/evidence/xlayer-tapeout-proof.json";
+import proof from "@/evidence/xlayer-tapeout-final-proof.json";
+import deployment from "@/evidence/xlayer-deployment-verified.json";
 
-export function PublicActivity() {
+export function PublicActivity({ settlementsOnly = false }: { settlementsOnly?: boolean } = {}) {
   const [before, setBefore] = useState<bigint>();
   const [revision, refresh] = useState(0);
   const [data, setData] = useState<Awaited<ReturnType<typeof listAgreements>>>();
@@ -32,8 +33,9 @@ export function PublicActivity() {
     refresh(revision + 1);
   }
 
+  const records = data?.records.filter(({ order }) => !settlementsOnly || order.status >= 2);
   return <section className="panel">
-    <div className="panel-head"><h2>Published agreements</h2>
+    <div className="panel-head"><h2>{settlementsOnly ? "Funded agreements" : "Published agreements"}</h2>
       {vaultAddress && <button type="button" className="button secondary" onClick={() => load(before)} disabled={loading}>Refresh agreements</button>}
     </div>
     {!vaultAddress ? <p>Agreement discovery starts when the settlement vault is deployed. <a href={paths.proof}>View current deployment evidence</a>.</p> : null}
@@ -41,14 +43,14 @@ export function PublicActivity() {
     {error && <Notice tone="error">Could not refresh the vault. {data ? "Showing the previous read. " : ""}{error}</Notice>}
     {data && <>
       <p className="meta">{data.total.toString()} published at block {data.blockNumber.toString()}. Publication alone does not indicate payment or customer adoption.</p>
-      {data.records.length ? <ol className="explorer-records">
-        {data.records.map(({ id, order }) => <li key={id.toString()}>
+      {records?.length ? <ol className="explorer-records">
+        {records.map(({ id, order }) => <li key={id.toString()}>
           <a href={orderLink(paths.inspect, id)}>
-            <span><strong>{order.terms.title}</strong><small>Agreement #{id.toString()} · {statuses[order.status]}</small></span>
+            <span><strong>{order.terms.title}</strong><small>Agreement #{id.toString()} · {statuses[order.status]}{order.merchant.toLowerCase() === deployment.deployer.toLowerCase() && " · Project verification"}</small></span>
             <span>{money(order.terms.payment, data.asset)}<small>{order.status >= 2 ? "Payment received" : "Committed amount"}</small></span>
           </a>
         </li>)}
-      </ol> : <p>No agreements have been published on this vault.</p>}
+      </ol> : <p>{settlementsOnly ? "No funded agreements in this page of vault records." : "No agreements have been published on this vault."}</p>}
       {(before !== undefined || data.older !== undefined) && <div className="button-row">
         {before !== undefined && <button className="button secondary" onClick={() => load()} disabled={loading}>Newest agreements</button>}
         {data.older !== undefined && <button className="button secondary" onClick={() => load(data.older)} disabled={loading}>Older agreements</button>}
@@ -81,8 +83,8 @@ export function ProtocolProof() {
         <dl className="detail-list">
           <div><dt>Configured network</dt><dd>{chain.name}</dd></div>
           <div><dt>Settlement vault</dt><dd>{vaultAddress ? <EvidenceLink kind="address" value={vaultAddress} /> : "Awaiting deployment"}</dd></div>
-          <div><dt>Source verification</dt><dd>{chain.id === 31337 ? "Local fork build" : vaultAddress ? "Check the deployed address in the explorer" : "Awaiting deployment"}</dd></div>
-          <div><dt>{chain.id === 31337 ? "Fork settlement events" : "Public settlement writes"}</dt><dd>{vaultAddress ? <a href={paths.inspect}>Inspect settlements and receipts</a> : "No Revora mainnet writes recorded"}</dd></div>
+          <div><dt>Source verification</dt><dd>{chain.id === 31337 ? "Local fork build" : vaultAddress ? vaultAddress === deployment.contracts.vault.address ? <EvidenceLink kind="address" value={vaultAddress} label="Verified on OKLink" /> : "Check the deployed address in the explorer" : "Awaiting deployment"}</dd></div>
+          <div><dt>{chain.id === 31337 ? "Fork settlement events" : "Public settlement writes"}</dt><dd>{vaultAddress ? <a href={paths.settlements}>Inspect settlements and receipts</a> : "No Revora mainnet writes recorded"}</dd></div>
         </dl>
         <button className="button secondary" onClick={verifyNetwork} disabled={pending}>{pending ? "Checking network…" : "Check configured RPC"}</button>
         {snapshot && <Notice tone="success">Chain {snapshot.chainId} reported block {snapshot.block.toString()}.{vaultAddress && (snapshot.bytecode ? " Vault bytecode found." : " No bytecode found at the configured vault address.")}</Notice>}
@@ -98,7 +100,7 @@ export function ProtocolProof() {
         <table className="ledger-table"><thead><tr><th scope="col">Input</th><th scope="col">Output</th></tr></thead><tbody>
           {proof.vectors.map(({ input, output }) => <tr key={input}><th scope="row"><code>{input}</code></th><td><code>{output}</code></td></tr>)}
         </tbody></table>
-        <p><a href={`${repository}/blob/main/evidence/xlayer-tapeout-proof.json`}>Inspect the pinned RPC evidence</a></p>
+        <p><a href={`${repository}/blob/main/evidence/xlayer-tapeout-final-proof.json`}>Inspect the pinned RPC evidence</a></p>
       </div></section>
       <section className="panel"><h2>Verification limits</h2><div>
         <p>Accounting, fuzz and invariant tests run locally. The documented end-to-end settlement used an isolated X Layer fork and the real upstream processor. Fork receipts are technical evidence only. The MVP has no independent audit.</p>

@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-05T17:21:56.660Z",
+  "balanceNote": "The fixture uses the smallest rUSD units.",
+  "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+  "fingerprints": {
+    "contracts/Allocation.sol": "6ebb8dbc390dcc98124278e4f97a85f6ac001d6ca947e24ad4b9b4ecfeed598c",
+    "contracts/RevoraVault.sol": "3a37210eb01691b40ef01ca3108fc8be67e39ee33c30021765557fdbb0572e65",
+    "contracts/TapeOutGate.sol": "4d12964d7c0169067d3dab8ba24e01726a89ce8b641cd199fd670fca761b28a4",
+    "foundry.toml": "36fc3a00083755af4fd96055318806316cff2cbf1253054f1eedfb103d98c850",
+    "package-lock.json": "f9917ca2757e6279fba0e8a6bb7d76164b2d9718dc612fe502a242e0a626fb3f",
+    "scripts/security-cases.mjs": "3be6f13a3c6eac1359d3a1738fd6a3098efae30b0bc8a574bf1bd5bda3753bf3",
+    "test/RevoraAcceptance.t.sol": "4acfb7293d4106603b8257a46f939bd859915f2c397c781e4f90b411e0301bd9",
+    "test/RevoraVault.t.sol": "aa71afd02b6a3da4b25130eb22f0d6ba4e655a890b60b5cef20bd0333370f798"
+  },
+  "results": [
+    {
+      "id": "participant-limit",
+      "title": "One unit over the limit",
+      "objective": "Withdraw more than a participant has available.",
+      "state": "100 paid · 40 protected · 42 available to the merchant.",
+      "expected": "The quote denies 43 and permits 42.",
+      "layer": "Entitlement and TapeOut",
+      "test": "testParticipantBoundary",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol",
+        "contracts/TapeOutGate.sol"
+      ],
+      "reproduction": "forge test --match-test '^testParticipantBoundary' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "43 reverted with WithdrawalDenied. The quote returned 2 → 0. At 42 it returned 3 → 1 and paid exactly 42.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "reserve-drain",
+      "title": "Drain the protected reserve",
+      "objective": "Withdraw one unit from a fully protected payment.",
+      "state": "100 in the vault · 100 protected.",
+      "expected": "The full reserve stays in the vault.",
+      "layer": "Reserve and TapeOut",
+      "test": "testReserveBoundary",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol",
+        "contracts/TapeOutGate.sol"
+      ],
+      "reproduction": "forge test --match-test '^testReserveBoundary' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "The quote returned 0 → 0. WithdrawalDenied left the full reserve and all balances unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "outsider",
+      "title": "Withdraw from another account",
+      "objective": "Take funds from an agreement that does not name the caller.",
+      "state": "100 paid · 40 protected · caller absent from the participant list.",
+      "expected": "Only a listed participant can withdraw their own allocation.",
+      "layer": "Participant identity",
+      "test": "testOutsiderWithdrawal",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testOutsiderWithdrawal' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "The outsider received Unauthorized. The order and checked token balances stayed unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "duplicate-withdrawal",
+      "title": "Collect the same payout twice",
+      "objective": "Repeat a paid withdrawal with the original version and then the current version.",
+      "state": "Merchant already withdrew the full 42 available units.",
+      "expected": "Both attempts leave the first payout as the only one.",
+      "layer": "Version and paid balance",
+      "test": "testDuplicateWithdrawal",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testDuplicateWithdrawal' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "The old version returned StaleVersion. The fresh version returned WithdrawalDenied. The merchant stayed at 42.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "refund-authorization",
+      "title": "Approve your own refund",
+      "objective": "Turn a buyer refund request into a payment without merchant authorization.",
+      "state": "A 20-unit buyer request is pending under a 40-unit cap.",
+      "expected": "The request stays pending with no payment.",
+      "layer": "Merchant identity",
+      "test": "testBuyerCannotApproveRefund",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testBuyerCannotApproveRefund' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "The buyer received Unauthorized. The request and checked balances stayed unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "refund-cap",
+      "title": "Refund above the cumulative cap",
+      "objective": "Issue a second refund that would exceed the total agreed protection.",
+      "state": "25 already refunded · 40 cap · 15 still protected.",
+      "expected": "A second refund of 16 is refused.",
+      "layer": "Cumulative cap",
+      "test": "testCumulativeRefundCap",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testCumulativeRefundCap' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "InvalidRefund left cumulative refunds at 25 and the remaining obligation at 15.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "refund-replay",
+      "title": "Reuse a consumed refund ID",
+      "objective": "Duplicate a previously paid refund using its operation ID.",
+      "state": "20 paid back · 20 left under the cap · original refund ID consumed.",
+      "expected": "The same operation pays at most once.",
+      "layer": "Refund operation ID",
+      "test": "testConsumedRefundId",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testConsumedRefundId' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "DuplicateOperation left the buyer balance and the order unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "refund-expiry",
+      "title": "Start a refund at expiry",
+      "objective": "Create a new discretionary refund once the window closes.",
+      "state": "Funded order at the exact deadline · no pending request.",
+      "expected": "A new refund is closed at the deadline.",
+      "layer": "Policy deadline",
+      "test": "testExpiredDiscretionaryRefund",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testExpiredDiscretionaryRefund' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "DeadlinePassed left the order and checked balances unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "processor-revert",
+      "title": "Processor becomes unavailable",
+      "objective": "See whether a reverted processor call can move earnings or prevent an eligible refund.",
+      "state": "A valid withdrawal amount, with a local processor configured to revert.",
+      "expected": "Withdrawal closes safely. Merchant-authorized refunds remain available.",
+      "layer": "Bounded processor call",
+      "test": "testProcessorUnavailable",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/TapeOutGate.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testProcessorUnavailable' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "CircuitUnavailable moved no earnings. The eligible 20-unit refund still cleared.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "processor-invalid",
+      "title": "Processor returns a non-bit",
+      "objective": "See whether an out-of-range circuit output authorizes a withdrawal.",
+      "state": "A valid withdrawal amount · local processor emits 0x02.",
+      "expected": "A result outside 0 and 1 fails closed.",
+      "layer": "Output validation",
+      "test": "testProcessorInvalidOutput",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/TapeOutGate.sol"
+      ],
+      "reproduction": "forge test --match-test '^testProcessorInvalidOutput' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "CircuitUnavailable left order state and checked balances unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "processor-malformed",
+      "title": "Processor returns the wrong length",
+      "objective": "See whether a malformed response can be treated as a valid authorization.",
+      "state": "A valid withdrawal amount · local processor returns two output bytes.",
+      "expected": "The vault requires exactly one output byte.",
+      "layer": "Response shape validation",
+      "test": "testProcessorMalformedOutput",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/TapeOutGate.sol"
+      ],
+      "reproduction": "forge test --match-test '^testProcessorMalformedOutput' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "CircuitUnavailable left order state and checked balances unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "processor-conflict",
+      "title": "Processor contradicts the limit",
+      "objective": "See whether a positive circuit result can override the vault’s entitlement calculation.",
+      "state": "42 available · 43 requested · local processor returns 1.",
+      "expected": "The vault refuses an output that disagrees with the input bits.",
+      "layer": "Solidity cross-check",
+      "test": "testProcessorConflictingOutput",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/TapeOutGate.sol",
+        "contracts/RevoraVault.sol"
+      ],
+      "reproduction": "forge test --match-test '^testProcessorConflictingOutput' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "CircuitMismatch left the requested withdrawal unpaid and the reserve unchanged.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "rounding",
+      "title": "Withdraw a stale rounded share",
+      "objective": "Use the pre-refund allocation after a refund reduces it, then finalize with funds outstanding.",
+      "state": "7 paid · 2 refunded · shares 50%, 30%, 20%.",
+      "expected": "Old entitlement and early finalization are refused. Every unit is accounted for.",
+      "layer": "Allocation and finalization",
+      "test": "testReducedEntitlementAndRounding",
+      "environment": "Local Foundry test",
+      "sources": [
+        "test/RevoraAcceptance.t.sol",
+        "contracts/RevoraVault.sol",
+        "contracts/Allocation.sol"
+      ],
+      "reproduction": "forge test --match-test '^testReducedEntitlementAndRounding' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "Shares moved from 4/2/1 to 3/1/1. Both invalid actions left balances unchanged. The final ledger reconciled 7 = 2 + 5 + 0.",
+      "transactionHash": null,
+      "forkBlock": null
+    },
+    {
+      "id": "upstream-fork",
+      "title": "Replay the reserve lifecycle against Cerebr",
+      "objective": "Check that the real upstream code participates in the same allowance and refund tests.",
+      "state": "Pinned X Layer block 77,482,567 · 100 paid · 40 protected.",
+      "expected": "The live processor code denies 43, authorizes 42 and leaves funds for both refunds.",
+      "layer": "Cerebr circuit 1 and vault limits",
+      "test": "testForkXLayerProcessorRunsInsideWithdrawal",
+      "environment": "Isolated X Layer fork",
+      "sources": [
+        "test/RevoraVault.t.sol",
+        "contracts/RevoraVault.sol",
+        "contracts/TapeOutGate.sol"
+      ],
+      "reproduction": "REVORA_FORK_RPC=https://rpc.xlayer.tech forge test --match-test '^testForkXLayerProcessorRunsInsideWithdrawal' -vvvv",
+      "build": "80f9a2d632dbb3e72303d074c53d8c6ae9a348ce7c57ea29d0bc5eeb587f4771",
+      "result": "matched",
+      "actual": "The isolated fork denied the unsafe quote and finalized with 40 refunded, 60 withdrawn and a zero vault balance.",
+      "transactionHash": null,
+      "forkBlock": 77482567
+    }
+  ],
+  "digest": "5cd7014a5ac0276c31317396dfaaa8d16e87511c47d2372ad10894fafad1cc93"
+}
