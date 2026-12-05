@@ -14,6 +14,7 @@ import {
   money, orderLink, paths, useOrder, type Wallet,
 } from "./shared";
 import { LiveSolvency } from "./solvency";
+import { ConfirmedReceipts } from "./receipts";
 
 const reference = () => toHex(crypto.getRandomValues(new Uint8Array(32)));
 const isoLocal = (date: Date) => new Date(date.getTime() - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
@@ -69,8 +70,8 @@ function Builder({ wallet }: { wallet: Wallet }) {
   const [assetReady, setAssetReady] = useState(false);
   const [title, setTitle] = useState("");
   const [buyer, setBuyer] = useState("");
-  const [payment, setPayment] = useState("100");
-  const [cap, setCap] = useState("40");
+  const [payment, setPayment] = useState("");
+  const [cap, setCap] = useState("");
   const [fundBy, setFundBy] = useState("");
   const [refundBy, setRefundBy] = useState("");
   const [rows, setRows] = useState([{ address: "", share: "100" }]);
@@ -191,12 +192,27 @@ function OrderActions({ data, wallet, refresh }: { data: OrderData; wallet: Wall
   const mayRefund = order.status === 2 && merchant && (pending || !expired) && balances.obligation > 0n;
   const mayClose = order.status === 2 && !pending && (expired || balances.obligation === 0n);
   const maySettle = order.status === 3 && balances.vault === 0n;
+  let preview: { value: bigint; adjusted: bigint[] } | undefined;
+  if (mayRefund && raw) {
+    try {
+      const value = amount(raw, data.decimals);
+      if (value > 0n && value <= (pending ? order.requested : balances.obligation)) {
+        preview = { value, adjusted: allocate(order.terms.payment - order.refunded - value, order.terms.shares.slice(0, order.terms.count).map(BigInt)) };
+      }
+    } catch { /* The form validates the submitted amount. */ }
+  }
   async function act(label: string, fn: string, args: readonly unknown[]) {
     if (await wallet.send(label, { fn, args })) { setRaw(""); refresh(); }
   }
 
   return <section className="panel">
-    <h2>Manage settlement</h2>
+    <h2>Refund operations</h2>
+    <dl className="detail-list">
+      <div><dt>Refund deadline</dt><dd>{time(order.terms.refundBy)}</dd></div>
+      <div><dt>Cumulative refunds</dt><dd>{money(order.refunded, data)}</dd></div>
+      <div><dt>Remaining protected reserve</dt><dd>{money(balances.obligation, data)}</dd></div>
+      <div><dt>Refund eligibility</dt><dd>{pending ? "Awaiting merchant decision" : order.status !== 2 ? "Requires an active funded agreement" : expired ? "Window closed" : balances.obligation === 0n ? "Cap exhausted" : "Merchant authorization available"}</dd></div>
+    </dl>
     <div className="button-row"><CopyLink route={paths.checkout} id={id} label="Buyer checkout" /><a href={orderLink(paths.inspect, id)}>Inspect history</a></div>
     <PendingClaims data={data} />
     {error && <Notice tone="error">{error}</Notice>}
@@ -213,6 +229,12 @@ function OrderActions({ data, wallet, refresh }: { data: OrderData; wallet: Wall
       <label>Refund amount ({data.symbol})<input value={raw} inputMode="decimal" onChange={(e) => setRaw(e.target.value)} required /></label>
       <button className="button" disabled={!enabled(wallet)}>{pending ? "Approve and refund" : "Authorize refund"}</button>
     </form>}
+    {preview && <div className="builder-preview" aria-live="polite"><strong>Estimated effect before authorization</strong>
+      <p>{money(preview.value, data)} would return to the buyer. {money(balances.obligation - preview.value, data)} would remain reserved.</p>
+      <ul>{preview.adjusted.map((value, index) => <li key={order.terms.participants[index]}>
+        {short(order.terms.participants[index])}<strong>{money(balances.adjusted[index], data)} → {money(value, data)}</strong>
+      </li>)}</ul>
+    </div>}
     {pending && merchant && <Action wallet={wallet} onClick={() => void act("Deny request", "dismissRequest", [id, order.version])}>Deny request</Action>}
     {mayClose && <Action wallet={wallet} onClick={() => void act("Close protection", "closeProtection", [id, order.version])}>Close protection</Action>}
     {maySettle && <Action wallet={wallet} onClick={() => void act("Finalize settlement", "settle", [id, order.version])}>Finalize settlement</Action>}
@@ -230,9 +252,14 @@ export function Merchant() {
     {state.item ? <div className="stack">
       <OrderSummary data={state.item} /><LiveSolvency data={state.item} />
       <OrderActions data={state.item} wallet={wallet} refresh={state.refresh} />
+      <ConfirmedReceipts data={state.item} />
       <a href={paths.workspace}>All agreements</a>
     </div> : state.id ? <p role="status">{state.error ? "Order unavailable." : "Reading the agreement…"}</p> :
-      <div className="work-grid"><Builder wallet={wallet} /><OrderList wallet={wallet} role="workspace" /></div>}
+      vaultAddress ? <div className="work-grid"><Builder wallet={wallet} /><OrderList wallet={wallet} role="workspace" /></div> :
+      <section className="panel workspace-empty"><h2>Agreement creation will open with the vault.</h2>
+        <p>When the vault is configured, a merchant can commit payment terms, name the buyer and share the agreement’s checkout link.</p>
+        <a className="inline-link" href={paths.proof}>Review deployment status</a>
+      </section>}
   </AppShell>;
 }
 
@@ -316,7 +343,7 @@ export function Checkout() {
           <div><dt>Named buyer</dt><dd title={state.item.order.terms.buyer}>{short(state.item.order.terms.buyer)}</dd></div>
           <div><dt>Checkout deadline</dt><dd>{time(state.item.order.terms.fundBy)}</dd></div>
           <div><dt>Refund deadline</dt><dd>{time(state.item.order.terms.refundBy)}</dd></div>
-        </dl></section></div></div>
+        </dl></section></div>{state.item.order.status >= 2 && <ConfirmedReceipts data={state.item} />}</div>
       : <section className="panel"><h2>Open a checkout</h2><p>Use the link your merchant shared or enter its order number.</p>
         <OrderSearch route={paths.checkout} initial={state.id?.toString()} />
         {state.id && !state.error && <p role="status">Reading order…</p>}</section>}
@@ -406,7 +433,10 @@ export function Participants() {
           <div><dt>Previously withdrawn</dt><dd>{money(data.order.paid[index], data)}</dd></div>
           <div><dt>Refund adjustments</dt><dd>{data.order.status >= 2 ? money(data.balances.original[index] - data.balances.adjusted[index], data) : "Awaiting funding"}</dd></div>
         </dl></section>
-        {wallet.account && <WithdrawalForm data={data} wallet={wallet} address={wallet.account} refresh={state.refresh} />}
+        {wallet.account && <>
+          <WithdrawalForm data={data} wallet={wallet} address={wallet.account} refresh={state.refresh} />
+          <ConfirmedReceipts data={data} participant={wallet.account} />
+        </>}
       </> : <Notice>Connect a wallet included in this order to withdraw.</Notice>}
       <a href={orderLink(paths.inspect, data.id)}>Inspect order and history</a>
     </div> : <><OrderList wallet={wallet} role="participants" />{state.id && !state.error && <p role="status">Reading order…</p>}</>}

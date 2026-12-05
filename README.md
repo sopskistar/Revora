@@ -4,13 +4,13 @@
 
 Revora is reserve-backed revenue settlement for digital-product marketplaces. A merchant commits the revenue split and refund cap before the buyer pays. The vault keeps the protected amount available and pays out participant earnings within that limit.
 
-[Public site](https://revora-six-sand.vercel.app/) · [Developer guide](https://revora-six-sand.vercel.app/developers/) · [Deployment](DEPLOYMENT.md) · [Submission package](HACKATHON-SUBMISSION.md)
+[Public site](https://revora-six-sand.vercel.app/) · [Protocol proof](https://revora-six-sand.vercel.app/proof/) · [Developer guide](https://revora-six-sand.vercel.app/developers/) · [Deployment](DEPLOYMENT.md) · [Submission package](HACKATHON-SUBMISSION.md)
 
-![Revora settlement example](evidence/screenshots/landing-desktop.png)
+![Revora landing](evidence/design/after/landing-desktop.png)
 
-## One sale, four participants
+## Refund-aware settlement
 
-A 100-unit payment earns the merchant 70, the affiliate 15, the creator 10 and the marketplace 5. With a 40-unit cap, they can initially withdraw 42, 9, 6 and 3. After a 20-unit refund, their adjusted entitlements become 56, 12, 8 and 4. The remaining 20-unit refund obligation stays covered. Revora protects the funds for a committed refund. The merchant still approves the request.
+The merchant commits a split, refund cap and deadline before the buyer pays. The vault keeps the reserve funded and allows participants to withdraw only the available portion. Partial refunds adjust entitlements, and the merchant still approves each request. For numeric verification cases, see the labeled fork evidence below.
 
 ## What has been verified
 

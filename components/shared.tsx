@@ -10,9 +10,13 @@ import { describeError, useWallet } from "@/web/wallet";
 
 export const paths = {
   workspace: "/workspace/", checkout: "/checkout/", participants: "/participants/",
-  inspect: "/inspect/", developers: "/developers/",
+  inspect: "/inspect/", proof: "/proof/", developers: "/developers/",
 };
-export const orderLink = (path: string, id: bigint) => `${path}?order=${id}`;
+export function orderLink(path: string, id: bigint) {
+  const query = new URLSearchParams({ order: id.toString() });
+  if (vaultAddress) { query.set("chain", String(chain.id)); query.set("vault", vaultAddress); }
+  return `${path}?${query}`;
+}
 export const money = (value: bigint, data: { decimals: number; symbol: string }) => `${formatAmount(value, data.decimals)} ${data.symbol}`;
 export type Wallet = ReturnType<typeof useWallet>;
 
@@ -27,9 +31,9 @@ export function WalletControl({ wallet }: { wallet: Wallet }) {
 }
 
 export function AppShell({ children, title, introduction, screen, wallet }: {
-  children: ReactNode; title: string; introduction?: string; screen: keyof typeof paths; wallet: Wallet;
+  children: ReactNode; title: string; introduction?: string; screen: keyof typeof paths; wallet?: Wallet;
 }) {
-  const menu = { workspace: "Merchant", checkout: "Checkout", participants: "Earnings", inspect: "Inspector", developers: "Developers" };
+  const menu = { workspace: "Merchant", checkout: "Checkout", participants: "Earnings", inspect: "Explorer", proof: "Proof", developers: "Developers" };
   return <>
     <a href="#main" className="skip">Skip to content</a>
     <header className="app-header">
@@ -38,13 +42,13 @@ export function AppShell({ children, title, introduction, screen, wallet }: {
         <nav aria-label="Application">{(Object.keys(menu) as (keyof typeof paths)[]).map((name) =>
           <a key={name} aria-current={screen === name ? "page" : undefined} href={paths[name]}>{menu[name]}</a>
         )}</nav>
-        <WalletControl wallet={wallet} />
+        {wallet ? <WalletControl wallet={wallet} /> : <a className="button secondary" href={paths.workspace}>Open workspace</a>}
       </div>
     </header>
     <main id="main" className="wide app-main">
-      <div className="page-head"><h1>{title}</h1><span className="network">{chain.name}</span></div>
+      <div className="page-head"><h1>{title}</h1><span className="network">{vaultAddress ? chain.name : "Vault awaiting deployment"}</span></div>
       {introduction && <p className="intro">{introduction}</p>}
-      <TransactionNotice wallet={wallet} />
+      {wallet && <TransactionNotice wallet={wallet} />}
       {children}
     </main>
   </>;
@@ -86,7 +90,15 @@ export function useOrder() {
   const [revision, setRevision] = useState(0);
 
   useEffect(() => {
-    const text = new URLSearchParams(location.search).get("order");
+    const query = new URLSearchParams(location.search);
+    const text = query.get("order");
+    const linkChain = query.get("chain");
+    const linkVault = query.get("vault");
+    if ((linkChain && linkChain !== String(chain.id)) || (linkVault && linkVault.toLowerCase() !== vaultAddress?.toLowerCase())) {
+      setError("This agreement link belongs to a different vault or network.");
+      setReady(true);
+      return;
+    }
     if (text && /^[1-9]\d{0,77}$/.test(text) && BigInt(text) < 1n << 256n) {
       setId(BigInt(text));
     } else if (text) {
@@ -125,7 +137,7 @@ export function OrderSummary({ data }: { data: OrderData }) {
 
 export function NoVault() {
   if (vaultAddress) return null;
-  return <Notice>There is no configured settlement deployment for this site. You can <a href="/#example">try the $100 example</a> or <a href="/developers/">reproduce the mainnet circuit proof</a>.</Notice>;
+  return <Notice>The settlement vault is awaiting configuration. <a href="/proof/">View verified deployment and TapeOut evidence</a>.</Notice>;
 }
 
 export function PendingClaims({ data }: { data: OrderData }) {

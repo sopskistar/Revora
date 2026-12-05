@@ -84,20 +84,51 @@ export async function getAsset(asset?: Address, blockNumber?: bigint) {
 }
 
 export async function loadHistory(id: bigint, blockNumber: bigint) {
-  if (!vaultAddress) return [];
-  const logs = await client.request({
+  if (!vaultAddress || blockNumber < deployBlock) return { events: [], older: undefined };
+
+  // Public X Layer RPC accepts at most 100 blocks per log request.
+  const from = blockNumber > deployBlock + 699n ? blockNumber - 699n : deployBlock;
+  const windows = [];
+  for (let start = from; start <= blockNumber; start += 100n) {
+    windows.push([start, start + 99n < blockNumber ? start + 99n : blockNumber] as const);
+  }
+  const logs = (await Promise.all(windows.map(([start, end]) => client.request({
     method: "eth_getLogs",
     params: [{
       address: vaultAddress,
-      fromBlock: toHex(deployBlock),
-      toBlock: toHex(blockNumber),
+      fromBlock: toHex(start),
+      toBlock: toHex(end),
       topics: [null, padHex(toHex(id), { size: 32 })],
     }],
-  });
-  return parseEventLogs({ abi: vaultAbi, logs }).reverse();
+  })))).flat();
+  return {
+    events: parseEventLogs({ abi: vaultAbi, logs }).reverse(),
+    older: from > deployBlock ? from - 1n : undefined,
+  };
 }
 
 export type OrderData = Awaited<ReturnType<typeof loadOrder>>;
-export type OrderHistory = Awaited<ReturnType<typeof loadHistory>>;
+export type OrderHistory = Awaited<ReturnType<typeof loadHistory>>["events"];
 export type Operation = { target?: Address; abi?: typeof assetAbi; fn: string; args?: readonly unknown[] };
 export type CompletedTransaction = { hash: Hash; blockNumber: bigint };
+
+export async function listAgreements(before?: bigint) {
+  if (!vaultAddress) return undefined;
+  if (await client.getChainId() !== chain.id) throw new Error("The RPC returned an unexpected network.");
+  const blockNumber = await client.getBlockNumber({ cacheTime: 0 });
+  const common = { address: vaultAddress, abi: vaultAbi, blockNumber } as const;
+  const [total, asset] = await Promise.all([
+    client.readContract({ ...common, functionName: "orderCount" }),
+    getAsset(undefined, blockNumber),
+  ]);
+  const start = before === undefined || before > total ? total : before;
+  const size = start < 8n ? Number(start) : 8;
+  const records = [];
+  for (let offset = 0; offset < size; offset += 4) {
+    const ids = Array.from({ length: Math.min(4, size - offset) }, (_, i) => start - BigInt(offset + i));
+    records.push(...await Promise.all(ids.map(async (id) => ({
+      id, order: await client.readContract({ ...common, functionName: "getOrder", args: [id] }),
+    }))));
+  }
+  return { total, asset, blockNumber, records, older: start > BigInt(size) ? start - BigInt(size) : undefined };
+}

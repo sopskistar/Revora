@@ -1,6 +1,26 @@
 import { Brand } from "@/components/shared";
-import { Example } from "@/components/solvency";
 import { repository } from "@/web/chain";
+
+function Arrow() {
+  return <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" /></svg>;
+}
+
+function SettlementDiagram() {
+  return <figure className="mechanism" aria-labelledby="mechanism-caption">
+    <figcaption id="mechanism-caption">How one payment settles</figcaption>
+    <div className="mechanism-map">
+      <div className="mechanism-node origin"><strong>Buyer payment</strong><span>Committed agreement</span></div>
+      <svg className="mechanism-path" viewBox="0 0 1000 172" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M500 0v50q0 35-35 35H285q-35 0-35 35v52M500 50q0 35 35 35h180q35 0 35 35v52" />
+        <path className="reserve-path" d="M500 50q0 35 35 35h180q35 0 35 35v52" />
+      </svg>
+      <div className="mechanism-outcomes">
+        <div className="mechanism-node"><strong>Participant earnings</strong><span>Withdraw within the safe limit</span></div>
+        <div className="mechanism-node held"><strong>Refund reserve</strong><span>Return funds with merchant approval</span></div>
+      </div>
+    </div>
+  </figure>;
+}
 
 export default function Home() {
   return <>
@@ -8,28 +28,30 @@ export default function Home() {
     <header className="landing-header wide">
       <Brand />
       <nav aria-label="Primary">
-        <a href="#how">How it works</a><a href="/inspect/">Inspector</a><a href="/developers/">Developers</a>
+        <a href="#how">Mechanism</a><a href="/inspect/">Explorer</a><a href="/proof/">Proof</a><a href="/developers/">Developers</a>
       </nav>
-      <a href="/workspace/" className="button secondary">Open workspace</a>
+      <a href="/workspace/" className="button">Open workspace <Arrow /></a>
     </header>
-    <main id="main" className="wide">
-      <section className="hero">
-        <div className="hero-copy"><h1>Revenue flows<br />both ways.</h1>
-          <p>Reserve-backed revenue settlement for digital-product marketplaces.</p>
-          <a href="/workspace/" className="button">Create an agreement</a></div>
-        <Example />
+    <main id="main">
+      <section className="hero wide">
+        <div className="hero-type"><h1>Revenue flows<br />both ways.</h1></div>
+        <div className="hero-message">
+          <p>Refund-aware settlement for creator marketplaces, affiliate networks, and digital commerce.</p>
+          <a href="/workspace/" className="inline-link">Create an agreement <Arrow /></a>
+        </div>
+        <SettlementDiagram />
       </section>
-      <section className="story" id="how">
-        <div><h2>Who pays when the sale reverses?</h2></div>
-        <div><p>A merchant, affiliate, creator and marketplace share a $100 payment. If some have already withdrawn when the buyer requests a refund, the marketplace may have to cover the gap.</p>
-          <p>Revora holds the committed refund cap inside the order vault. With a $40 cap, participants can collectively withdraw $60. A $20 refund uses $20 of the reserve, and the other $20 stays protected.</p>
-          <p>The merchant decides whether to approve a request under the committed policy. A fully refundable order keeps the full payment reserved until protection ends.</p>
+      <section className="wide editorial" id="how">
+        <h2>Keep refunds funded after earnings are paid.</h2>
+        <div><p>When a sale is refunded after the proceeds have been distributed, the marketplace may have to recover commissions or cover the gap itself.</p>
+          <p>Revora puts each payment in a vault with a committed split and refund cap. Participants can take the portion they’ve earned that leaves the reserve covered. The merchant can approve and execute eligible refunds from that reserve.</p>
+          <a href="/inspect/" className="inline-link">Inspect a settlement <Arrow /></a>
         </div>
       </section>
-      <section className="story">
-        <div><h2>Verify the rule and the money.</h2></div>
-        <div><p>The settlement vault checks each withdrawal against participant earnings and the refund reserve. A genuine TapeOut circuit on X Layer evaluates those two conditions during withdrawal.</p>
-          <div className="button-row"><a href="/inspect/" className="button secondary">Inspect an order</a><a href="/developers/" className="inline-link">Read the integration guide</a></div>
+      <section className="wide editorial">
+        <h2>Trace every withdrawal back to its limits.</h2>
+        <div><p>The X Layer vault checks the participant’s available earnings and the reserve remaining after withdrawal. TapeOut’s Cerebr circuit combines those checks during withdrawal. Solidity enforces both limits independently.</p>
+          <a href="/proof/" className="inline-link">Verify the circuit and deployment <Arrow /></a>
         </div>
       </section>
     </main>

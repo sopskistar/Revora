@@ -13,6 +13,7 @@ import {
 } from "./shared";
 import { LiveSolvency } from "./solvency";
 import { WithdrawalForm } from "./workflows";
+import { PublicActivity } from "./protocol";
 
 const eventNames = {
   AgreementCreated: "Agreement published", OrderFunded: "Payment funded",
@@ -23,19 +24,35 @@ const eventNames = {
 
 function EventHistory({ data }: { data: OrderData }) {
   const [events, setEvents] = useState<OrderHistory>();
+  const [older, setOlder] = useState<bigint>();
+  const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
     setEvents(undefined);
+    setOlder(undefined);
     setError("");
-    void loadHistory(data.id, data.latest.number).then((history) => { if (active) setEvents(history); })
-      .catch((cause) => { if (active) setError(describeError(cause)); });
+    void loadHistory(data.id, data.latest.number).then((history) => {
+      if (active) { setEvents(history.events); setOlder(history.older); }
+    }).catch((cause) => { if (active) setError(describeError(cause)); });
     return () => { active = false; };
   }, [data.id, data.latest.number]);
+
+  async function loadOlder() {
+    if (older === undefined) return;
+    setBusy(true);
+    setError("");
+    try {
+      const history = await loadHistory(data.id, older);
+      setEvents((previous) => [...previous ?? [], ...history.events]);
+      setOlder(history.older);
+    } catch (cause) { setError(describeError(cause)); }
+    finally { setBusy(false); }
+  }
   return <section className="panel">
     <h2>Settlement timeline</h2>
-    {error ? <Notice tone="error">Could not retrieve event history. {error}</Notice> :
-      !events ? <p role="status">Reading transaction history…</p> : !events.length ? <p>No indexed events were returned.</p> :
+    {error && <Notice tone="error">Could not retrieve event history. {error}</Notice>}
+    {!events && !error ? <p role="status">Reading transaction history…</p> : !events?.length ? <p>No events in the selected block range.</p> :
         <ol className="timeline">{events.map((event) => <li key={`${event.transactionHash}-${event.logIndex}`}>
           <div><strong>{eventNames[event.eventName]}</strong>
             {"amount" in event.args && <span> {money(event.args.amount, data)}</span>}
@@ -43,6 +60,7 @@ function EventHistory({ data }: { data: OrderData }) {
           </div>
           <div className="timeline-link"><span className="meta">Block {event.blockNumber.toString()}</span><EvidenceLink kind="tx" value={event.transactionHash} /></div>
         </li>)}</ol>}
+    {older !== undefined && <button className="button secondary" onClick={loadOlder} disabled={busy}>{busy ? "Reading older blocks…" : "Load older blocks"}</button>}
   </section>;
 }
 
@@ -90,15 +108,15 @@ export function Inspector() {
   const [selected, setSelected] = useState<Address>();
   const data = state.item;
   const participant = selected ?? data?.order.terms.participants[0];
-  return <AppShell screen="inspect" title="Settlement inspector" wallet={wallet} introduction="Reconcile the buyer’s payment, refund reserve and participant withdrawals from the vault.">
+  return <AppShell screen="inspect" title="Settlement inspector" introduction="Reconcile the buyer’s payment, refund reserve and participant withdrawals from the vault.">
     <NoVault />
-    <div className="button-row"><OrderSearch route={paths.inspect} initial={state.id?.toString()} />
+    <div className="explorer-tools"><OrderSearch route={paths.inspect} initial={state.id?.toString()} />
       {data && <button className="button secondary" onClick={state.refresh}>Refresh onchain state</button>}</div>
     {state.error && <Notice tone="error">{state.error}</Notice>}
     {data ? <div className="stack">
       <OrderSummary data={data} /><LiveSolvency data={data} /><Ledger data={data} />
       <div className="work-grid">
-        <div className="stack"><EventHistory data={data} /><Evidence data={data} /></div>
+        <div className="stack"><EventHistory key={`${data.id}:${data.latest.number}`} data={data} /><Evidence data={data} /></div>
         <div className="stack">
           {participant && <>
             <label className="panel">Participant to evaluate
@@ -114,17 +132,12 @@ export function Inspector() {
           <a href={orderLink(paths.checkout, data.id)}>Open buyer receipt</a>
         </div>
       </div>
-    </div> : state.id && !state.error ? <p role="status">Reading settlement…</p> : <div className="panel">
-      <h2>Open an order to verify it</h2>
-      <p>Inspect live balances and use the withdrawal evaluator to check a proposed amount.</p>
-      <a href="/developers/#tapeout">See the pinned X Layer circuit proof</a>
-    </div>}
+    </div> : state.id && !state.error ? <p role="status">Reading settlement…</p> : <PublicActivity />}
   </AppShell>;
 }
 
 export function Developers() {
-  const wallet = useWallet();
-  return <AppShell screen="developers" title="Integration guide" wallet={wallet} introduction="Create a committed order, then read and verify its settlement from the vault.">
+  return <AppShell screen="developers" title="Integration guide" introduction="Create a committed order, then read and verify its settlement from the vault.">
     <div className="stack docs">
       <section className="panel" id="tapeout">
         <h2>Reproduce the TapeOut proof</h2>
@@ -149,7 +162,18 @@ export function Developers() {
           <li>After valid closure, release adjusted participant earnings. Anyone can call <code>settle</code> once protection is closed and the order vault balance is zero.</li>
         </ol>
         <p>Current app network: {chain.name}.</p>
-        <a href={repository}>Open the source repository and ABI</a>
+        <div className="button-row">
+          <a href={`${repository}/blob/main/web/abi.ts`}>Contract ABI</a>
+          <a href={`${repository}/blob/main/contracts/RevoraVault.sol`}>Events and custom errors</a>
+          <a href={`${repository}/blob/main/DEPLOYMENT.md`}>Deployment and verification</a>
+        </div>
+        <p>Build the transaction from the exact minor-unit amount. Simulate first, then wait for a successful receipt and verify its order event. On a stale version error, reload the agreement and request fresh approval.</p>
+        <pre><code>{`const order = await publicClient.readContract({
+  address: vault, abi: vaultAbi,
+  functionName: "getOrder", args: [orderId]
+});
+// Use order.version for refund and withdrawal.
+// A published agreement has status 1 before funding.`}</code></pre>
       </section>
     </div>
   </AppShell>;

@@ -4,7 +4,7 @@ Revora is reserve-backed revenue settlement for digital-product marketplaces. Re
 
 ## Resume
 
-Read MASTER-BUILD.md, PRODUCT.md, BUILD-STATUS.md, DECISIONS.md and this file. Check git status, recent commits and the last verification artifacts. Resume the first unfinished acceptance gate. Preserve working changes and verified evidence.
+Read MASTER-BUILD.md, PRODUCT.md, ARCHITECTURE.md, BUILD-STATUS.md, MASTER-COMPLIANCE.md, DECISIONS.md and this file. Check git status, recent commits and the last verification artifacts. Resume the first unfinished acceptance gate. Preserve working changes and verified evidence.
 
 ## Implementation rules
 
@@ -17,6 +17,14 @@ Read MASTER-BUILD.md, PRODUCT.md, BUILD-STATUS.md, DECISIONS.md and this file. C
 - Use the installed Creative Studio references and relevant design, branding, motion and QA skills before and during frontend work. Verify actual desktop, tablet and mobile screenshots and respect reduced motion.
 - Run `node --test tests/*.test.mjs` for the reference model once present, `forge test` for contracts and project scripts for frontend checks once defined. Update TEST-EVIDENCE.md with actual commands and results.
 - Commit verified milestones and push normally if the configured permissions allow it. The official submission requires the user's explicit authorization.
+
+## December 4 continuation
+
+- The owner rejected the previous visual direction and withdrew the illustrative Settlement Lab requirement. Keep financial data tied to actual records and label all fork evidence.
+- Consult the Creative Studio master direction at `~/hackathon-creative-studio/MASTER-CREATIVE-DIRECTION.md`. OpenRail and Pokter are craftsmanship references. Preserve original Revora artwork and the distinct product domain.
+- Do not produce, render or revise any video until the owner explicitly authorizes it. Preserve existing video assets.
+- Mainnet writes require the owner to confirm the dedicated funded signer. Total authorized essential gas remains 0.005 OKB. Prefer an interactive encrypted keystore and no plaintext password file.
+- Do not submit the official form.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

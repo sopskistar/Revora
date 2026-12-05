@@ -10,4 +10,4 @@ if (process.env.NEXT_PUBLIC_RPC_URL) {
   if (!["http:", "https:"].includes(rpc.protocol)) throw new Error("The RPC URL must use HTTP or HTTPS");
 }
 
-export default { output: "export", trailingSlash: true, devIndicators: false };
+export default { ...(process.env.REVORA_TEST_DIST ? { distDir: process.env.REVORA_TEST_DIST } : {}), output: "export", trailingSlash: true, devIndicators: false };

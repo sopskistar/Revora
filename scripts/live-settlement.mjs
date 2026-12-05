@@ -2,9 +2,9 @@
  * Broadcast Revora's canonical demonstration from a dedicated gas wallet.
  * The default action is read-only preflight; --broadcast enables settlement.
  */
-import { execFile } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
-import { mkdir, readFile, rename, writeFile, chmod, stat } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile, chmod } from "node:fs/promises";
 import { resolve } from "node:path";
 import { homedir } from "node:os";
 import {
@@ -31,7 +31,6 @@ const xlayer = "https://www.okx.com/web3/explorer/xlayer";
 const dataDir = local ? resolve("/tmp/revora-local-script") : resolve(homedir(), ".config/revora");
 const actorFile = resolve(dataDir, "demo-roles.json");
 const proofFile = resolve(local ? "evidence/local-script-settlement.json" : "evidence/xlayer-mainnet-settlement.json");
-const passwordFile = resolve(dataDir, "deployer-password");
 const accountName = "revora-deployer";
 const unit = 1_000_000n;
 const recipientRoles = ["affiliate", "creator", "marketplace"];
@@ -39,6 +38,18 @@ const labels = ["buyer", ...recipientRoles];
 const stringify = (value) => JSON.stringify(value, (_key, item) => typeof item === "bigint" ? item.toString() : item, 2) + "\n";
 const requireCheck = (condition, message) => { if (!condition) throw new Error(message); };
 
+function interactiveCast(args) {
+  return new Promise((resolveOutput, reject) => {
+    const command = spawn("cast", args, { stdio: ["inherit", "pipe", "inherit"] });
+    let output = "";
+    command.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
+    command.on("error", reject);
+    command.on("close", (code) => {
+      if (code === 0) resolveOutput(output.trim());
+      else reject(new Error(`Interactive Foundry command ended with status ${code}`));
+    });
+  });
+}
 async function saveJson(path, value, mode = 0o644) {
   await writeFile(path + ".tmp", stringify(value), { mode });
   await rename(path + ".tmp", path);
@@ -70,10 +81,14 @@ if (!broadcast) {
 requireCheck(signer, "Set REVORA_DEPLOYER_ADDRESS to the dedicated signer's public address");
 const merchant = getAddress(signer);
 if (!local) {
-  const permissions = await stat(passwordFile);
-  requireCheck((permissions.mode & 0o077) === 0, "Set deployer-password file permissions to 600");
-  const unlocked = await cast("cast", ["wallet", "address", "--account", accountName, "--password-file", passwordFile], { timeout: 45_000 });
-  requireCheck(getAddress(unlocked.stdout.trim()) === merchant, "The keystore does not match REVORA_DEPLOYER_ADDRESS");
+  requireCheck(process.stdin.isTTY, "Use an interactive terminal to unlock the dedicated keystore");
+  const unlocked = await interactiveCast(["wallet", "address", "--account", accountName]);
+  requireCheck(getAddress(unlocked) === merchant, "The keystore does not match REVORA_DEPLOYER_ADDRESS");
+  const [confirmedNonce, pendingNonce] = await Promise.all([
+    client.getTransactionCount({ address: merchant, blockTag: "latest" }),
+    client.getTransactionCount({ address: merchant, blockTag: "pending" }),
+  ]);
+  requireCheck(confirmedNonce === pendingNonce, "The dedicated signer has pending transactions. Reconcile them before continuing.");
   requireCheck(await client.getBalance({ address: merchant }) <= budget, "Dedicated signer balance exceeds 0.005 OKB. This script requires a physically capped funding wallet.");
 }
 const assetArtifact = await artifact("RevoraTestAsset");
@@ -156,13 +171,12 @@ async function send(label, from, { to, data = "0x", value = 0n }) {
     hash = await localWallet.sendTransaction({ account: account.address, to, data, value, gas, gasPrice, nonce, type: "legacy" });
   } else if (from === "merchant") {
     const args = [
-      "send", "--rpc-url", rpcUrl, "--account", accountName, "--password-file", passwordFile,
+      "send", "--rpc-url", rpcUrl, "--account", accountName,
       "--legacy", "--gas-limit", gas.toString(), "--gas-price", gasPrice.toString(),
       "--nonce", String(nonce), "--value", value.toString(), "--async",
       ...(to ? [to, "--data", data] : ["--create", data]),
     ];
-    const { stdout } = await cast("cast", args, { timeout: 45_000 });
-    hash = stdout.trim();
+    hash = await interactiveCast(args);
   } else {
     const wallet = createWalletClient({ chain, transport, account });
     hash = await wallet.sendTransaction({ to, data, value, gas, gasPrice, nonce, type: "legacy" });

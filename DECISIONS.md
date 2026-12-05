@@ -9,3 +9,6 @@
 | 2026-12-02 | Preserve Revora after preliminary name screening | A creator-commerce business also uses the name. Keep the mandated hackathon identity. The search is preliminary and commercial availability remains unverified |
 | 2026-12-02 | Reuse registered Cerebr circuit #1 as the withdrawal AND gate | Two mainnet RPCs reproduce the complete truth table and 51,183 standalone gas estimate. Solidity keeps independent monetary checks and binds the call to current state |
 | 2026-12-02 | Implement highest-averages rounding with fixed order tie breaks | Conservation and monotonicity hold simultaneously. At most three rounding units need explicit allocation for four participants |
+| 2026-12-04 | Replace the receipt mock with a warm editorial canvas and an unnumbered settlement diagram | Owner rejected the previous art direction and illustrative activity. Publish only confirmed records and clearly labeled previews |
+| 2026-12-04 | Separate public protocol proof from the agreement explorer | Upstream read-only evidence exists before Revora's mainnet deployment. Keep test, fork and mainnet claims independently inspectable |
+| 2026-12-04 | Add an opt-in native USDC fork check without changing the default rUSD deployment | The frozen asset can be selected by the deploy script. Real stablecoin use requires separate funding authority |

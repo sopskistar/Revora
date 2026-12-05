@@ -1,0 +1,21 @@
+# Visual QA
+
+## Before and after
+
+- [Prior landing, desktop](evidence/design/before/baseline-desktop.png) and [phone](evidence/design/before/baseline-mobile.png).
+- Redesigned landing: [1920](evidence/design/after/landing-desktop-wide.png), [1440](evidence/design/after/landing-desktop.png), [768](evidence/design/after/landing-tablet.png), [390](evidence/design/after/landing-mobile.png), [360](evidence/design/after/landing-mobile-small.png).
+- Order states, explicitly labeled local fork: [agreement builder](evidence/design/after/agreement-desktop.png), [funded checkout](evidence/design/after/checkout-funded.png), [refund preview](evidence/design/after/refund-preview.png), [unsafe withdrawal](evidence/design/after/unsafe-withdrawal-desktop.png), [public explorer](evidence/design/after/explorer-desktop.png), [inspector desktop](evidence/design/after/inspector-desktop.png), [tablet](evidence/design/after/inspector-tablet.png), [phone](evidence/design/after/inspector-mobile.png), [settled](evidence/design/after/inspector-final-desktop.png).
+
+The previous hero devoted half its width to an invented example. The new opener uses a full-width, unnumbered technical illustration. Typography and white space establish hierarchy, while the vault-derived ledger and receipt timeline carry actual financial evidence in the application. The new operational screens replace bordered cards with horizontal rules. The older landing fit more explanation within its first panel. The revised diagram communicates the relationship between funds earlier, with the detailed terms on the real order.
+
+## Critique and changes
+
+- Hallmark source scan reported zero failures. The transaction confirmation finding is a static-analysis false positive because the wallet waits for a successful receipt. Form gaps intentionally differ from editorial section spacing. Optional Puppeteer render support was unavailable. Chromium captured the actual implementation.
+- Impeccable's detector flagged Instrument Serif under an overused-font rule whose reason lists other faces. The manual review retained the existing distinctive display face, then refined mobile navigation into balanced rows and the receipt and focus states. No independent numeric critique score was assigned.
+- Browser review caught a duplicate React key on two live settlement siblings when financial changes animated, and the refinements use separately keyed financial quantities. The screenshot capture moves focus away from the skip link only after independently testing it.
+- The geometric SVG uses one prop-free asset with no animation or chart dependency. Live confirmation uses short opacity and transform transitions, with reduced motion enabled in the browser layout test. Numeric amounts and textual status remain legible without the chart's color.
+- The desktop ledger uses a horizontal scrolling region at phone width rather than clipping fields. The public log reads use a bounded page size to respect both official RPCs' 100-block range limit. No synthetic performance score was assigned.
+
+## Reference captures
+
+OpenRail landing, mobile, workspace, docs and proof rendered in Chromium. Pokter landing, discovery, public proof, workspace and developer guide rendered in Chromium. All five shared image links rendered in Chromium after the web connector returned errors. Research captures are local under `evidence/design/research/` and are excluded from publication. The [reference notes](DESIGN-REFERENCES.md) link the original sources.

@@ -44,13 +44,14 @@ NEXT_PUBLIC_VAULT_ADDRESS="$(node -p 'require("./broadcast/DeployRevora.s.sol/31
 export NEXT_PUBLIC_DEPLOY_BLOCK
 NEXT_PUBLIC_DEPLOY_BLOCK="$(node -p 'Number(require("./broadcast/DeployRevora.s.sol/31337/run-latest.json").receipts[1].blockNumber)')"
 export NEXT_TELEMETRY_DISABLED=1
+export REVORA_TEST_DIST=.next-verify
 
 node node_modules/next/dist/bin/next dev --hostname 127.0.0.1 --port "$web_port" > "$workspace_log/next.log" 2>&1 &
 web_pid=$!
 for attempt in {1..40}; do
-  if curl -fsS --max-time 3 "$web_url" >/dev/null 2>&1; then break; fi
+  if curl -fsS --max-time 10 "$web_url" >/dev/null 2>&1; then break; fi
   kill -0 "$web_pid"
   sleep 1
 done
-curl -fsS --max-time 10 "$web_url" >/dev/null
+curl -fsS --max-time 120 "$web_url" >/dev/null
 REVORA_E2E_FORK=1 REVORA_E2E_RPC="$fork_rpc" REVORA_BROWSER_URL="$web_url" npm run test:e2e

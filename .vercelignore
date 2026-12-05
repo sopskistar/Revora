@@ -3,9 +3,11 @@
 /broadcast/
 /cache/
 /e2e/
-/evidence/
+/evidence/*
+!/evidence/xlayer-tapeout-proof.json
 /out/
 /out-contracts/
 /test/
 /test-results/
 /video/
+/.next-verify/

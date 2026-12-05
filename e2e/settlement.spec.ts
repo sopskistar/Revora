@@ -3,7 +3,7 @@ import { createPublicClient, createWalletClient, http, type Address } from "viem
 import { mkdir, writeFile } from "node:fs/promises";
 
 const rpcUrl = process.env.REVORA_E2E_RPC ?? "http://127.0.0.1:8545";
-const screenshots = "evidence/screenshots";
+const screenshots = "evidence/design/after";
 const titles = ["Merchant", "Affiliate", "Creator", "Marketplace"];
 
 async function injected(browser: Browser, address: Address, baseURL: string) {
@@ -61,30 +61,33 @@ async function connect(page: Page) {
   await expect(switchButton).toHaveCount(0);
 }
 
-test("landing example, responsive layout, navigation and reduced motion", async ({ page }) => {
+test("landing, proof, responsive layout and reduced motion", async ({ page }) => {
   await mkdir(screenshots, { recursive: true });
-  await page.setViewportSize({ width: 1440, height: 940 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Revenue flowsboth ways.");
-  await expect(page.getByRole("table")).toContainText("$42");
-  await page.getByRole("button", { name: "Refund $20" }).click();
-  await expect(page.getByRole("table")).toContainText("$56");
-  await expect(page.getByRole("table")).toContainText("$42");
-  await page.getByRole("checkbox", { name: "Fully refundable" }).check();
-  await expect(page.getByRole("table").getByRole("row", { name: /Merchant/ })).toContainText("$0");
-  await page.getByRole("checkbox", { name: "Fully refundable" }).uncheck();
-  await page.getByRole("button", { name: "Funded", exact: true }).click();
-
-  for (const [name, width, height] of [["desktop", 1440, 940], ["tablet", 820, 1180], ["mobile", 390, 844]] as const) {
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Revenue flows/);
+  await expect(page.getByText("How one payment settles")).toBeVisible();
+  await expect(page.getByText("$100", { exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Open workspace" })).toBeVisible();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await page.locator("body").click({ position: { x: 1, y: 1 } });
+  for (const [name, width, height] of [["desktop-wide", 1920, 1080], ["desktop", 1440, 940], ["tablet", 768, 1024], ["mobile", 390, 844], ["mobile-small", 360, 780]] as const) {
     await page.setViewportSize({ width, height });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.evaluate(() => document.fonts.ready);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `${screenshots}/landing-${name}.png`, fullPage: true });
   }
+  await page.getByRole("link", { name: "Proof", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Protocol proof" })).toBeVisible();
+  await expect(page.getByRole("cell", { name: "0x01", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Check configured RPC" }).click();
+  await expect(page.getByText(/reported block/)).toBeVisible();
+  await page.screenshot({ path: `${screenshots}/proof-mobile.png`, fullPage: true });
   await page.getByRole("link", { name: "Developers", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Integration guide" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Reproduce the TapeOut proof" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Contract ABI" })).toBeVisible();
 });
 
 test("canonical merchant, buyer and participant flow against an X Layer fork", async ({ browser, baseURL }) => {
@@ -99,6 +102,8 @@ test("canonical merchant, buyer and participant flow against an X Layer fork", a
   await connect(merchantPage);
   await merchantPage.getByLabel("Product title").fill("Digital creator kit");
   await merchantPage.getByLabel("Buyer wallet").fill(buyer);
+  await merchantPage.getByLabel("Payment (rUSD)", { exact: true }).fill("100");
+  await merchantPage.getByLabel("Maximum refund (rUSD)", { exact: true }).fill("40");
   for (let i = 0; i < 3; i++) await merchantPage.getByRole("button", { name: "Add participant" }).click();
   for (const [index, share] of [70, 15, 10, 5].entries()) {
     await merchantPage.getByLabel(`Wallet ${index + 1}`, { exact: true }).fill(actors[index]);
@@ -124,6 +129,8 @@ test("canonical merchant, buyer and participant flow against an X Layer fork", a
   if (await approve.isVisible()) await approve.click();
   await fund.click();
   await expect(buyerPage.getByRole("heading", { name: "Buyer receipt" })).toBeVisible();
+  await expect(buyerPage.getByText("Payment funded", { exact: true })).toBeVisible();
+  await buyerPage.screenshot({ path: `${screenshots}/checkout-funded.png`, fullPage: true });
 
   const earnings = await injected(browser, merchant, baseURL);
   await earnings.goto(`/participants/?order=${id}`);
@@ -139,9 +146,15 @@ test("canonical merchant, buyer and participant flow against an X Layer fork", a
   await merchantPage.goto(`/workspace/?order=${id}`);
   await connect(merchantPage);
   await merchantPage.getByLabel("Refund amount (rUSD)").fill("20");
+  await expect(merchantPage.getByText("Estimated effect before authorization")).toBeVisible();
+  await merchantPage.screenshot({ path: `${screenshots}/refund-preview.png`, fullPage: true });
   await merchantPage.getByRole("button", { name: "Approve and refund" }).click();
   await expect(merchantPage.getByText(/refunds 20 rUSD/)).toBeVisible();
 
+  const explorer = await browser.newPage({ baseURL, viewport: { width: 1440, height: 940 } });
+  await explorer.goto("/inspect/");
+  await expect(explorer.getByRole("link", { name: /Digital creator kit/ }).first()).toBeVisible();
+  await explorer.screenshot({ path: `${screenshots}/explorer-desktop.png`, fullPage: true });
   const inspector = await browser.newPage({ baseURL, viewport: { width: 1440, height: 940 } });
   await inspector.goto(`/inspect/?order=${id}`);
   await expect(inspector.getByText("Fully covered")).toBeVisible();
@@ -178,7 +191,7 @@ test("canonical merchant, buyer and participant flow against an X Layer fork", a
   await expect(inspector.getByText("Earnings withdrawn", { exact: true })).toHaveCount(titles.length);
   await inspector.setViewportSize({ width: 1440, height: 940 });
   await inspector.screenshot({ path: `${screenshots}/inspector-final-desktop.png`, fullPage: true });
-  await writeFile("evidence/local-browser-settlement.json", JSON.stringify({
+  await writeFile("evidence/design/local-browser-settlement.json", JSON.stringify({
     environment: "Local Anvil fork of X Layer mainnet at block 77482567",
     order: id, status: "Settled", original: 100, refunded: 40, withdrawn: 60, remaining: 0,
     rejected: "Read-only evaluation of 43 rUSD from merchant; no transaction submitted",

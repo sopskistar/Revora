@@ -45,7 +45,7 @@ After the dedicated encrypted signer is ready, use its public address for read-o
 REVORA_DEPLOYER_ADDRESS=<public-address> node scripts/live-settlement.mjs
 ```
 
-The broadcaster verifies the keystore address, checks that the dedicated wallet holds at most 0.005 OKB, estimates the full lifecycle before starting, then separately estimates each transaction and records each receipt. The password file is `~/.config/revora/deployer-password` and must be readable only by its owner. Independent demo wallets use small grants from the same funded balance. Once the signer has been configured and the budget authorized, append `--broadcast`. Completion writes `evidence/xlayer-mainnet-settlement.json`. A recorded nonce without a hash requires manual review before resuming.
+The broadcaster verifies the keystore address, checks that the dedicated wallet holds at most 0.005 OKB, estimates the full lifecycle before starting, then separately estimates each transaction and records each receipt. The broadcast script unlocks the encrypted Foundry keystore interactively. It does not require a plaintext password file. Independent demo wallets use small grants from the same funded balance. Once the signer has been configured and the budget authorized, append `--broadcast`. Completion writes `evidence/xlayer-mainnet-settlement.json`. A recorded nonce without a hash requires manual review before resuming.
 
 ### Configure the dedicated signer locally
 
@@ -55,14 +55,10 @@ mkdir -p "$HOME/.foundry/keystores" "$HOME/.config/revora"
 cast wallet new --eoa "$HOME/.foundry/keystores" revora-deployer
 ```
 
-Fund its printed **public address** with at most 0.005 OKB using the **X Layer** network (chain ID 196). Keep the primary wallet separate. To allow this workspace to use the encrypted signer noninteractively, enter its keystore password locally:
+Fund its printed **public address** with at most 0.005 OKB using the **X Layer** network (chain ID 196). Keep the primary wallet separate. Use the hidden password prompt when the broadcast script runs in an interactive terminal. Share only the public address and confirmation that the secure signer is configured. Preserve the budget cap and cross-check the latest and pending nonces before any write.
 
-```sh
-read -rsp 'Revora keystore password: ' revora_password
-printf '\n'
-printf '%s\n' "$revora_password" > "$HOME/.config/revora/deployer-password"
-chmod 600 "$HOME/.config/revora/deployer-password"
-unset revora_password
-```
+## Circle native USDC
 
-Share only the public address and confirmation that the secure signer is configured.
+Circle identifies X Layer mainnet native USDC as `0xB6CEceAB302E2E4948951eE7843FC24E92933061` and X Layer testnet USDC as `0xDec90b78111Ba2fc6FC6d84d8B9ec159A2d4b9B3`. Native USDC is distinct from bridged USDC. The vault binds its asset at deployment and supports exact balance changes on funding, refund and withdrawal. USDC still has issuer and proxy controls, including pause and account restrictions, which can halt transfers. Keep the existing rUSD demo deployment plan. Any mainnet stablecoin deployment or use requires separate authorization. [Circle deployment announcement](https://www.circle.com/blog/now-available-native-usdc-cctp-on-x-layer)
+
+The pinned compatibility test approved and funded 1.00 native USDC, refunded 0.20 and withdrew 0.42 on a local fork. The remaining vault held 0.38 with 0.20 protected. These transfers were isolated to the fork. The public app has no configured settlement vault.

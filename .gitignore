@@ -178,3 +178,6 @@ vite.config.ts.timestamp-*
 
 !.env.example
 /video/node_modules
+
+/.next-verify/
+/evidence/design/research/
