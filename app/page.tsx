@@ -43,15 +43,15 @@ export default function Home() {
       </section>
       <section className="wide editorial" id="how">
         <h2>Keep refunds funded after earnings are paid.</h2>
-        <div><p>When a sale is refunded after the proceeds have been distributed, the marketplace may have to recover commissions or cover the gap itself.</p>
-          <p>Revora puts each payment in a vault with a committed split and refund cap. Participants can take the portion they’ve earned that leaves the reserve covered. The merchant can approve and execute eligible refunds from that reserve.</p>
+        <div><p>After a payout, marketplaces may have to recover commissions or cover a refund themselves.</p>
+          <p>Revora holds the agreed reserve in a vault. Participants can withdraw their share of funds outside the reserve. Merchants approve eligible refunds.</p>
           <a href="/inspect/" className="inline-link">Inspect a settlement <Arrow /></a>
         </div>
       </section>
       <section className="wide editorial">
         <h2>Trace every withdrawal back to its limits.</h2>
-        <div><p>The X Layer vault checks the participant’s available earnings and the reserve remaining after withdrawal. TapeOut’s Cerebr circuit combines those checks during withdrawal. Solidity enforces both limits independently.</p>
-          <a href="/proof/" className="inline-link">Verify the circuit and deployment <Arrow /></a>
+        <div><p>TapeOut’s Cerebr circuit checks earnings and reserve coverage together. The X Layer vault independently enforces both limits.</p>
+          <a href="/proof/" className="inline-link">Verify the proof <Arrow /></a>
         </div>
       </section>
     </main>

@@ -23,3 +23,11 @@ OpenRail landing, mobile, workspace, docs and proof rendered in Chromium. Pokter
 The [public proof capture](evidence/design/after/proof-public-desktop.png) shows a successful real RPC read on chain 196 and the still-unconfigured settlement vault. The public smoke test loaded all seven routes without signing in.
 
 Studio guidance used in this pass: Hallmark for the redesign sweep, Impeccable for craft and detection, UI UX Pro Max for table and touch guidance, Anthropic Frontend Design and Premium UI Design for hierarchy and reference comparison, Brand Identity Studio for the asset variants, Frontend Motion Design for the confirmed-ledger transition, Frontend Visual QA for browser captures, and Design System for the semantic tokens. The independent Impeccable agent critique was not run. The installed source detector was run and the rendered screens were reviewed manually.
+
+## December 5 render acceptance
+
+The live landing was captured in Chromium at 1920, 1440, 768, 390 and 360 pixels. The public smoke test passed all seven routes and found no document overflow with reduced motion enabled. [Public browser evidence](evidence/design/acceptance/public-browser.json)
+
+Hallmark's render tier flagged 127 words in a single scroll viewport and a wrapping proof link on the public landing. The refinement tightened the explanatory copy and shortened the link while preserving the editorial layout and payment diagram. Rechecking the fully loaded local static export returned **0 failures, 4 reflexes and 4 warnings**. Both local font files loaded. The copy warning fell to 92 words and the wrapping finding cleared. Hallmark reads the diagram outside its hero-content measurement, so the screenshot shows the dark diagram occupying the area that the tool reports as whitespace. The compact proof section, editorial spacing and short page remain deliberate.
+
+The revised layout was captured at the same five sizes. [Desktop](evidence/design/acceptance/refined/landing-1440.png) · [Tablet](evidence/design/acceptance/refined/landing-768.png) · [Mobile](evidence/design/acceptance/refined/landing-360.png). These captures are from the verified local export. Deployment of the refined app with live contract configuration remains pending. Independent Impeccable review awaits consent for its two reviewer agents.

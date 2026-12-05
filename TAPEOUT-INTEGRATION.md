@@ -50,3 +50,23 @@ The script reads factory registration, processor metadata and netlist, independe
 ## Vault integration verification
 
 The vault now checks circuit shape, netlist and four truth-table entries at construction. It runs a bounded processor static call both when quoting a withdrawal and during the state transition. A pinned X Layer fork test passed the complete canonical settlement against the actual processor. Fork transactions executed locally.
+
+### Final mainnet read-only acceptance
+
+Both official RPCs returned the same block hash and results at block **77,677,658**. The receipt-free calls and standalone estimate of **51,183 gas** are recorded in [the final processor proof](evidence/xlayer-tapeout-final-proof.json).
+
+| Packed byte | Participant limit (bit 0) | Reserve coverage (bit 1) | Processor output |
+| --- | --- | --- | --- |
+| `0x00` | Fails | Fails | `0x00` |
+| `0x01` | Passes | Fails | `0x00` |
+| `0x02` | Fails | Passes | `0x00` |
+| `0x03` | Passes | Passes | `0x01` |
+
+`withdraw` first checks the expected order version and caller identity, and `_quote` checks the order status. Solidity then sets bit 0 when the amount is positive and at most the caller's current availability. It sets bit 1 when the amount is at most the remaining order balance and the balance after deduction covers the outstanding obligation. The vault submits the packed byte to `eval(1, bytes)` with a 100,000-gas static call. A financially unsafe request that reaches `_quote` still calls the circuit, which returns zero. An invalid version, caller or status can be rejected before evaluation. Only `0x03 → 0x01` permits a withdrawal, and both values are recorded in the success event. The withdrawal entry point recomputes them from current storage, so a client cannot supply or reuse a favorable response.
+
+Solidity verifies the processor response against the same truth table. The circuit can block a withdrawal, and an upstream contract cannot authorize a withdrawal that fails Solidity's checks. Reverts, gas exhaustion or malformed ABI responses fail with `CircuitUnavailable`. Well-formed wrong results fail with `CircuitMismatch`. This can delay earnings until the upstream processor works again. Refund authorization, refund allocation and closing protection are separate Solidity paths. The circuit performs a one-bit decision and generates no zero-knowledge proof.
+
+```sh
+python3 scripts/tapeout-proof.py --block 0x4a1445a
+python3 scripts/tapeout-proof.py --block 0x4a1445a --rpc https://xlayerrpc.okx.com
+```

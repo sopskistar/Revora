@@ -18,8 +18,8 @@ A 100 rUSD payment with a 40-unit cap leaves 60 available. A proposed 43-unit me
 
 - [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
-- [Mainnet read-only proof](evidence/xlayer-tapeout-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault, asset and live demonstration receipts are pending the dedicated signer. The fork uses real upstream code and unbacked demo rUSD.
-- [Settlement inspector screenshots](evidence/screenshots/) and [demo storyboard](video/STORYBOARD.md). The 2:52 local-fork playback is rendered at `evidence/video/revora-demo-fork.mp4`. See the [rendering instructions](video/README.md) and [codec evidence](evidence/video/ffprobe-fork.json).
+- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault, asset and live demonstration receipts are pending the dedicated signer. The fork uses real upstream code and unbacked demo rUSD.
+- [Settlement inspector screenshots](evidence/design/after/) and [demo storyboard](video/STORYBOARD.md). The existing 2:52 recording covers the isolated fork. The final mainnet video is pending mainnet and product acceptance. [Fork video reproduction](video/README.md)
 
 ```mermaid
 flowchart LR
@@ -40,3 +40,9 @@ Reach marketplace operators and developers directly and through creator-commerce
 ## Scope and readiness
 
 Revora focuses on digital-product settlement. It excludes a full marketplace, fiat rails, lending, cross-chain transfers and dispute arbitration. It is tested on an X Layer fork and has live TapeOut read-only proof. Mainnet vault deployment and live transaction verification remain necessary for submission readiness. The official submission form is login-gated in the unauthenticated check. [Competition requirements](HACKATHON-REQUIREMENTS.md)
+
+## Judge verification
+
+1. Review the [public protocol proof](https://revora-six-sand.vercel.app/proof/) and check the configured RPC. Reproduce both accepted and denied TapeOut responses with the pinned commands in [TapeOut integration](TAPEOUT-INTEGRATION.md).
+2. Use the [developer guide](https://revora-six-sand.vercel.app/developers/) and the [fork instructions](DEPLOYMENT.md) to publish an agreement, fund its checkout, request and approve a refund, inspect a denied withdrawal, and reconcile the final settlement with the participant receipts.
+3. Before submission, attach the source-verified mainnet vault, payment asset and lifecycle receipts once available. Then link the production explorer order and final demo video. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.

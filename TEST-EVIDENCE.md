@@ -41,3 +41,17 @@ Browser evidence uses local transactions executed against a fork of the real Tap
 The December 4 production export and type check passed after correcting the typed receipt projection. The deployment smoke test returned HTTP 200 for all seven routes. A browser wallet-free network check on the public proof page reported chain 196 at block 77,663,494. The production dependency audit reported zero known vulnerabilities at verification time. This evidence establishes a public frontend and mainnet reads. It does not establish a deployed Revora vault.
 
 The final Playwright rerun passed both tests. Its canonical path published an agreement with an actual local vault, loaded the buyer's deep link, approved and funded the payment, produced an unsafe read-only quote, previewed and approved a partial refund, exercised all four participant wallets, executed the second refund and reconciled the settled order. Under reduced motion the landing rendered at 1920, 1440, 768, 390 and 360 pixels with no document overflow. The keyboard reached the skip link. [Final browser evidence](evidence/design/local-browser-settlement.json)
+
+## December 5 acceptance
+
+| Command or check | Result |
+| --- | --- |
+| `npm run test:model` | Five passed |
+| `REVORA_FORK_RPC=https://rpc.xlayer.tech forge test --use /tmp/revora-solc-0.8.28` | 15 passed. Includes two 1,024-case fuzz tests, a 16,384-call stateful invariant, the canonical TapeOut fork lifecycle and native USDC compatibility |
+| `python3 scripts/tapeout-proof.py --block 0x4a1445a` on both official endpoints | Same chain, block hash, implementation, truth table and 51,183 gas standalone estimate. [Read-only mainnet evidence](evidence/xlayer-tapeout-final-proof.json) |
+| `npm audit --omit=dev --json` | Zero reported production advisories |
+| Public Playwright smoke at five viewport widths | Each public page returned 200. Landing stayed within all five widths with reduced motion enabled. [Browser evidence](evidence/design/acceptance/public-browser.json) |
+| `REVORA_CHROMIUM=<installed Chromium> REVORA_SOLC=<Solidity 0.8.28> bash scripts/verify-browser.sh` | Both tests passed. The first attempt could not find the Chromium revision expected by Playwright. The rerun used the installed compatible Chromium and verified wallet switching, order creation, funding, refund approval, withdrawal gating and final reconciliation. [Fork browser evidence](evidence/design/acceptance/fork-browser-settlement.json) |
+| `npm run typecheck` and `npm run build` | Passed. The final build exported all seven public routes |
+
+The approval, refunds and withdrawals in the Foundry tests executed on a fork. The only current Revora mainnet evidence is from read-only RPC calls.

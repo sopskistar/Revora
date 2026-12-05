@@ -22,7 +22,7 @@ Read MASTER-BUILD.md, PRODUCT.md, ARCHITECTURE.md, BUILD-STATUS.md, MASTER-COMPL
 
 - The owner rejected the previous visual direction and withdrew the illustrative Settlement Lab requirement. Keep financial data tied to actual records and label all fork evidence.
 - Consult the Creative Studio master direction at `~/hackathon-creative-studio/MASTER-CREATIVE-DIRECTION.md`. OpenRail and Pokter are craftsmanship references. Preserve original Revora artwork and the distinct product domain.
-- Do not produce, render or revise any video until the owner explicitly authorizes it. Preserve existing video assets.
+- The final mainnet demo video is authorized once mainnet deployment, meaningful TapeOut verification, financial acceptance and frontend acceptance have passed. Preserve existing video assets until that gate.
 - Mainnet writes require the owner to confirm the dedicated funded signer. Total authorized essential gas remains 0.005 OKB. Prefer an interactive encrypted keystore and no plaintext password file.
 - Do not submit the official form.
 

@@ -1,0 +1,66 @@
+{
+  "origin": "https://revora-six-sand.vercel.app",
+  "capturedAt": "2026-12-05T05:15:58.556Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "title": "Revora — Revenue flows both ways"
+    },
+    "/workspace/": {
+      "status": 200,
+      "title": "Merchant workspace | Revora"
+    },
+    "/checkout/": {
+      "status": 200,
+      "title": "Buyer checkout | Revora"
+    },
+    "/participants/": {
+      "status": 200,
+      "title": "Participant earnings | Revora"
+    },
+    "/inspect/": {
+      "status": 200,
+      "title": "Settlement inspector | Revora"
+    },
+    "/proof/": {
+      "status": 200,
+      "title": "Protocol proof | Revora"
+    },
+    "/developers/": {
+      "status": 200,
+      "title": "Integration guide | Revora"
+    }
+  },
+  "responsive": {
+    "360": {
+      "width": 360,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-360.png"
+    },
+    "390": {
+      "width": 390,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-390.png"
+    },
+    "768": {
+      "width": 768,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-768.png"
+    },
+    "1440": {
+      "width": 1440,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-1440.png"
+    },
+    "1920": {
+      "width": 1920,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-1920.png"
+    }
+  }
+}
