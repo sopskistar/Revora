@@ -17,6 +17,8 @@ Deployment cost **0.000097725896143824 OKB**. After deployment the dedicated sig
 
 The saved deployment checkpoint contains the two confirmed deployment transactions. The first payment, refunds, withdrawals and final settlement require interactive role signatures. A rejected dry run appears as an RPC result with no explorer receipt. Additional public cases are subject to the same budget and must exercise a distinct behavior. A partial refund before withdrawals and two successive refunds are already part of the canonical sequence. An uneven 50/30/20 split across seven smallest units is covered by the local security suite. Native USDC needs separate approval and the public buyer wallet printed by encrypted role setup.
 
+An additional mainnet rounding run, if still needed after acceptance of the canonical order, can reuse the buyer, merchant and two funded participant roles. Its plan involves nine transactions for one agreement, approval, funding, refund, reserve closure, three withdrawals and finalization. It needs 0.000007 unbacked rUSD and would return 0.000002 to the buyer. A provisional one-million-unit execution allowance costs about 0.000024 OKB at the buffered deployment fee quote. Exact per-wallet OKB needs and remaining aggregate allowance depend on the canonical receipts and fresh gas estimates.
+
 To verify the persisted deployment and settlement receipts independently:
 
 ```sh
@@ -24,4 +26,4 @@ forge build
 node scripts/verify-mainnet.mjs
 ```
 
-The verifier queries both official X Layer endpoints and compares deployment input, runtime, immutable settings, sender, nonce, receipt, and gas. When a canonical settlement is present, it also verifies its onchain final accounting and all four TapeOut withdrawal events. [TapeOut integration](TAPEOUT-INTEGRATION.md) · [Security casebook](ATTACKS.md)
+The verifier queries both official X Layer endpoints and compares deployment input, runtime, immutable settings, sender, nonce, receipt, and gas. When a canonical settlement is present, it also checks the order events, rUSD transfers, final balances and all four TapeOut withdrawal events. [TapeOut integration](TAPEOUT-INTEGRATION.md) · [Security casebook](ATTACKS.md)

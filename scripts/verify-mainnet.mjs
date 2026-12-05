@@ -62,9 +62,15 @@ async function verify(rpc) {
     const checkedEvent = (label, eventName) => {
       const receipt = receipts[label];
       assert.ok(receipt, `Missing receipt for ${label}`);
+      assert.equal(getAddress(receipt.to), proof.vault);
       const [event] = parseEventLogs({ abi: vault.abi, eventName, logs: receipt.logs.filter((log) => getAddress(log.address) === proof.vault) });
       assert.equal(event?.args.orderId, id, `${label} emitted no matching ${eventName}`);
       return event.args;
+    };
+    const checkedTransfer = (receipt, from, to, value) => {
+      const transfers = parseEventLogs({ abi: asset.abi, eventName: 'Transfer', logs: receipt.logs.filter((log) => getAddress(log.address) === proof.token) });
+      assert.equal(transfers.length, 1, `Unexpected rUSD transfer count for ${receipt.transactionHash}`);
+      assert.deepEqual(transfers[0].args, { from, to, value });
     };
     const [order, balances] = await Promise.all([read('getOrder', [id]), read('getBalances', [id])]);
     assert.equal(order.status, 4);
@@ -78,9 +84,13 @@ async function verify(rpc) {
     assert.equal(agreement.buyer, getAddress(proof.actors.buyer));
     assert.equal(agreement.policy, order.policy);
     assert.equal(checkedEvent('Fund 100 rUSD order', 'OrderFunded').amount, order.terms.payment);
+    checkedTransfer(receipts['Fund 100 rUSD order'], agreement.buyer, proof.vault, order.terms.payment);
     assert.equal(checkedEvent('Request 20 rUSD refund', 'RefundRequested').amount, 20_000_000n);
     assert.equal(checkedEvent('Refund 20 rUSD', 'Refunded').total, 20_000_000n);
     assert.equal(checkedEvent('Refund remaining 20 rUSD', 'Refunded').total, order.refunded);
+    for (const label of ['Refund 20 rUSD', 'Refund remaining 20 rUSD']) {
+      checkedTransfer(receipts[label], proof.vault, agreement.buyer, 20_000_000n);
+    }
     checkedEvent('Close protection', 'ProtectionClosed');
     assert.equal(checkedEvent('Finalize settlement', 'Settled').version, order.version);
     assert.deepEqual(order.paid, [42_000_000n, 9_000_000n, 6_000_000n, 3_000_000n]);
@@ -92,6 +102,7 @@ async function verify(rpc) {
       assert.equal(event.args.amount, BigInt(amount));
       assert.equal(event.args.circuitInput, 3);
       assert.equal(event.args.circuitOutput, 1);
+      checkedTransfer(receipt, proof.vault, participant, BigInt(amount));
     }
     assert.equal(Object.keys(proof.tapeOutWithdrawals).length, 4);
   }
