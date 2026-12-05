@@ -18,7 +18,7 @@ A 100 rUSD payment with a 40-unit cap leaves 60 available. A proposed 43-unit me
 
 - [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
-- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault, asset and live demonstration receipts are pending the dedicated signer. The fork uses real upstream code and unbacked demo rUSD.
+- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault, asset and live demonstration receipts are pending interactive deployment signing. The fork uses real upstream code and unbacked demo rUSD.
 - [Settlement inspector screenshots](evidence/design/after/) and [demo storyboard](video/STORYBOARD.md). The existing 2:52 recording covers the isolated fork. The final mainnet video is pending mainnet and product acceptance. [Fork video reproduction](video/README.md)
 
 ```mermaid

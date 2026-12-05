@@ -54,9 +54,12 @@ async function injected(browser: Browser, address: Address, baseURL: string) {
 
 async function connect(page: Page) {
   const button = page.getByRole("button", { name: "Connect wallet" });
-  if (await button.isVisible()) await button.click();
   const switchButton = page.getByRole("button", { name: "Switch network" });
-  await expect(switchButton).toBeVisible();
+  // A static preview can paint the button before the client attaches its handler.
+  await expect(async () => {
+    if (await button.isVisible()) await button.click();
+    await expect(switchButton).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 20_000 });
   await switchButton.click();
   await expect(switchButton).toHaveCount(0);
 }

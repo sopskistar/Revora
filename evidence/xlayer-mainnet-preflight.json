@@ -1,0 +1,31 @@
+{
+  "environment": "X Layer mainnet (read-only signer and fee preflight)",
+  "dateUtc": "2026-12-05",
+  "repositoryHead": "5ed1ebefc100dfc382761aa734b554af2644515b",
+  "chainId": 196,
+  "blockNumber": 77718748,
+  "rpcEndpoints": [
+    "https://rpc.xlayer.tech",
+    "https://xlayerrpc.okx.com"
+  ],
+  "signer": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+  "balanceWei": "500000000000000",
+  "latestNonce": 0,
+  "pendingNonce": 0,
+  "signerCode": "0x",
+  "quotedGasPriceWei": "20000001",
+  "authorizedGasCeilingWei": "5000000000000000",
+  "observedGasOracleFees": {
+    "l1FeeUpperBoundFor25000BytesWei": "0",
+    "operatorFeeFor8000000GasWei": "0"
+  },
+  "canonicalPlanningAllowanceWei": "192000016000000",
+  "roleGasGrantTotalWei": "160000012000000",
+  "deploymentSimulation": {
+    "status": "passed",
+    "estimatedGas": 5293484,
+    "estimatedMaxFeePerGasWei": "40000001",
+    "estimatedNativeFeeWei": "211739365293484"
+  },
+  "realTransactionsInThisPreflight": []
+}

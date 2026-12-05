@@ -1,0 +1,71 @@
+{
+  "origin": "https://revora-six-sand.vercel.app",
+  "capturedAt": "2026-12-05T16:22:31.598Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "title": "Revora \u2014 Revenue flows both ways"
+    },
+    "/workspace/": {
+      "status": 200,
+      "title": "Merchant workspace | Revora"
+    },
+    "/checkout/": {
+      "status": 200,
+      "title": "Buyer checkout | Revora"
+    },
+    "/participants/": {
+      "status": 200,
+      "title": "Participant earnings | Revora"
+    },
+    "/inspect/": {
+      "status": 200,
+      "title": "Settlement inspector | Revora"
+    },
+    "/proof/": {
+      "status": 200,
+      "title": "Protocol proof | Revora"
+    },
+    "/developers/": {
+      "status": 200,
+      "title": "Integration guide | Revora"
+    }
+  },
+  "responsive": {
+    "360": {
+      "width": 360,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-360.png",
+      "sha256": "05ce74b0e9333d99841c25ab5015aa9ec02a1458937af42c6c120321a8863a9f"
+    },
+    "390": {
+      "width": 390,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-390.png",
+      "sha256": "10004f7e339da89163280fb2c9c1741714b126d5d80bebd2ed4773a35678d082"
+    },
+    "768": {
+      "width": 768,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-768.png",
+      "sha256": "fe261508434258f1b0038f78a26beb9b7bcc466915d7cdded25a98ac80a06ef7"
+    },
+    "1440": {
+      "width": 1440,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-1440.png",
+      "sha256": "e3fdfdbfe42d3a32c35b519b1466155a0ba45b770d8c8c34319b0ce1a3c1847e"
+    },
+    "1920": {
+      "width": 1920,
+      "reducedMotion": true,
+      "heading": "Revenue flowsboth ways.",
+      "screenshot": "landing-1920.png",
+      "sha256": "cb1ad77731867525994315a8a8692f965d4a962374004b31a70c832da03c9d9c"
+    }
+  }
+}

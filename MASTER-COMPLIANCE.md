@@ -8,7 +8,7 @@ The original MASTER-BUILD.md is preserved. The December 4 correction replaces th
 | Actual product | Merchant agreement builder, buyer checkout, refund actions and participant withdrawals use the vault |
 | Public evidence | Explorer reads chain state when configured. Proof route separates local tests, fork execution, mainnet reads and settlement writes |
 | Genuine stablecoin | Circle native USDC reviewed in the existing architecture. See DEPLOYMENT.md and TEST-EVIDENCE.md |
-| Signer and deployment | Dedicated keystore creation requires the owner's hidden terminal input. Await funding and readiness confirmation. Essential gas cap 0.005 OKB |
+| Signer and deployment | Existing encrypted deployer located and funding confirmed on X Layer. Interactive signing is pending in the owner's terminal. Essential gas cap 0.005 OKB |
 | Design and responsive verification | DESIGN-REFERENCES.md, DESIGN-SYSTEM.md, VISUAL-QA.md |
 | Video | Final production authorized after mainnet, TapeOut, financial and frontend acceptance. Existing assets preserved |
 | Hackathon form | Owner submission only |

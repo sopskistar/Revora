@@ -4,18 +4,19 @@
  */
 import { execFile, spawn } from "node:child_process";
 import { promisify } from "node:util";
-import { mkdir, readFile, rename, writeFile, chmod } from "node:fs/promises";
+import { access, readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { homedir } from "node:os";
 import {
   createPublicClient, createWalletClient, defineChain, encodeDeployData, encodeFunctionData,
-  formatEther, getAddress, http, keccak256, parseEventLogs, toHex, zeroHash,
+  formatEther, getAddress, http, keccak256, parseAbi, parseEventLogs, toHex, zeroHash,
 } from "viem";
-import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 
 const cast = promisify(execFile);
 const local = process.argv.includes("--local");
 const broadcast = process.argv.includes("--broadcast");
+const prepareRoles = process.argv.includes("--prepare-roles");
+const deployOnly = process.argv.includes("--deploy-only");
 const rpcUrl = local ? (process.env.REVORA_E2E_RPC || "http://127.0.0.1:8545") : "https://rpc.xlayer.tech";
 const chain = defineChain({
   id: local ? 31337 : 196,
@@ -27,20 +28,26 @@ const transport = http();
 const client = createPublicClient({ chain, transport });
 const processor = getAddress("0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF");
 const budget = 5_000_000_000_000_000n;
+const feeOracle = "0x420000000000000000000000000000000000000F";
+const feeAbi = parseAbi([
+  "function getL1FeeUpperBound(uint256 unsignedTxSize) view returns (uint256)",
+  "function getOperatorFee(uint256 gasUsed) view returns (uint256)",
+]);
 const xlayer = "https://www.okx.com/web3/explorer/xlayer";
-const dataDir = local ? resolve("/tmp/revora-local-script") : resolve(homedir(), ".config/revora");
-const actorFile = resolve(dataDir, "demo-roles.json");
 const proofFile = resolve(local ? "evidence/local-script-settlement.json" : "evidence/xlayer-mainnet-settlement.json");
 const accountName = "revora-deployer";
 const unit = 1_000_000n;
 const recipientRoles = ["affiliate", "creator", "marketplace"];
 const labels = ["buyer", ...recipientRoles];
+const roleKeystore = (role) => `revora-${role}`;
 const stringify = (value) => JSON.stringify(value, (_key, item) => typeof item === "bigint" ? item.toString() : item, 2) + "\n";
 const requireCheck = (condition, message) => { if (!condition) throw new Error(message); };
 
 function interactiveCast(args) {
   return new Promise((resolveOutput, reject) => {
-    const command = spawn("cast", args, { stdio: ["inherit", "pipe", "inherit"] });
+    // Foundry reads the password directly from the controlling terminal.
+    const { ETH_PASSWORD, ETH_PASSWORD_FILE, CAST_PASSWORD, ...env } = process.env;
+    const command = spawn("cast", args, { env, stdio: ["inherit", "pipe", "inherit"] });
     let output = "";
     command.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
     command.on("error", reject);
@@ -62,6 +69,27 @@ async function artifact(name) {
   return readJson(resolve(`out-contracts/${name}.sol/${name}.json`));
 }
 
+requireCheck(!prepareRoles || (!local && !broadcast), "Prepare roles as a separate, offline step");
+requireCheck(!deployOnly || (!local && broadcast), "Use --deploy-only with --broadcast on X Layer mainnet");
+if (prepareRoles) {
+  requireCheck(process.stdin.isTTY, "Use an interactive terminal to prepare encrypted role keystores");
+  const directory = resolve(homedir(), ".foundry/keystores");
+  process.umask(0o077);
+  for (const label of labels) {
+    const name = roleKeystore(label);
+    try { await access(resolve(directory, name)); }
+    catch (cause) {
+      if (cause.code !== "ENOENT") throw cause;
+      console.log(`Set a hidden keystore password for ${label}.`);
+      await interactiveCast(["wallet", "new", "--eoa", directory, name]);
+    }
+    console.log(`Unlock ${name} to derive its public address.`);
+    const address = getAddress(await interactiveCast(["wallet", "address", "--account", name]));
+    console.log(`${label}: ${address}`);
+  }
+  process.exit(0);
+}
+
 requireCheck(await client.getChainId() === chain.id, "Unexpected chain ID");
 const [latest, marketGasPrice] = await Promise.all([client.getBlock(), client.getGasPrice()]);
 const processorCode = await client.getCode({ address: processor });
@@ -71,15 +99,30 @@ console.log(`${chain.name} · block ${latest.number} · quoted gas price ${marke
 const localWallet = local ? createWalletClient({ chain, transport }) : null;
 const localAccounts = localWallet ? await localWallet.getAddresses() : [];
 const signer = local ? localAccounts[5] : process.env.REVORA_DEPLOYER_ADDRESS;
+const existing = await readJson(proofFile);
 if (!broadcast) {
   if (signer) {
-    const balance = await client.getBalance({ address: getAddress(signer) });
-    console.log(`Dedicated signer balance: ${formatEther(balance)} OKB`);
+    const address = getAddress(signer);
+    const [balance, latestNonce, pendingNonce, code] = await Promise.all([
+      client.getBalance({ address }),
+      client.getTransactionCount({ address, blockTag: "latest" }),
+      client.getTransactionCount({ address, blockTag: "pending" }),
+      client.getCode({ address }),
+    ]);
+    console.log(`Dedicated signer ${address}: ${formatEther(balance)} OKB; latest nonce ${latestNonce}; pending nonce ${pendingNonce}; code ${code && code !== "0x" ? "present" : "none"}`);
+    console.log(`Settlement checkpoint: ${existing ? proofFile : "none on disk"}`);
   }
   process.exit(0);
 }
 requireCheck(signer, "Set REVORA_DEPLOYER_ADDRESS to the dedicated signer's public address");
 const merchant = getAddress(signer);
+if (existing) {
+  requireCheck(existing.chainId === chain.id && existing.dedicatedSigner === merchant, "Existing proof belongs to a different deployment or signer");
+  if (existing.finished) {
+    console.log(`Recorded settlement already complete: ${proofFile}`);
+    process.exit(0);
+  }
+}
 if (!local) {
   requireCheck(process.stdin.isTTY, "Use an interactive terminal to unlock the dedicated keystore");
   const unlocked = await interactiveCast(["wallet", "address", "--account", accountName]);
@@ -89,31 +132,14 @@ if (!local) {
     client.getTransactionCount({ address: merchant, blockTag: "pending" }),
   ]);
   requireCheck(confirmedNonce === pendingNonce, "The dedicated signer has pending transactions. Reconcile them before continuing.");
+  requireCheck(existing || confirmedNonce === 0, "Signer has prior mainnet writes and no settlement checkpoint. Reconcile its transaction history before deploying.");
   requireCheck(await client.getBalance({ address: merchant }) <= budget, "Dedicated signer balance exceeds 0.005 OKB. This script requires a physically capped funding wallet.");
 }
 const assetArtifact = await artifact("RevoraTestAsset");
 const vaultArtifact = await artifact("RevoraVault");
 requireCheck(assetArtifact && vaultArtifact, "Build the Foundry artifacts before broadcasting");
 
-await mkdir(dataDir, { recursive: true, mode: 0o700 });
-let keys = local ? null : await readJson(actorFile);
-if (!local && !keys) {
-  keys = Object.fromEntries(labels.map((label) => [label, generatePrivateKey()]));
-  await saveJson(actorFile, keys, 0o600);
-  await chmod(actorFile, 0o600);
-}
-const actors = local
-  ? Object.fromEntries(labels.map((label, index) => [label, { address: localAccounts[index + 6] }]))
-  : Object.fromEntries(labels.map((label) => [label, privateKeyToAccount(keys[label])]));
-
-const existing = await readJson(proofFile);
-if (existing) {
-  requireCheck(existing.chainId === chain.id && existing.dedicatedSigner === merchant, "Existing proof belongs to a different deployment or signer");
-  if (existing.finished) {
-    console.log(`Recorded settlement already complete: ${proofFile}`);
-    process.exit(0);
-  }
-}
+const actors = {};
 const proof = existing ?? {
   network: chain.name,
   chainId: chain.id,
@@ -123,25 +149,35 @@ const proof = existing ?? {
   circuitId: 1,
   budgetWei: budget.toString(),
   demoAsset: "Unbacked rUSD on X Layer",
-  actors: Object.fromEntries(labels.map((label) => [label, actors[label].address])),
+  actors: {},
   transactions: {},
 };
-for (const label of labels) {
-  requireCheck(proof.actors[label] === actors[label].address, "Secure demo signer state is missing or incompatible with proof");
-}
 const save = () => saveJson(proofFile, proof);
 const friendly = (value) => local ? value : `${xlayer}/tx/${value}`;
 const spent = () => Object.values(proof.transactions).reduce((total, transaction) => total + BigInt(transaction.costWei ?? "0"), 0n);
+
+async function rollupFeeBound(transactionBytes, gas) {
+  if (local) return 0n;
+  const options = { address: feeOracle, abi: feeAbi };
+  const [dataFee, operatorFee] = await Promise.all([
+    client.readContract({ ...options, functionName: "getL1FeeUpperBound", args: [transactionBytes] }),
+    client.readContract({ ...options, functionName: "getOperatorFee", args: [gas] }),
+  ]);
+  return dataFee + operatorFee;
+}
 
 async function confirm(label, hash) {
   const receipt = await client.waitForTransactionReceipt({ hash, timeout: 120_000 });
   const raw = await client.request({ method: "eth_getTransactionReceipt", params: [hash] });
   const l1Fee = raw && "l1Fee" in raw && raw.l1Fee ? BigInt(raw.l1Fee) : 0n;
-  const cost = receipt.gasUsed * receipt.effectiveGasPrice + l1Fee;
+  const operatorFee = raw?.operatorFee
+    ? BigInt(raw.operatorFee)
+    : BigInt(raw?.operatorFeeConstant ?? 0) + receipt.gasUsed * BigInt(raw?.operatorFeeScalar ?? 0) / 1_000_000n;
+  const cost = receipt.gasUsed * receipt.effectiveGasPrice + l1Fee + operatorFee;
   proof.transactions[label] = {
     ...proof.transactions[label], hash, url: friendly(hash), block: receipt.blockNumber.toString(),
     status: receipt.status, gasUsed: receipt.gasUsed.toString(), effectiveGasPriceWei: receipt.effectiveGasPrice.toString(),
-    additionalL1FeeWei: l1Fee.toString(), costWei: cost.toString(), contractAddress: receipt.contractAddress,
+    additionalL1FeeWei: l1Fee.toString(), operatorFeeWei: operatorFee.toString(), costWei: cost.toString(), contractAddress: receipt.contractAddress,
   };
   proof.totalGasWei = spent().toString();
   await save();
@@ -159,27 +195,28 @@ async function send(label, from, { to, data = "0x", value = 0n }) {
   const gas = (estimate * 125n + 99n) / 100n;
   const currentPrice = local ? ((await client.getBlock()).baseFeePerGas ?? marketGasPrice) : await client.getGasPrice();
   const gasPrice = currentPrice * 12n / 10n + 1n;
-  const maxCost = gas * gasPrice;
+  // Reserve space for a signed legacy transaction envelope above the calldata size.
+  const maxRollupFeeWei = await rollupFeeBound(BigInt((data.length - 2) / 2 + 200), gas);
+  const maxCost = gas * gasPrice + maxRollupFeeWei;
   requireCheck(spent() + maxCost <= budget, `${label} exceeds remaining gas budget`);
   requireCheck(await client.getBalance({ address: account.address }) >= maxCost + value, `${from} has insufficient approved gas funding`);
   const nonce = await client.getTransactionCount({ address: account.address, blockTag: "pending" });
-  proof.transactions[label] = { gasEstimate: estimate.toString(), gasLimit: gas.toString(), maxGasPriceWei: gasPrice.toString(), from: account.address, nonce };
+  proof.transactions[label] = { gasEstimate: estimate.toString(), gasLimit: gas.toString(), maxGasPriceWei: gasPrice.toString(), maxRollupFeeWei: maxRollupFeeWei.toString(), from: account.address, nonce };
   await save();
 
   let hash;
   if (localWallet) {
     hash = await localWallet.sendTransaction({ account: account.address, to, data, value, gas, gasPrice, nonce, type: "legacy" });
-  } else if (from === "merchant") {
+  } else {
+    const name = from === "merchant" ? accountName : roleKeystore(from);
+    console.log(`${label}: unlock ${name} to sign on X Layer mainnet.`);
     const args = [
-      "send", "--rpc-url", rpcUrl, "--account", accountName,
+      "send", "--rpc-url", rpcUrl, "--account", name, "--from", account.address,
       "--legacy", "--gas-limit", gas.toString(), "--gas-price", gasPrice.toString(),
       "--nonce", String(nonce), "--value", value.toString(), "--async",
       ...(to ? [to, "--data", data] : ["--create", data]),
     ];
     hash = await interactiveCast(args);
-  } else {
-    const wallet = createWalletClient({ chain, transport, account });
-    hash = await wallet.sendTransaction({ to, data, value, gas, gasPrice, nonce, type: "legacy" });
   }
   requireCheck(/^0x[0-9a-fA-F]{64}$/.test(hash), `Unexpected transaction hash format for ${label}`);
   proof.transactions[label].hash = hash;
@@ -189,8 +226,12 @@ async function send(label, from, { to, data = "0x", value = 0n }) {
 
 if (!local && !Object.keys(proof.transactions).length) {
   const livePrice = await client.getGasPrice();
-  const planningCost = 8_000_000n * (livePrice * 12n / 10n + 1n);
+  const planningGas = 8_000_000n;
+  const planningCost = planningGas * (livePrice * 12n / 10n + 1n) + 20n * await rollupFeeBound(25_000n, planningGas);
+  const roleGrants = BigInt(labels.length) * 1_000_000n * (livePrice * 2n + 1n);
   requireCheck(planningCost <= budget, "Projected full demonstration exceeds the authorized gas budget");
+  requireCheck(await client.getBalance({ address: merchant }) >= planningCost + roleGrants, "Dedicated signer balance is below the buffered lifecycle and role funding requirement");
+  console.log(`Full lifecycle fee allowance: ${formatEther(planningCost)} OKB; role gas funding: up to ${formatEther(roleGrants)} OKB.`);
 }
 const assetDeployment = await send("Deploy test asset", "merchant", {
   data: encodeDeployData({ abi: assetArtifact.abi, bytecode: assetArtifact.bytecode.object }),
@@ -203,6 +244,25 @@ const vault = getAddress(vaultDeployment.contractAddress);
 proof.token = token;
 proof.vault = vault;
 proof.vaultDeploymentBlock = vaultDeployment.blockNumber.toString();
+await save();
+
+if (deployOnly) {
+  console.log(`Deployment saved to ${proofFile}. Vault ${vault}; asset ${token}.`);
+  process.exit(0);
+}
+
+for (const [index, label] of labels.entries()) {
+  let address = localAccounts[index + 6];
+  if (!local) {
+    const name = roleKeystore(label);
+    console.log(`Unlock ${name} to verify its public address.`);
+    address = getAddress(await interactiveCast(["wallet", "address", "--account", name]));
+  }
+  requireCheck(!proof.actors[label] || proof.actors[label] === address, "Role keystore is incompatible with the existing settlement proof");
+  actors[label] = { address };
+}
+requireCheck(new Set([merchant, ...Object.values(actors).map(({ address }) => address)]).size === labels.length + 1, "Settlement roles must use distinct wallets");
+proof.actors = Object.fromEntries(labels.map((label) => [label, actors[label].address]));
 await save();
 
 if (!local) {
@@ -267,7 +327,12 @@ if (!proof.partial) {
 }
 for (const [index, role] of ["merchant", ...recipientRoles].entries()) {
   const amount = [42n, 9n, 6n, 3n][index] * unit;
-  await versioned(`Withdraw ${amount / unit} rUSD as ${role}`, role, "withdraw", [amount], id);
+  const receipt = await versioned(`Withdraw ${amount / unit} rUSD as ${role}`, role, "withdraw", [amount], id);
+  const [event] = parseEventLogs({ abi: vaultArtifact.abi, eventName: "Withdrawal", logs: receipt.logs.filter((log) => getAddress(log.address) === vault) });
+  requireCheck(event?.args.orderId === id && event.args.participant === participantAddresses[index] && event.args.amount === amount && event.args.circuitInput === 3 && event.args.circuitOutput === 1, `Unexpected TapeOut withdrawal event for ${role}`);
+  proof.tapeOutWithdrawals ??= {};
+  proof.tapeOutWithdrawals[role] = { hash: receipt.transactionHash, ...event.args };
+  await save();
 }
 await versioned("Refund remaining 20 rUSD", "merchant", "refund", [20n * unit, key("remaining")], id);
 await versioned("Close protection", "merchant", "closeProtection", [], id);

@@ -55,3 +55,16 @@ The final Playwright rerun passed both tests. Its canonical path published an ag
 | `npm run typecheck` and `npm run build` | Passed. The final build exported all seven public routes |
 
 The approval, refunds and withdrawals in the Foundry tests executed on a fork. The only current Revora mainnet evidence is from read-only RPC calls.
+
+## December 5 funded-signer continuation
+
+| Check | Result |
+| --- | --- |
+| Both official X Layer RPCs | Agreed at block 77,718,748 on chain 196, 0.0005 OKB in the dedicated signer, latest and pending nonce 0 and 20,000,001 wei per gas. [Read-only preflight](evidence/xlayer-mainnet-preflight.json) |
+| Foundry deployment simulation from the funded address | Both constructors ran on chain 196 simulation. Foundry estimated 5,293,484 gas. No signed deployment was part of the simulation |
+| `node --test tests/*.test.mjs` and `npm run test:model` | Passed. Five model tests in the expanded output |
+| `REVORA_FORK_RPC=https://rpc.xlayer.tech forge test --use /tmp/revora-solc-0.8.28` | 15 passed. The first sandboxed run could not resolve RPC DNS. The rerun passed both upstream-dependent fork tests |
+| Updated broadcaster on a disposable fork | 15 successful local receipts, 5,796,724 execution gas and four `Withdrawal` events with TapeOut input 3 and output 1. The 43 rUSD call reverted as expected. Final order accounting reconciled 100 = 40 + 60 + 0 |
+| `bash scripts/verify-browser.sh` with installed Chromium and pinned solc | First run passed layout and reached participant withdrawals before a wallet-connect timing failure. After a test helper fix, both scenarios passed and the browser reconciled the settled fork order |
+| Production export, type check and dependency audit | Passed `npm run build` and `npm run typecheck`. `npm audit --omit=dev --json` reported zero known production advisories |
+| Existing Vercel production browser check | Seven routes returned HTTP 200. Five reduced-motion viewport captures showed no horizontal overflow and matched the committed acceptance screenshots byte for byte. Reviewed desktop, tablet and phone captures. [Live browser check](evidence/design/acceptance/refined/public-browser-live.json) |
