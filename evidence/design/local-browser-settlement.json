@@ -1,0 +1,24 @@
+{
+  "environment": "Local Anvil fork of X Layer mainnet at block 77482567",
+  "order": "1",
+  "status": "Settled",
+  "original": 100,
+  "refunded": 40,
+  "withdrawn": 60,
+  "remaining": 0,
+  "rejected": "Read-only evaluation of 43 rUSD from merchant; no transaction submitted",
+  "timeline": [
+    "Settlement finalizedBlock 774825820xdbd7e0…fd59c",
+    "Protection closedBlock 774825810x64e4c0…690f2",
+    "Refund paid 20 rUSDBlock 774825800xfb5af3…6d716",
+    "Earnings withdrawn 3 rUSDTapeOut input 0x03 and output 0x01Block 774825790x05df70…46b49",
+    "Earnings withdrawn 6 rUSDTapeOut input 0x03 and output 0x01Block 774825780x471c3d…ebedc",
+    "Earnings withdrawn 9 rUSDTapeOut input 0x03 and output 0x01Block 774825770x8c729b…61129",
+    "Earnings withdrawn 42 rUSDTapeOut input 0x03 and output 0x01Block 774825760x21743e…a54ea",
+    "Refund paid 20 rUSDBlock 774825750x7a07ba…db92a",
+    "Request resolvedBlock 774825750x7a07ba…db92a",
+    "Refund requested 20 rUSDBlock 774825740x567b48…d4775",
+    "Payment funded 100 rUSDBlock 774825730x05eb99…ebc5b",
+    "Agreement publishedBlock 774825700x44e433…5f988"
+  ]
+}

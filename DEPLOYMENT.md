@@ -9,8 +9,9 @@
 | Processor | `0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF` |
 | Circuit | `1`, pinned proof at block 77,482,567 in evidence/xlayer-tapeout-proof.json |
 | Public website | https://revora-six-sand.vercel.app/ (available without signing in) |
-| Web deployment | 2026-12-03 · Vercel `dpl_7bh7BmzFYwMR862UWnWAGmDfjS3R` |
-| Web source commit | `90854000c5290ba03a3234630564df7d9fa769e7` |
+| Current web deployment | 2026-12-04 ET · Vercel `dpl_6iYiLP4HUVKvQcxbQPNhTCySPKca` |
+| Web source commit | `717683c3c0705a62f15c2e2292d9801ebce7c7c5` |
+| Previous web deployment | 2026-12-03 · Vercel `dpl_7bh7BmzFYwMR862UWnWAGmDfjS3R` from `90854000c5290ba03a3234630564df7d9fa769e7` |
 | Settlement vault, payment token and live receipts | Pending the authorized funded signer. Approved maximum gas expenditure 0.005 OKB |
 
 Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. Public deployment is planned with the unbacked demonstration token.
@@ -62,3 +63,9 @@ Fund its printed **public address** with at most 0.005 OKB using the **X Layer**
 Circle identifies X Layer mainnet native USDC as `0xB6CEceAB302E2E4948951eE7843FC24E92933061` and X Layer testnet USDC as `0xDec90b78111Ba2fc6FC6d84d8B9ec159A2d4b9B3`. Native USDC is distinct from bridged USDC. The vault binds its asset at deployment and supports exact balance changes on funding, refund and withdrawal. USDC still has issuer and proxy controls, including pause and account restrictions, which can halt transfers. Keep the existing rUSD demo deployment plan. Any mainnet stablecoin deployment or use requires separate authorization. [Circle deployment announcement](https://www.circle.com/blog/now-available-native-usdc-cctp-on-x-layer)
 
 The pinned compatibility test approved and funded 1.00 native USDC, refunded 0.20 and withdrew 0.42 on a local fork. The remaining vault held 0.38 with 0.20 protected. These transfers were isolated to the fork. The public app has no configured settlement vault.
+
+### Manual acceptance on the isolated fork
+
+Run `bash scripts/verify-browser.sh` for the automated journey. For a manual pass, use the localhost fork described above and open the same site with separate test wallets. The deployment address must match the environment. Start in Merchant, commit a policy to a test buyer, and copy the generated link. In the buyer wallet, claim demonstration rUSD if needed, approve the named vault and fund the order. In Checkout, request an eligible refund. In Merchant, inspect the proposed change and authorize the refund. In Earnings, evaluate an excessive amount, then authorize a safe withdrawal with its participant wallet. After protection closes and all remaining earnings have been withdrawn, finalize the order. In Explorer, verify the order, participant positions, receipts and arithmetic. Proof shows which checks are fork execution and which are mainnet reads.
+
+The interactive deployment script retains dedicated demo-role private-key material outside the repository under `~/.config/revora` with owner-only permissions for recovery. Its public proof JSON records only addresses and transaction details. Mainnet execution remains contingent on the owner's confirmation that the dedicated funded signer is ready.

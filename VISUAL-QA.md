@@ -19,3 +19,7 @@ The previous hero devoted half its width to an invented example. The new opener 
 ## Reference captures
 
 OpenRail landing, mobile, workspace, docs and proof rendered in Chromium. Pokter landing, discovery, public proof, workspace and developer guide rendered in Chromium. All five shared image links rendered in Chromium after the web connector returned errors. Research captures are local under `evidence/design/research/` and are excluded from publication. The [reference notes](DESIGN-REFERENCES.md) link the original sources.
+
+The [public proof capture](evidence/design/after/proof-public-desktop.png) shows a successful real RPC read on chain 196 and the still-unconfigured settlement vault. The public smoke test loaded all seven routes without signing in.
+
+Studio guidance used in this pass: Hallmark for the redesign sweep, Impeccable for craft and detection, UI UX Pro Max for table and touch guidance, Anthropic Frontend Design and Premium UI Design for hierarchy and reference comparison, Brand Identity Studio for the asset variants, Frontend Motion Design for the confirmed-ledger transition, Frontend Visual QA for browser captures, and Design System for the semantic tokens. The independent Impeccable agent critique was not run. The installed source detector was run and the rendered screens were reviewed manually.
