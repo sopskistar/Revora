@@ -45,7 +45,7 @@ Revora focuses on digital-product settlement. It excludes a full marketplace, fi
 
 1. Review the [public protocol proof](https://revora-six-sand.vercel.app/proof/) and check the configured RPC. Reproduce both accepted and denied TapeOut responses with the pinned commands in [TapeOut integration](TAPEOUT-INTEGRATION.md).
 2. Use the [developer guide](https://revora-six-sand.vercel.app/developers/) and the [fork instructions](DEPLOYMENT.md) to publish an agreement, fund its checkout, request and approve a refund, inspect a denied withdrawal, and reconcile the final settlement with the participant receipts.
-3. Before submission, attach the source-verified mainnet vault, payment asset and lifecycle receipts once available. Then link the production explorer order and final demo video. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.
+3. Review the source-verified vault and payment asset in the deployment manifest. Attach the mainnet lifecycle receipts, public inspector order and final demo video once verified. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.
 
 ## Defensive evidence
 

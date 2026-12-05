@@ -12,7 +12,7 @@ Revora keeps capped buyer refunds funded while a digital marketplace pays multip
 | Contract source verification | Vault and rUSD verified on OKLink. Creation and runtime bytecode independently cross-checked on two official RPCs |
 | Public security evidence | Fixed local and pinned-fork checks, JSON and Markdown, and an independent execution replay |
 | Essential mainnet lifecycle | Pending encrypted role signatures and verified receipts |
-| Production acceptance | Deploy and smoke-test the configured application, then verify the live order in the public inspector |
+| Production acceptance | Configured application published and all nine routes smoke-tested. Public inspector acceptance for the live order follows mainnet settlement |
 | Final video | Begin after production and mainnet settlement acceptance. Use one professional male narrator throughout, genuine product footage, captions and an opening that establishes the problem and solution in five seconds |
 | Official submission | Requires owner approval |
 

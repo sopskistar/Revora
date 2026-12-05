@@ -6,9 +6,9 @@ The original MASTER-BUILD.md is preserved. The December 4 correction replaces th
 | --- | --- |
 | Existing vault financial mechanism | Existing Solidity and upstream integration preserved |
 | Actual product | Merchant agreement builder, buyer checkout, refund actions and participant withdrawals use the vault |
-| Public evidence | Explorer reads chain state when configured. Proof route separates local tests, fork execution, mainnet reads and settlement writes |
+| Public evidence | Break Revora publishes the reproducible casebook. Live Settlements and the inspector read the verified mainnet vault |
 | Genuine stablecoin | Circle native USDC reviewed in the existing architecture. See DEPLOYMENT.md and TEST-EVIDENCE.md |
-| Signer and deployment | Existing encrypted deployer located and funding confirmed on X Layer. Interactive signing is pending in the owner's terminal. Essential gas cap 0.005 OKB |
+| Signer and deployment | Both mainnet contracts are deployed and source-verified. Settlement requires interactive role signatures. Essential gas cap 0.005 OKB |
 | Design and responsive verification | DESIGN-REFERENCES.md, DESIGN-SYSTEM.md, VISUAL-QA.md |
-| Video | Final production authorized after mainnet, TapeOut, financial and frontend acceptance. Existing assets preserved |
+| Video | Final production authorized after mainnet settlement, TapeOut, financial and frontend acceptance. The owner chose one professional male narrator throughout |
 | Hackathon form | Owner submission only |

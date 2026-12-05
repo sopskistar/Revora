@@ -1,0 +1,89 @@
+{
+  "origin": "https://revora-six-sand.vercel.app",
+  "capturedAt": "2026-12-05T17:24:55.276Z",
+  "routes": {
+    "/": {
+      "status": 200,
+      "heading": "Revenue flowsboth ways."
+    },
+    "/workspace/": {
+      "status": 200,
+      "heading": "Merchant workspace"
+    },
+    "/checkout/": {
+      "status": 200,
+      "heading": "Buyer checkout"
+    },
+    "/participants/": {
+      "status": 200,
+      "heading": "Participant earnings"
+    },
+    "/inspect/": {
+      "status": 200,
+      "heading": "Settlement inspector"
+    },
+    "/proof/": {
+      "status": 200,
+      "heading": "Protocol proof"
+    },
+    "/developers/": {
+      "status": 200,
+      "heading": "Integration guide"
+    },
+    "/attacks/": {
+      "status": 200,
+      "heading": "Break Revora"
+    },
+    "/settlements/": {
+      "status": 200,
+      "heading": "Live Settlements"
+    }
+  },
+  "captures": [
+    {
+      "route": "attacks",
+      "viewport": "desktop",
+      "screenshot": "attacks-desktop.png",
+      "width": 1440,
+      "reducedMotion": true
+    },
+    {
+      "route": "settlements",
+      "viewport": "desktop",
+      "screenshot": "settlements-desktop.png",
+      "width": 1440,
+      "reducedMotion": true
+    },
+    {
+      "route": "attacks",
+      "viewport": "tablet",
+      "screenshot": "attacks-tablet.png",
+      "width": 768,
+      "reducedMotion": true
+    },
+    {
+      "route": "settlements",
+      "viewport": "tablet",
+      "screenshot": "settlements-tablet.png",
+      "width": 768,
+      "reducedMotion": true
+    },
+    {
+      "route": "attacks",
+      "viewport": "mobile",
+      "screenshot": "attacks-mobile.png",
+      "width": 390,
+      "reducedMotion": true
+    },
+    {
+      "route": "settlements",
+      "viewport": "mobile",
+      "screenshot": "settlements-mobile.png",
+      "width": 390,
+      "reducedMotion": true
+    }
+  ],
+  "errors": [],
+  "liveRead": "0 published at block 77722473. Publication alone does not indicate payment or customer adoption.",
+  "mainnetProof": "Chain 196 reported block 77722498. Vault bytecode found."
+}
