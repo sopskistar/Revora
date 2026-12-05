@@ -57,18 +57,9 @@ The script unlocks the existing merchant keystore, checks chain, address, balanc
 
 Verify the asset and vault on the OKLink explorer against the exact source, `solc 0.8.28`, Cancun and optimizer runs 200. The vault's constructor arguments are the recorded asset address and `0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF`. Follow the [X Layer Foundry verification guide](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/verify-a-smart-contract/verify-with-foundry). The compiler input can also be generated with `forge verify-contract <address> <path>:<contract> --compiler-version 0.8.28+commit.7893614a --show-standard-json-input` for manual verification.
 
-### Run the rUSD settlement
+### Continue the rUSD settlements
 
-Prepare or reuse the four encrypted role keystores. The offline first command prints the exact buyer address and uses hidden terminal prompts. The second command resumes the deployment receipts and records the canonical agreement, funding, rejected quote, partial refund, four withdrawal events, final refund and settlement.
-
-```sh
-node scripts/live-settlement.mjs --prepare-roles
-flock /tmp/revora-mainnet-settlement.lock node scripts/live-settlement.mjs --broadcast
-```
-
-Reconcile the event receipts and recorded fees with RPC and explorer before updating the public manifest. The unsafe withdrawal uses a quote and an `eth_call` revert. The four successful withdrawal logs record the circuit input and output. The corresponding source calls the configured processor in the withdrawal path and rejects an unavailable or disagreeing result. Record a processor call trace if a trace-capable RPC is available.
-
-Set `NEXT_PUBLIC_CHAIN_ID=196`, `NEXT_PUBLIC_RPC_URL=https://rpc.xlayer.tech`, `NEXT_PUBLIC_VAULT_ADDRESS` and `NEXT_PUBLIC_DEPLOY_BLOCK` for the production build. Use the recorded deployment block. Build and deploy, then verify a public inspector deep link against the settled onchain order. Finish desktop, tablet and mobile checks before producing the mainnet demo video. The official form requires the owner's final approval.
+The encrypted roles already exist and canonical mainnet agreement `#1` is settled. Its recovered claim and final receipts are retained in `evidence/xlayer-mainnet-settlement.json`. Follow the [verified receipt and four-scenario continuation instructions](LIVE-SETTLEMENTS.md#continue-the-four-additional-cases). The `--suite` mode requires the finished canonical checkpoint and all four existing role funding receipts. It signs only outstanding scenario operations after a fresh fork preflight. Preserve the checkpoint when retrying or switching sessions.
 
 ## Circle native USDC
 

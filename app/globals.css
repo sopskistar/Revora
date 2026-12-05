@@ -283,3 +283,9 @@ fieldset p { font-size: .82rem; color: var(--ink-muted); }
   .evidence-plate, .evidence-split { grid-template-columns: minmax(0, 1fr); }
   .evidence-provenance { border-inline-start: 0; border-top: 1px solid var(--dark-line); padding: var(--space-3) 0 0; }
 }
+
+.settlement-record summary { width: fit-content; padding-block: .5rem; cursor: pointer; font-weight: 750; }
+.settlement-record summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.settlement-record .timeline-link { min-width: 0; max-width: min(26rem, 100%); }
+.settlement-record .timeline-link a { display: block; font-family: var(--font-code); font-size: .78rem; }
+@media (max-width: 700px) { .settlement-record .timeline li { display: grid; } .settlement-record .timeline-link { text-align: start; } }

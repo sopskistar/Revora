@@ -11,9 +11,9 @@ Revora keeps capped buyer refunds funded while a digital marketplace pays multip
 | --- | --- |
 | Contract source verification | Vault and rUSD verified on OKLink. Creation and runtime bytecode independently cross-checked on two official RPCs |
 | Public security evidence | Fixed local and pinned-fork checks, JSON and Markdown, and an independent execution replay |
-| Essential mainnet lifecycle | Pending encrypted role signatures and verified receipts |
-| Production acceptance | Configured application published and all nine routes smoke-tested. Public inspector acceptance for the live order follows mainnet settlement |
-| Final video | Begin after production and mainnet settlement acceptance. Use one professional male narrator throughout, genuine product footage, captions and an opening that establishes the problem and solution in five seconds |
+| Essential mainnet lifecycle | Canonical Settlement 02 verified across two RPCs. Four additional settlements await signatures and independent receipt verification |
+| Production acceptance | Configured application and live canonical order. Confirm all five signed records in production before acceptance |
+| Final video | Begin only after the owner reviews the completed production application. Use one professional male narrator throughout, genuine product footage, captions and an opening that establishes the problem and solution in five seconds |
 | Official submission | Requires owner approval |
 
 The approved final video is at most three minutes. Its local-fork predecessor is preserved under `evidence/video/` and is labeled as fork evidence. Use the final mainnet receipts and verified security page in the new cut. Provide editable Remotion source and a checked Windows Downloads export if the user's Windows filesystem is available.

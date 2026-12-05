@@ -76,3 +76,9 @@ The approval, refunds and withdrawals in the Foundry tests executed on a fork. T
 - `REVORA_FORK_RPC=https://rpc.xlayer.tech forge test --use /tmp/revora-solc-0.8.28` reported **28 passed** across four suites, including both pinned fork integrations and the settlement invariant.
 - Headless Chromium passed all nine public routes on the static export, read current funded-agreement status and mainnet vault code, and opened the case details by keyboard. Reviewed both new routes at 1440, 768 and 390 pixels with reduced motion.
 - The final `scripts/verify-browser.sh` rerun passed both scenarios from the project root, including the complete isolated-fork merchant, buyer and participant settlement. An earlier attempt from a scratch checkout failed to resolve symlinked dependencies under Turbopack. The production browser smoke and screenshots are recorded in [Visual QA](VISUAL-QA.md#mainnet-evidence-routes--december-5).
+
+## Canonical settlement and additional-suite preflight
+
+- The independent mainnet verifier reconciled 19 receipts on both official RPCs, including mint, allowance, historic refund allocation, all token transfers, four Cerebr-authorized withdrawals and final state. [Canonical report](evidence/xlayer-canonical-verification.json)
+- The additional suite executed 31 operations in an isolated fork at X Layer block 77,739,772. All four scenarios reconciled with the deployed logic, including protected reserve after the first withdrawal in Settlement 05. The report includes per-role gas and balance checks. [Fork preflight](evidence/xlayer-suite-fork-preflight.json)
+- The full Foundry suite passed all 28 tests. The independent Break Revora verifier replayed all 14 cases successfully.

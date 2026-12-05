@@ -18,7 +18,7 @@ A 100 rUSD payment with a 40-unit cap leaves 60 available. A proposed 43-unit me
 
 - [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
-- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault and rUSD asset are source-verified. Live settlement receipts are pending interactive role signing. [Deployment and receipts](LIVE-SETTLEMENTS.md) The fork uses real upstream code and unbacked demo rUSD.
+- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault and rUSD asset are source-verified. The canonical mainnet settlement is independently verified. Four additional mainnet flows require interactive signatures. [Deployment and receipts](LIVE-SETTLEMENTS.md) The fork uses real upstream code and unbacked demo rUSD.
 - [Settlement inspector screenshots](evidence/design/after/) and [demo storyboard](video/STORYBOARD.md). The existing 2:52 recording covers the isolated fork. The final mainnet video is pending mainnet and product acceptance. [Fork video reproduction](video/README.md)
 
 ```mermaid
@@ -45,7 +45,7 @@ Revora focuses on digital-product settlement. It excludes a full marketplace, fi
 
 1. Review the [public protocol proof](https://revora-six-sand.vercel.app/proof/) and check the configured RPC. Reproduce both accepted and denied TapeOut responses with the pinned commands in [TapeOut integration](TAPEOUT-INTEGRATION.md).
 2. Use the [developer guide](https://revora-six-sand.vercel.app/developers/) and the [fork instructions](DEPLOYMENT.md) to publish an agreement, fund its checkout, request and approve a refund, inspect a denied withdrawal, and reconcile the final settlement with the participant receipts.
-3. Review the source-verified vault and payment asset in the deployment manifest. Attach the mainnet lifecycle receipts, public inspector order and final demo video once verified. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.
+3. Review the source-verified vault and payment asset in the deployment manifest. Review the verified canonical lifecycle receipts and attach the remaining four mainnet records after verification. The final video follows owner review. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.
 
 ## Defensive evidence
 

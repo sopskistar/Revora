@@ -1,0 +1,7 @@
+[
+  {"id":"01","title":"Standard settlement","description":"A payment with no refund obligation distributes the full amount to its two beneficiaries."},
+  {"id":"02","title":"Partial customer refund","description":"The canonical order shows a buyer-requested partial refund and revised participant entitlements before withdrawals."},
+  {"id":"03","title":"Full customer refund","description":"The full payment stays protected until the merchant refunds the buyer. No beneficiary receives a payout."},
+  {"id":"04","title":"Sequential partial refunds","description":"Two partial refunds update the cumulative refund balance and recalculate entitlements before either beneficiary is paid."},
+  {"id":"05","title":"Withdrawal before refund","description":"A beneficiary withdraws an eligible amount first. The remaining vault balance still covers the later eligible refund."}
+]

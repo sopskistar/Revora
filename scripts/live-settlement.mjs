@@ -11,12 +11,16 @@ import {
   createPublicClient, createWalletClient, defineChain, encodeDeployData, encodeFunctionData,
   formatEther, getAddress, http, keccak256, parseAbi, parseEventLogs, toHex, zeroHash,
 } from "viem";
+import { runSettlementSuite } from "./settlement-suite.mjs";
+import { estimateSuite } from "./simulate-settlement-suite.mjs";
 
 const cast = promisify(execFile);
 const local = process.argv.includes("--local");
 const broadcast = process.argv.includes("--broadcast");
 const prepareRoles = process.argv.includes("--prepare-roles");
 const deployOnly = process.argv.includes("--deploy-only");
+const resume = process.argv.includes("--resume");
+const suite = process.argv.includes("--suite");
 const rpcUrl = local ? (process.env.REVORA_E2E_RPC || "http://127.0.0.1:8545") : "https://rpc.xlayer.tech";
 const chain = defineChain({
   id: local ? 31337 : 196,
@@ -47,13 +51,22 @@ function interactiveCast(args) {
   return new Promise((resolveOutput, reject) => {
     // Foundry reads the password directly from the controlling terminal.
     const { ETH_PASSWORD, ETH_PASSWORD_FILE, CAST_PASSWORD, ...env } = process.env;
-    const command = spawn("cast", args, { env, stdio: ["inherit", "pipe", "inherit"] });
+    const command = spawn("cast", args, { env, stdio: ["inherit", "pipe", "pipe"] });
     let output = "";
+    let diagnostic = "";
     command.stdout.setEncoding("utf8").on("data", (chunk) => { output += chunk; });
+    command.stderr.setEncoding("utf8").on("data", (chunk) => {
+      diagnostic = (diagnostic + chunk).slice(-4096);
+      process.stderr.write(chunk);
+    });
     command.on("error", reject);
     command.on("close", (code) => {
       if (code === 0) resolveOutput(output.trim());
-      else reject(new Error(`Interactive Foundry command ended with status ${code}`));
+      else {
+        const failure = new Error(`Interactive Foundry command ended with status ${code}`);
+        failure.beforeSigning = /Failed to decrypt keystore: incorrect password/i.test(diagnostic);
+        reject(failure);
+      }
     });
   });
 }
@@ -100,6 +113,11 @@ const localWallet = local ? createWalletClient({ chain, transport }) : null;
 const localAccounts = localWallet ? await localWallet.getAddresses() : [];
 const signer = local ? localAccounts[5] : process.env.REVORA_DEPLOYER_ADDRESS;
 const existing = await readJson(proofFile);
+requireCheck(!resume || (!local && broadcast && !deployOnly && existing?.vault && existing?.token && existing.transactions["Create agreement"]?.hash), "--resume requires the existing mainnet vault, asset and agreement checkpoint");
+requireCheck(!suite || (!local && broadcast && !deployOnly && !resume && existing?.finished
+  && existing.transactions['Deploy test asset']?.hash && existing.transactions['Deploy settlement vault']?.hash
+  && labels.every((label) => existing.transactions[`Fund ${label} gas`]?.hash)),
+"--suite requires the completed canonical mainnet checkpoint and existing funded roles");
 if (!broadcast) {
   if (signer) {
     const address = getAddress(signer);
@@ -118,15 +136,17 @@ requireCheck(signer, "Set REVORA_DEPLOYER_ADDRESS to the dedicated signer's publ
 const merchant = getAddress(signer);
 if (existing) {
   requireCheck(existing.chainId === chain.id && existing.dedicatedSigner === merchant, "Existing proof belongs to a different deployment or signer");
-  if (existing.finished) {
+  if (existing.finished && !suite) {
     console.log(`Recorded settlement already complete: ${proofFile}`);
     process.exit(0);
   }
 }
 if (!local) {
   requireCheck(process.stdin.isTTY, "Use an interactive terminal to unlock the dedicated keystore");
-  const unlocked = await interactiveCast(["wallet", "address", "--account", accountName]);
-  requireCheck(getAddress(unlocked) === merchant, "The keystore does not match REVORA_DEPLOYER_ADDRESS");
+  if (!existing?.vault) {
+    const unlocked = await interactiveCast(["wallet", "address", "--account", accountName]);
+    requireCheck(getAddress(unlocked) === merchant, "The keystore does not match REVORA_DEPLOYER_ADDRESS");
+  }
   const [confirmedNonce, pendingNonce] = await Promise.all([
     client.getTransactionCount({ address: merchant, blockTag: "latest" }),
     client.getTransactionCount({ address: merchant, blockTag: "pending" }),
@@ -174,6 +194,11 @@ async function confirm(label, hash) {
     ? BigInt(raw.operatorFee)
     : BigInt(raw?.operatorFeeConstant ?? 0) + receipt.gasUsed * BigInt(raw?.operatorFeeScalar ?? 0) / 1_000_000n;
   const cost = receipt.gasUsed * receipt.effectiveGasPrice + l1Fee + operatorFee;
+  const recorded = proof.transactions[label];
+  const tx = await client.getTransaction({ hash });
+  requireCheck(getAddress(tx.from) === getAddress(recorded.from) && tx.nonce === recorded.nonce, `${label} sender or nonce mismatch`);
+  if (recorded.calldataHash) requireCheck(keccak256(tx.input) === recorded.calldataHash
+    && (tx.to ? getAddress(tx.to) : null) === recorded.expectedTo && tx.value === BigInt(recorded.valueWei), `${label} does not match its signed intent`);
   proof.transactions[label] = {
     ...proof.transactions[label], hash, url: friendly(hash), block: receipt.blockNumber.toString(),
     status: receipt.status, gasUsed: receipt.gasUsed.toString(), effectiveGasPriceWei: receipt.effectiveGasPrice.toString(),
@@ -189,8 +214,29 @@ async function confirm(label, hash) {
 
 async function send(label, from, { to, data = "0x", value = 0n }) {
   if (proof.transactions[label]?.hash) return confirm(label, proof.transactions[label].hash);
-  requireCheck(!proof.transactions[label], `${label} was attempted without a saved hash. Check the recorded nonce before proceeding.`);
   const account = from === "merchant" ? { address: merchant } : actors[from];
+  const attempted = proof.transactions[label];
+  if (attempted) {
+    // Only the owner-reported, pre-signing failure in the legacy claim checkpoint can be recovered this way.
+    requireCheck(resume && label === "Claim demonstration rUSD" && attempted.from === account.address && attempted.nonce === 0,
+      `${label} was attempted without a saved hash. Reconcile that transaction before continuing.`);
+    const recoveryClients = [client, createPublicClient({ chain, transport: http("https://xlayerrpc.okx.com") })];
+    const snapshots = await Promise.all(recoveryClients.map(async (rpc) => {
+      const [chainId, latestNonce, pendingNonce, claimed, block] = await Promise.all([
+        rpc.getChainId(), rpc.getTransactionCount({ address: account.address, blockTag: "latest" }),
+        rpc.getTransactionCount({ address: account.address, blockTag: "pending" }),
+        rpc.readContract({ address: to, abi: assetArtifact.abi, functionName: "claimed", args: [account.address] }),
+        rpc.getBlockNumber(),
+      ]);
+      requireCheck(chainId === 196 && latestNonce === attempted.nonce && pendingNonce === attempted.nonce && !claimed,
+        "Buyer claim recovery is ambiguous. Keep the checkpoint and reconcile the chain state.");
+      return { chainId, latestNonce, pendingNonce, claimed, block };
+    }));
+    proof.recoveredAttempts ??= [];
+    proof.recoveredAttempts.push({ label, ...attempted, reason: "Owner-reported keystore authentication failure before signing", snapshots });
+    delete proof.transactions[label];
+    await save();
+  }
   const estimate = await client.estimateGas({ account: account.address, to, data, value });
   const gas = (estimate * 125n + 99n) / 100n;
   const currentPrice = local ? ((await client.getBlock()).baseFeePerGas ?? marketGasPrice) : await client.getGasPrice();
@@ -200,8 +246,10 @@ async function send(label, from, { to, data = "0x", value = 0n }) {
   const maxCost = gas * gasPrice + maxRollupFeeWei;
   requireCheck(spent() + maxCost <= budget, `${label} exceeds remaining gas budget`);
   requireCheck(await client.getBalance({ address: account.address }) >= maxCost + value, `${from} has insufficient approved gas funding`);
-  const nonce = await client.getTransactionCount({ address: account.address, blockTag: "pending" });
-  proof.transactions[label] = { gasEstimate: estimate.toString(), gasLimit: gas.toString(), maxGasPriceWei: gasPrice.toString(), maxRollupFeeWei: maxRollupFeeWei.toString(), from: account.address, nonce };
+  const [nonce, confirmedNonce] = await Promise.all(['pending','latest'].map((blockTag) => client.getTransactionCount({ address: account.address, blockTag })));
+  requireCheck(nonce === confirmedNonce, `${from} has a pending transaction. Reconcile it before signing.`);
+  proof.transactions[label] = { gasEstimate: estimate.toString(), gasLimit: gas.toString(), maxGasPriceWei: gasPrice.toString(), maxRollupFeeWei: maxRollupFeeWei.toString(), from: account.address, nonce,
+    expectedTo: to ? getAddress(to) : null, calldataHash: keccak256(data), valueWei: value.toString() };
   await save();
 
   let hash;
@@ -216,7 +264,16 @@ async function send(label, from, { to, data = "0x", value = 0n }) {
       "--nonce", String(nonce), "--value", value.toString(), "--async",
       ...(to ? [to, "--data", data] : ["--create", data]),
     ];
-    hash = await interactiveCast(args);
+    try { hash = await interactiveCast(args); }
+    catch (cause) {
+      if (cause.beforeSigning) {
+        proof.recoveredAttempts ??= [];
+        proof.recoveredAttempts.push({ label, ...proof.transactions[label], reason: "Foundry rejected the keystore password before signing" });
+        delete proof.transactions[label];
+        await save();
+      }
+      throw cause;
+    }
   }
   requireCheck(/^0x[0-9a-fA-F]{64}$/.test(hash), `Unexpected transaction hash format for ${label}`);
   proof.transactions[label].hash = hash;
@@ -252,8 +309,8 @@ if (deployOnly) {
 }
 
 for (const [index, label] of labels.entries()) {
-  let address = localAccounts[index + 6];
-  if (!local) {
+  let address = local ? localAccounts[index + 6] : proof.actors[label];
+  if (!address) {
     const name = roleKeystore(label);
     console.log(`Unlock ${name} to verify its public address.`);
     address = getAddress(await interactiveCast(["wallet", "address", "--account", name]));
@@ -265,7 +322,7 @@ requireCheck(new Set([merchant, ...Object.values(actors).map(({ address }) => ad
 proof.actors = Object.fromEntries(labels.map((label) => [label, actors[label].address]));
 await save();
 
-if (!local) {
+if (!local && !suite) {
   const gasPrice = await client.getGasPrice();
   // One grant per role. This is a transfer of unspent gas funds inside the originally funded cap.
   const stipend = 1_000_000n * (gasPrice * 2n + 1n);
@@ -278,6 +335,20 @@ const vaultCall = (label, from, functionName, args) => send(label, from, {
   to: vault, data: encodeFunctionData({ abi: vaultArtifact.abi, functionName, args }),
 });
 const readVault = (functionName, args) => client.readContract({ address: vault, abi: vaultArtifact.abi, functionName, args });
+if (suite) {
+  const gasPrice = (await client.getGasPrice()) * 12n / 10n + 1n;
+  const assets = { vaultAbi:vaultArtifact.abi, assetAbi:assetArtifact.abi };
+  const simulation = await estimateSuite({ proof, live:client, ...assets, gasPrice, rollupFeeBound });
+  requireCheck(spent() + simulation.maxFee <= budget, "The simulated remaining suite would exceed the authorized aggregate gas budget");
+  console.log(`Isolated fork at block ${simulation.block}: ${simulation.estimates.length} remaining operations, buffered fee ${formatEther(simulation.maxFee)} OKB.`);
+  if (simulation.estimates.length) {
+    proof.suitePreflight = simulation;
+    await save();
+  }
+  await runSettlementSuite({ client, proof, ...assets, send, save });
+  console.log(`Suite evidence saved. Aggregate confirmed gas: ${formatEther(spent())} OKB.`);
+  process.exit(0);
+}
 const versioned = async (label, from, fn, args, orderId) => {
   const version = (await readVault("getOrder", [orderId])).version;
   return vaultCall(label, from, fn, [orderId, ...args, version]);

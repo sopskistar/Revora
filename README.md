@@ -53,6 +53,6 @@ The initial vault handles one exact-transfer token and up to four participant wa
 
 ## Public verification
 
-- [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Verified deployment](LIVE-SETTLEMENTS.md)
+- [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Verified deployment and canonical mainnet settlement](LIVE-SETTLEMENTS.md)
 - [Break Revora](https://revora-six-sand.vercel.app/attacks/) · [Defensive evidence and reproduction](ATTACKS.md)
 - [Submission acceptance checklist](SUBMISSION.md)

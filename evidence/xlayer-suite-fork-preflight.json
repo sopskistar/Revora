@@ -1,0 +1,251 @@
+{
+  "environment": "Isolated fork of X Layer mainnet",
+  "localChainId": 31337,
+  "recordedAt": "2026-12-05T22:21:42.243Z",
+  "block": "77739772",
+  "maxFee": "120730114060842",
+  "wallets": {
+    "merchant": {
+      "address": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "balance": "216965009747086",
+      "maxFee": "85415719117976"
+    },
+    "buyer": {
+      "address": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "balance": "31894674324556",
+      "maxFee": "23338465944872"
+    },
+    "affiliate": {
+      "address": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+      "balance": "36724026727002",
+      "maxFee": "11975928997994"
+    }
+  },
+  "estimates": [
+    {
+      "label": "Settlement 01: agreement",
+      "role": "merchant",
+      "gasUsed": "357372",
+      "gasLimit": "489097",
+      "maxFee": "11738328978194"
+    },
+    {
+      "label": "Settlement 01: approval",
+      "role": "buyer",
+      "gasUsed": "46330",
+      "gasLimit": "62546",
+      "maxFee": "1501104125092"
+    },
+    {
+      "label": "Settlement 01: payment",
+      "role": "buyer",
+      "gasUsed": "96547",
+      "gasLimit": "143541",
+      "maxFee": "3444984287082"
+    },
+    {
+      "label": "Settlement 01: close-protection",
+      "role": "merchant",
+      "gasUsed": "35998",
+      "gasLimit": "55319",
+      "maxFee": "1327656110638"
+    },
+    {
+      "label": "Settlement 01: withdraw-merchant",
+      "role": "merchant",
+      "gasUsed": "149918",
+      "gasLimit": "209109",
+      "maxFee": "5018616418218"
+    },
+    {
+      "label": "Settlement 01: withdraw-affiliate",
+      "role": "affiliate",
+      "gasUsed": "108628",
+      "gasLimit": "166327",
+      "maxFee": "3991848332654"
+    },
+    {
+      "label": "Settlement 01: settle",
+      "role": "merchant",
+      "gasUsed": "36340",
+      "gasLimit": "55781",
+      "maxFee": "1338744111562"
+    },
+    {
+      "label": "Settlement 03: agreement",
+      "role": "merchant",
+      "gasUsed": "357444",
+      "gasLimit": "489195",
+      "maxFee": "11740680978390"
+    },
+    {
+      "label": "Settlement 03: approval",
+      "role": "buyer",
+      "gasUsed": "46342",
+      "gasLimit": "62562",
+      "maxFee": "1501488125124"
+    },
+    {
+      "label": "Settlement 03: payment",
+      "role": "buyer",
+      "gasUsed": "96559",
+      "gasLimit": "143557",
+      "maxFee": "3445368287114"
+    },
+    {
+      "label": "Settlement 03: refund-request",
+      "role": "buyer",
+      "gasUsed": "104696",
+      "gasLimit": "148056",
+      "maxFee": "3553344296112"
+    },
+    {
+      "label": "Settlement 03: refund-1",
+      "role": "merchant",
+      "gasUsed": "83076",
+      "gasLimit": "143127",
+      "maxFee": "3435048286254"
+    },
+    {
+      "label": "Settlement 03: close-protection",
+      "role": "merchant",
+      "gasUsed": "35998",
+      "gasLimit": "55319",
+      "maxFee": "1327656110638"
+    },
+    {
+      "label": "Settlement 03: settle",
+      "role": "merchant",
+      "gasUsed": "36340",
+      "gasLimit": "55781",
+      "maxFee": "1338744111562"
+    },
+    {
+      "label": "Settlement 04: agreement",
+      "role": "merchant",
+      "gasUsed": "357492",
+      "gasLimit": "489259",
+      "maxFee": "11742216978518"
+    },
+    {
+      "label": "Settlement 04: approval",
+      "role": "buyer",
+      "gasUsed": "46330",
+      "gasLimit": "62546",
+      "maxFee": "1501104125092"
+    },
+    {
+      "label": "Settlement 04: payment",
+      "role": "buyer",
+      "gasUsed": "96547",
+      "gasLimit": "143541",
+      "maxFee": "3444984287082"
+    },
+    {
+      "label": "Settlement 04: refund-1",
+      "role": "merchant",
+      "gasUsed": "90598",
+      "gasLimit": "129024",
+      "maxFee": "3096576258048"
+    },
+    {
+      "label": "Settlement 04: refund-2",
+      "role": "merchant",
+      "gasUsed": "90598",
+      "gasLimit": "129024",
+      "maxFee": "3096576258048"
+    },
+    {
+      "label": "Settlement 04: close-protection",
+      "role": "merchant",
+      "gasUsed": "35998",
+      "gasLimit": "55319",
+      "maxFee": "1327656110638"
+    },
+    {
+      "label": "Settlement 04: withdraw-merchant",
+      "role": "merchant",
+      "gasUsed": "149930",
+      "gasLimit": "209125",
+      "maxFee": "5019000418250"
+    },
+    {
+      "label": "Settlement 04: withdraw-affiliate",
+      "role": "affiliate",
+      "gasUsed": "108640",
+      "gasLimit": "166343",
+      "maxFee": "3992232332686"
+    },
+    {
+      "label": "Settlement 04: settle",
+      "role": "merchant",
+      "gasUsed": "36340",
+      "gasLimit": "55781",
+      "maxFee": "1338744111562"
+    },
+    {
+      "label": "Settlement 05: agreement",
+      "role": "merchant",
+      "gasUsed": "357468",
+      "gasLimit": "489227",
+      "maxFee": "11741448978454"
+    },
+    {
+      "label": "Settlement 05: approval",
+      "role": "buyer",
+      "gasUsed": "46330",
+      "gasLimit": "62546",
+      "maxFee": "1501104125092"
+    },
+    {
+      "label": "Settlement 05: payment",
+      "role": "buyer",
+      "gasUsed": "96547",
+      "gasLimit": "143541",
+      "maxFee": "3444984287082"
+    },
+    {
+      "label": "Settlement 05: first-withdrawal",
+      "role": "merchant",
+      "gasUsed": "150117",
+      "gasLimit": "209377",
+      "maxFee": "5025048418754"
+    },
+    {
+      "label": "Settlement 05: refund-1",
+      "role": "merchant",
+      "gasUsed": "90598",
+      "gasLimit": "129024",
+      "maxFee": "3096576258048"
+    },
+    {
+      "label": "Settlement 05: close-protection",
+      "role": "merchant",
+      "gasUsed": "35998",
+      "gasLimit": "55319",
+      "maxFee": "1327656110638"
+    },
+    {
+      "label": "Settlement 05: withdraw-affiliate",
+      "role": "affiliate",
+      "gasUsed": "108628",
+      "gasLimit": "166327",
+      "maxFee": "3991848332654"
+    },
+    {
+      "label": "Settlement 05: settle",
+      "role": "merchant",
+      "gasUsed": "36340",
+      "gasLimit": "55781",
+      "maxFee": "1338744111562"
+    }
+  ],
+  "simulatedTransactionCount": 31,
+  "observedGasUnits": "3526087",
+  "quotedBufferedGasPriceWei": "24000002",
+  "expectedFeeAtQuotedPriceWei": "84626095052174",
+  "previousConfirmedGasWei": "141138155761512",
+  "projectedAggregateCeilingWei": "261868269822354",
+  "buyerTokenBalanceRaw": "940000000",
+  "buyerClaimed": true
+}

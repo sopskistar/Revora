@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { isAddress, type Address } from "viem";
 import {
-  chain, circuitId, loadHistory, mainnetProcessor, mainnetExplorer, repository, short, time, vaultAddress,
+  chain, circuitId, client, loadHistory, mainnetProcessor, mainnetExplorer, repository, short, time, vaultAddress,
   type OrderData, type OrderHistory,
 } from "@/web/chain";
+import { vaultAbi } from "@/web/abi";
 import { describeError, useWallet } from "@/web/wallet";
 import {
   AppShell, EvidenceLink, NoVault, Notice, OrderSearch, OrderSummary, money,
@@ -22,21 +23,41 @@ const eventNames = {
   ProtectionClosed: "Protection closed", Settled: "Settlement finalized",
 } as const;
 
-function EventHistory({ data }: { data: OrderData }) {
+export function EventHistory({ data, knownHashes, detailed = false }: { data: OrderData; knownHashes?: readonly `0x${string}`[]; detailed?: boolean }) {
   const [events, setEvents] = useState<OrderHistory>();
   const [older, setOlder] = useState<bigint>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [context, setContext] = useState<Record<string, { timestamp?: bigint; reserve?: bigint; adjusted?: readonly bigint[] }>>({});
   useEffect(() => {
     let active = true;
     setEvents(undefined);
     setOlder(undefined);
     setError("");
-    void loadHistory(data.id, data.latest.number).then((history) => {
+    void loadHistory(data.id, data.latest.number, knownHashes).then((history) => {
       if (active) { setEvents(history.events); setOlder(history.older); }
     }).catch((cause) => { if (active) setError(describeError(cause)); });
     return () => { active = false; };
-  }, [data.id, data.latest.number]);
+  }, [data.id, data.latest.number, knownHashes]);
+
+  useEffect(() => {
+    if (!detailed || !events?.length || !vaultAddress) return;
+    const account = vaultAddress;
+    let active = true;
+    const blocks = new Map<bigint, boolean>();
+    for (const event of events) {
+      if (event.blockNumber === null) continue;
+      blocks.set(event.blockNumber, blocks.get(event.blockNumber) || event.eventName === "Refunded" || event.eventName === "Withdrawal");
+    }
+    void Promise.all([...blocks].map(async ([blockNumber, withBalances]) => {
+      const [block, balances] = await Promise.allSettled([client.getBlock({ blockNumber }), withBalances
+        ? client.readContract({ address:account, abi:vaultAbi, functionName:"getBalances", args:[data.id], blockNumber }) : undefined]);
+      return [blockNumber.toString(), { timestamp:block.status === "fulfilled" ? block.value.timestamp : undefined,
+        reserve:balances.status === "fulfilled" ? balances.value?.obligation : undefined,
+        adjusted:balances.status === "fulfilled" ? balances.value?.adjusted : undefined }] as const;
+    })).then((rows) => { if (active) setContext(Object.fromEntries(rows)); });
+    return () => { active = false; };
+  }, [events, data.id, detailed]);
 
   async function loadOlder() {
     if (older === undefined) return;
@@ -44,30 +65,36 @@ function EventHistory({ data }: { data: OrderData }) {
     setError("");
     try {
       const history = await loadHistory(data.id, older);
-      setEvents((previous) => [...previous ?? [], ...history.events]);
+      setEvents((previous) => {
+        const known = new Set(previous?.map((event) => `${event.transactionHash}:${event.logIndex}`));
+        return [...previous ?? [], ...history.events.filter((event) => !known.has(`${event.transactionHash}:${event.logIndex}`))]
+          .sort((a, b) => a.blockNumber === b.blockNumber ? Number(b.logIndex) - Number(a.logIndex) : (a.blockNumber ?? 0n) > (b.blockNumber ?? 0n) ? -1 : 1);
+      });
       setOlder(history.older);
     } catch (cause) { setError(describeError(cause)); }
     finally { setBusy(false); }
   }
   return <section className="panel">
-    <h2>Settlement timeline</h2>
+    <h2>{detailed ? "Settlement history" : "Settlement timeline"}</h2>
     {error && <Notice tone="error">Could not retrieve event history. {error}</Notice>}
     {!events && !error ? <p role="status">Reading transaction history…</p> : !events?.length ? <p>No events in the selected block range.</p> :
-        <ol className="timeline">{events.map((event) => <li key={`${event.transactionHash}-${event.logIndex}`}>
+        <ol className="timeline">{events.map((event) => { const at = context[String(event.blockNumber)]; return <li key={`${event.transactionHash}-${event.logIndex}`}>
           <div><strong>{eventNames[event.eventName]}</strong>
             {"amount" in event.args && <span> {money(event.args.amount, data)}</span>}
             {event.eventName === "Withdrawal" && <p className="meta">TapeOut input 0x0{event.args.circuitInput} and output 0x0{event.args.circuitOutput}</p>}
+            {(event.eventName === "Refunded" || event.eventName === "Withdrawal") && at?.reserve !== undefined && <p className="meta">Reserve after this block {money(at.reserve, data)}</p>}
+            {event.eventName === "Refunded" && at?.adjusted && <p className="meta">Adjusted entitlements {at.adjusted.slice(0,data.order.terms.count).map((value) => money(value,data)).join(" · ")}</p>}
           </div>
-          <div className="timeline-link"><span className="meta">Block {event.blockNumber.toString()}</span><EvidenceLink kind="tx" value={event.transactionHash} /></div>
-        </li>)}</ol>}
+          <div className="timeline-link break"><span className="meta">Block {event.blockNumber?.toString()}{at?.timestamp !== undefined && ` · ${time(at.timestamp)}`}</span>{event.transactionHash && <EvidenceLink kind="tx" value={event.transactionHash} label={detailed ? event.transactionHash : undefined} />}</div>
+        </li>; })}</ol>}
     {older !== undefined && <button className="button secondary" onClick={loadOlder} disabled={busy}>{busy ? "Reading older blocks…" : "Load older blocks"}</button>}
   </section>;
 }
 
-function Ledger({ data }: { data: OrderData }) {
+export function Ledger({ data, title = "Participant ledger" }: { data: OrderData; title?: string }) {
   const { balances, order } = data;
-  return <section className="panel"><h2>Participant ledger</h2>
-    <div className="table-scroll" role="region" aria-label="Participant ledger" tabIndex={0}>
+  return <section className="panel"><h2>{title}</h2>
+    <div className="table-scroll" role="region" aria-label={title} tabIndex={0}>
       <table className="ledger-table"><thead><tr>
         <th scope="col">Wallet</th><th scope="col">Share</th><th scope="col">Original</th><th scope="col">Adjusted</th>
         <th scope="col">Reserved</th><th scope="col">Available</th><th scope="col">Withdrawn</th>

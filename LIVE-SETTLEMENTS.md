@@ -13,17 +13,25 @@ OKLink reported `Pass - Verified` for both contracts. Both official RPC endpoint
 
 Deployment cost **0.000097725896143824 OKB**. After deployment the dedicated signer held **0.000402274103856176 OKB**, nonce `2`. The aggregate budget remaining before any further transactions was **0.004902274103856176 OKB**. The buffered remaining canonical path was projected at approximately 0.0000434 OKB in execution gas, plus 0.000160000012 OKB allocated to roles for gas. The release script re-estimates each transaction.
 
-## Lifecycle evidence
+## Confirmed mainnet Settlement 02
 
-The saved deployment checkpoint contains the two confirmed deployment transactions. The first payment, refunds, withdrawals and final settlement require interactive role signatures. A rejected dry run appears as an RPC result with no explorer receipt. Additional public cases are subject to the same budget and must exercise a distinct behavior. A partial refund before withdrawals and two successive refunds are already part of the canonical sequence. An uneven 50/30/20 split across seven smallest units is covered by the local security suite. Native USDC needs separate approval and the public buyer wallet printed by encrypted role setup.
+Agreement `#1` reconciles **100 rUSD paid = 40 rUSD refunded + 60 rUSD withdrawn + 0 rUSD remaining**. The first 20 rUSD refund left 80 rUSD in the vault with 20 rUSD protected and adjusted entitlements of 56, 12, 8 and 4 rUSD. The four withdrawal receipts recorded circuit input `3` and output `1`. Final transaction [`0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368`](https://www.okx.com/web3/explorer/xlayer/tx/0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368).
 
-An additional mainnet rounding run, if still needed after acceptance of the canonical order, can reuse the buyer, merchant and two funded participant roles. Its plan involves nine transactions for one agreement, approval, funding, refund, reserve closure, three withdrawals and finalization. It needs 0.000007 unbacked rUSD and would return 0.000002 to the buyer. A provisional one-million-unit execution allowance costs about 0.000024 OKB at the buffered deployment fee quote. Exact per-wallet OKB needs and remaining aggregate allowance depend on the canonical receipts and fresh gas estimates.
+Both official RPCs independently verified 19 receipts, including the rUSD mint, exact allowance, payments, refunds and withdrawals, the first refund’s historical state and the final state. The buyer has 940 unbacked rUSD and the one-time claim is consumed. Aggregate actual fees are **0.000141138155761512 OKB** against a **0.005 OKB** ceiling. [Canonical RPC verification](evidence/xlayer-canonical-verification.json) · [Transaction checkpoint](evidence/xlayer-mainnet-settlement.json)
 
-To verify the persisted deployment and settlement receipts independently:
+## Continue the four additional cases
+
+The standard order has a zero refund cap, the full refund has no participant payout, the sequential case pays two refunds before either payout, and the reserve-protected case records the vault and obligation immediately after its first withdrawal. The canonical settlement is already finished and counts as Settlement 02. Each additional agreement has a unique deterministic merchant reference.
+
+The preflight at X Layer block 77,739,772 verified all four cases in **31 local fork transactions**. They used **3,526,087 gas**. At the buffered quote of 24,000,002 wei per gas, the estimate is **0.000084626095052174 OKB**, with **0.000120730114060842 OKB** reserved for rate and gas headroom. Combined with actual fees already paid, the projected ceiling is **0.000261868269822354 OKB**. Recorded balances covered the buffer for the deployer, buyer and affiliate. The expected prompts are 19 deployer, 9 buyer and 3 affiliate. [Fork preflight evidence](evidence/xlayer-suite-fork-preflight.json)
+
+The suite first repeats the remaining operations in a disposable Anvil fork using the deployed contracts. It checks the live token, wallet balances and remaining aggregate gas allowance before showing any hidden signing prompt. Use the same command after a known authentication failure. Confirmed steps are re-read from their transaction hashes. If an attempted step has no hash after an ambiguous interruption, preserve its checkpoint and reconcile the sender nonce and explorer receipts before retrying. See [deployment and recovery](DEPLOYMENT.md).
 
 ```sh
-forge build
-node scripts/verify-mainnet.mjs
+cd /home/sopski/projects/Revora
+PATH="$HOME/.foundry/bin:$PATH" \
+REVORA_DEPLOYER_ADDRESS=0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f \
+flock /tmp/revora-mainnet-settlement.lock node scripts/live-settlement.mjs --broadcast --suite
 ```
 
-The verifier queries both official X Layer endpoints and compares deployment input, runtime, immutable settings, sender, nonce, receipt, and gas. When a canonical settlement is present, it also checks the order events, rUSD transfers, final balances and all four TapeOut withdrawal events. [TapeOut integration](TAPEOUT-INTEGRATION.md) · [Security casebook](ATTACKS.md)
+After signing, run `node scripts/verify-mainnet.mjs` to independently recheck both RPCs. It validates deployment code, receipt hashes and fees, each completed case’s agreement, token events, TapeOut withdrawal events and final balances. It checks the reserve immediately after the first withdrawal in Settlement 05. Fork reports remain separate from mainnet transaction evidence.

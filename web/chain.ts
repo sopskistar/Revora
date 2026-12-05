@@ -85,7 +85,7 @@ export async function getAsset(asset?: Address, blockNumber?: bigint) {
   return { asset, symbol, decimals, demo: name === "Revora Test Dollar" };
 }
 
-export async function loadHistory(id: bigint, blockNumber: bigint) {
+export async function loadHistory(id: bigint, blockNumber: bigint, knownHashes: readonly Hash[] = []) {
   if (!vaultAddress || blockNumber < deployBlock) return { events: [], older: undefined };
 
   // Public X Layer RPC accepts at most 100 blocks per log request.
@@ -94,7 +94,7 @@ export async function loadHistory(id: bigint, blockNumber: bigint) {
   for (let start = from; start <= blockNumber; start += 100n) {
     windows.push([start, start + 99n < blockNumber ? start + 99n : blockNumber] as const);
   }
-  const logs = (await Promise.all(windows.map(([start, end]) => client.request({
+  const recent = (await Promise.all(windows.map(([start, end]) => client.request({
     method: "eth_getLogs",
     params: [{
       address: vaultAddress,
@@ -103,8 +103,15 @@ export async function loadHistory(id: bigint, blockNumber: bigint) {
       topics: [null, padHex(toHex(id), { size: 32 })],
     }],
   })))).flat();
+  const recentKeys = new Set(recent.map((log) => `${log.transactionHash}:${Number(log.logIndex)}`));
+  const recorded = (await Promise.allSettled(knownHashes.map((hash) => client.getTransactionReceipt({ hash }))))
+    .flatMap((read) => read.status === "fulfilled" && read.value.status === "success" ? read.value.logs : [])
+    .filter((log) => equalAddress(log.address, vaultAddress) && log.topics[1] === padHex(toHex(id), { size: 32 })
+      && !recentKeys.has(`${log.transactionHash}:${log.logIndex}`));
+  const events = [...parseEventLogs({ abi:vaultAbi, logs:recent }), ...parseEventLogs({ abi:vaultAbi, logs:recorded })];
+  events.sort((a, b) => a.blockNumber === b.blockNumber ? Number(b.logIndex) - Number(a.logIndex) : a.blockNumber > b.blockNumber ? -1 : 1);
   return {
-    events: parseEventLogs({ abi: vaultAbi, logs }).reverse(),
+    events,
     older: from > deployBlock ? from - 1n : undefined,
   };
 }
