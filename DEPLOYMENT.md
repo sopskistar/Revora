@@ -9,12 +9,11 @@
 | Processor | `0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF` |
 | Circuit | `1`, pinned proof at block 77,482,567 in evidence/xlayer-tapeout-proof.json |
 | Public website | https://revora-six-sand.vercel.app/ (available without signing in) |
-| Current web deployment | 2026-12-04 ET · Vercel `dpl_6iYiLP4HUVKvQcxbQPNhTCySPKca` |
-| Web source commit | `717683c3c0705a62f15c2e2292d9801ebce7c7c5` |
-| Previous web deployment | 2026-12-03 · Vercel `dpl_7bh7BmzFYwMR862UWnWAGmDfjS3R` from `90854000c5290ba03a3234630564df7d9fa769e7` |
+| Web application acceptance build | December 5, 2026 · `f2f6b1a4a9179e67c802d0f3524f851cc3805012` · [Vercel deployment](https://vercel.com/sopskistars-projects/revora/ETak29wzxHMyTmcwrj2ewvFcaz3S) |
+| Previous web application build | December 4, 2026 · `717683c3c0705a62f15c2e2292d9801ebce7c7c5` · Vercel `dpl_6iYiLP4HUVKvQcxbQPNhTCySPKca` |
 | Settlement vault, payment token and live receipts | Pending the authorized funded signer. Approved maximum gas expenditure 0.005 OKB |
 
-Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. Public deployment is planned with the unbacked demonstration token.
+Vercel automatically published the accepted landing refinement from GitHub. The site still awaits the approved mainnet vault address and deployment block. Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. Public settlement deployment is planned with the unbacked demonstration token.
 
 ## Reproduce locally
 
