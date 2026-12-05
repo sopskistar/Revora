@@ -39,3 +39,9 @@ Vercel production deployment `dpl_AvAQMgtjSjHXKaETdcseNriKp2jq` rendered both ne
 - Break Revora · [Desktop](evidence/design/mainnet-evidence/attacks-desktop.png), [tablet](evidence/design/mainnet-evidence/attacks-tablet.png), [mobile](evidence/design/mainnet-evidence/attacks-mobile.png)
 - Live Settlements · [Desktop](evidence/design/mainnet-evidence/settlements-desktop.png), [tablet](evidence/design/mainnet-evidence/settlements-tablet.png), [mobile](evidence/design/mainnet-evidence/settlements-mobile.png)
 - [Production browser recording metadata](evidence/design/mainnet-evidence/browser.json)
+
+## Canonical mainnet record
+
+Production deployment `dpl_HwPEh9BMqnBVbjYQ9wx3MBLEpDjn` served nine HTTP 200 routes. Chromium opened the actual settled agreement `#1`, verified the final explorer receipt and historical adjusted entitlements, then refreshed the live vault. The disclosure opened by keyboard. Desktop, tablet and mobile captures retained reduced motion and showed no browser errors. A browser-only fixture verified loading, RPC error and empty states, and an unmodified RPC retry restored the genuine canonical record.
+
+[Desktop](evidence/design/canonical-mainnet/settlement-1440.png) · [Tablet](evidence/design/canonical-mainnet/settlement-768.png) · [Mobile](evidence/design/canonical-mainnet/settlement-390.png) · [Production checks](evidence/design/canonical-mainnet/browser.json)
