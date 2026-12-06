@@ -87,6 +87,20 @@ export async function getAsset(asset?: Address, blockNumber?: bigint) {
 
 export async function loadHistory(id: bigint, blockNumber: bigint, knownHashes: readonly Hash[] = []) {
   if (!vaultAddress || blockNumber < deployBlock) return { events: [], older: undefined };
+  const orderTopic = padHex(toHex(id), { size: 32 });
+  if (knownHashes.length) {
+    // The index covers this completed order's independently verified receipts.
+    const receipts = await Promise.all(knownHashes.map((hash) => client.getTransactionReceipt({ hash })));
+    const events = parseEventLogs({ abi: vaultAbi, logs: receipts.flatMap((receipt) => {
+      if (receipt.status !== "success") throw new Error("A verified settlement receipt could not be confirmed.");
+      return receipt.logs.filter((log) => equalAddress(log.address, vaultAddress) && log.topics[1] === orderTopic);
+    }) });
+    if (!events.some(({ eventName }) => eventName === "AgreementCreated") || !events.some(({ eventName }) => eventName === "Settled")) {
+      throw new Error("The RPC returned incomplete settlement history.");
+    }
+    events.sort((a, b) => a.blockNumber === b.blockNumber ? b.logIndex - a.logIndex : a.blockNumber > b.blockNumber ? -1 : 1);
+    return { events, older: undefined };
+  }
 
   // Public X Layer RPC accepts at most 100 blocks per log request.
   const from = blockNumber > deployBlock + 699n ? blockNumber - 699n : deployBlock;
@@ -94,24 +108,17 @@ export async function loadHistory(id: bigint, blockNumber: bigint, knownHashes: 
   for (let start = from; start <= blockNumber; start += 100n) {
     windows.push([start, start + 99n < blockNumber ? start + 99n : blockNumber] as const);
   }
-  const recent = (await Promise.all(windows.map(([start, end]) => client.request({
+  const logs = (await Promise.all(windows.map(([start, end]) => client.request({
     method: "eth_getLogs",
     params: [{
       address: vaultAddress,
       fromBlock: toHex(start),
       toBlock: toHex(end),
-      topics: [null, padHex(toHex(id), { size: 32 })],
+      topics: [null, orderTopic],
     }],
   })))).flat();
-  const recentKeys = new Set(recent.map((log) => `${log.transactionHash}:${Number(log.logIndex)}`));
-  const recorded = (await Promise.allSettled(knownHashes.map((hash) => client.getTransactionReceipt({ hash }))))
-    .flatMap((read) => read.status === "fulfilled" && read.value.status === "success" ? read.value.logs : [])
-    .filter((log) => equalAddress(log.address, vaultAddress) && log.topics[1] === padHex(toHex(id), { size: 32 })
-      && !recentKeys.has(`${log.transactionHash}:${log.logIndex}`));
-  const events = [...parseEventLogs({ abi:vaultAbi, logs:recent }), ...parseEventLogs({ abi:vaultAbi, logs:recorded })];
-  events.sort((a, b) => a.blockNumber === b.blockNumber ? Number(b.logIndex) - Number(a.logIndex) : a.blockNumber > b.blockNumber ? -1 : 1);
   return {
-    events,
+    events: parseEventLogs({ abi: vaultAbi, logs }).reverse(),
     older: from > deployBlock ? from - 1n : undefined,
   };
 }

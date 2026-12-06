@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Hash } from "viem";
+import type { SettlementReceipts } from "@/web/settlement-receipts";
 import { EventHistory, Ledger } from "@/components/inspector";
 import { EvidenceLink, Notice, money, orderLink, paths } from "@/components/shared";
-import { chain, client, loadOrder, statuses, vaultAddress, type OrderData } from "@/web/chain";
+import { chain, client, loadOrder, statuses, time, vaultAddress, type OrderData } from "@/web/chain";
 import { vaultAbi } from "@/web/abi";
 import { describeError } from "@/web/wallet";
 import definitions from "@/src/settlement-scenarios.json";
@@ -12,7 +12,7 @@ import { settlementReference } from "@/src/settlement-references.mjs";
 import deployment from "@/evidence/xlayer-deployment-verified.json";
 
 type RecordData = { definition:typeof definitions[number]; data:OrderData };
-type ReceiptIndex = Record<string, { vault:Hash[]; asset:{ label:string; hash:Hash; block:string }[] }>;
+type ReceiptIndex = Record<string, SettlementReceipts>;
 
 export function SettlementExplorer({ receipts }: { receipts: ReceiptIndex }) {
   const [rows, setRows] = useState<RecordData[]>();
@@ -34,6 +34,12 @@ export function SettlementExplorer({ receipts }: { receipts: ReceiptIndex }) {
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [revision]);
+
+  useEffect(() => {
+    if (!rows?.length || revision !== 0) return;
+    const fragment = window.location.hash.slice(1);
+    if (/^settlement-0[1-5]$/.test(fragment)) document.getElementById(fragment)?.scrollIntoView();
+  }, [rows, revision]);
 
   return <section className="stack" aria-labelledby="settlement-explorer-heading">
     <div className="panel-head"><h2 id="settlement-explorer-heading">Settlement Explorer</h2>
@@ -66,9 +72,9 @@ function Settlement({ definition, data, receipts }: RecordData & { receipts?: Re
       <summary>Verified transactions and beneficiary entitlements</summary>
       {open && <div className="stack">
         <Ledger data={data} title="Beneficiary entitlements" />
-        <EventHistory data={data} knownHashes={receipts?.vault} detailed />
+        <EventHistory data={data} knownHashes={receipts?.orderId === data.id.toString() ? receipts.vault : undefined} detailed />
         {!!receipts?.asset.length && <section className="panel"><h2>Asset transactions</h2><ul className="timeline">
-          {receipts.asset.map(({label,hash,block}) => <li key={hash}><span>{label}</span><div className="timeline-link break"><span>Block {block}</span><EvidenceLink kind="tx" value={hash} label={hash} /></div></li>)}
+          {receipts.asset.map(({label,hash,block,timestamp}) => <li key={hash}><span>{label}</span><div className="timeline-link break"><span className="meta">Block {block} · {time(BigInt(timestamp))}</span><EvidenceLink kind="tx" value={hash} label={hash} /></div></li>)}
         </ul></section>}
         {order.withdrawn > 0n && <p><strong>TapeOut authorization</strong> Withdrawals record the result from <EvidenceLink kind="address" value={data.processor} label="Cerebr circuit 1" />.</p>}
       </div>}

@@ -13,25 +13,37 @@ OKLink reported `Pass - Verified` for both contracts. Both official RPC endpoint
 
 Deployment cost **0.000097725896143824 OKB**. After deployment the dedicated signer held **0.000402274103856176 OKB**, nonce `2`. The aggregate budget remaining before any further transactions was **0.004902274103856176 OKB**. The buffered remaining canonical path was projected at approximately 0.0000434 OKB in execution gas, plus 0.000160000012 OKB allocated to roles for gas. The release script re-estimates each transaction.
 
-## Confirmed mainnet Settlement 02
+## Five verified mainnet settlements
 
-Agreement `#1` reconciles **100 rUSD paid = 40 rUSD refunded + 60 rUSD withdrawn + 0 rUSD remaining**. The first 20 rUSD refund left 80 rUSD in the vault with 20 rUSD protected and adjusted entitlements of 56, 12, 8 and 4 rUSD. The four withdrawal receipts recorded circuit input `3` and output `1`. Final transaction [`0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368`](https://www.okx.com/web3/explorer/xlayer/tx/0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368).
+Both official X Layer RPCs independently agreed on **50 successful transaction receipts**, **10 TapeOut authorizations** through Cerebr circuit 1 and **0.000225764250813686 OKB** in aggregate fees. The receipts include two deployments, four role gas transfers and 44 order or asset operations. The four role transfers moved gas funds to the signers. The fee total includes execution and any rollup fees actually charged. [Full receipt checkpoint](evidence/xlayer-mainnet-settlement.json) · [Dual-RPC verification](evidence/xlayer-mainnet-verification.json)
 
-Both official RPCs independently verified 19 receipts, including the rUSD mint, exact allowance, payments, refunds and withdrawals, the first refund’s historical state and the final state. The buyer has 940 unbacked rUSD and the one-time claim is consumed. Aggregate actual fees are **0.000141138155761512 OKB** against a **0.005 OKB** ceiling. [Canonical RPC verification](evidence/xlayer-canonical-verification.json) · [Transaction checkpoint](evidence/xlayer-mainnet-settlement.json)
+| Settlement | On-chain agreement | Paid (rUSD) | Refunded (rUSD) | Withdrawn (rUSD) | In vault (rUSD) | Authorizations | Finalization |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| [Standard settlement](https://revora-six-sand.vercel.app/settlements/#settlement-01) | 2 | 80 | 0 | 80 | 0 | 2 | [Final receipt](https://www.okx.com/web3/explorer/xlayer/tx/0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc) |
+| [Partial refund](https://revora-six-sand.vercel.app/settlements/#settlement-02) | 1 | 100 | 40 | 60 | 0 | 4 | [Final receipt](https://www.okx.com/web3/explorer/xlayer/tx/0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368) |
+| [Full refund](https://revora-six-sand.vercel.app/settlements/#settlement-03) | 3 | 50 | 50 | 0 | 0 | 0 | [Final receipt](https://www.okx.com/web3/explorer/xlayer/tx/0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2) |
+| [Sequential partial refunds](https://revora-six-sand.vercel.app/settlements/#settlement-04) | 4 | 100 | 30 | 70 | 0 | 2 | [Final receipt](https://www.okx.com/web3/explorer/xlayer/tx/0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa) |
+| [Reserve-protected settlement](https://revora-six-sand.vercel.app/settlements/#settlement-05) | 5 | 100 | 20 | 80 | 0 | 2 | [Final receipt](https://www.okx.com/web3/explorer/xlayer/tx/0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7) |
 
-## Continue the four additional cases
+All five orders are settled with zero outstanding reserve. The total is **430 rUSD = 140 refunded + 290 withdrawn + 0 remaining**. After Settlement 02’s first refund, adjusted entitlements were 56, 12, 8 and 4 rUSD with 20 rUSD protected. In Settlement 05, the first 56 rUSD withdrawal left 44 rUSD in the vault and the full 20 rUSD reserve at block 77,746,977. The later 20 rUSD refund consumed that reserve. Settlement 03 refunded the entire 50 rUSD and required no beneficiary withdrawal. [First reserve-protected withdrawal](https://www.okx.com/web3/explorer/xlayer/tx/0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e)
 
-The standard order has a zero refund cap, the full refund has no participant payout, the sequential case pays two refunds before either payout, and the reserve-protected case records the vault and obligation immediately after its first withdrawal. The canonical settlement is already finished and counts as Settlement 02. Each additional agreement has a unique deterministic merchant reference.
+### Wallet balances checked on both RPCs
 
-The preflight at X Layer block 77,739,772 verified all four cases in **31 local fork transactions**. They used **3,526,087 gas**. At the buffered quote of 24,000,002 wei per gas, the estimate is **0.000084626095052174 OKB**, with **0.000120730114060842 OKB** reserved for rate and gas headroom. Combined with actual fees already paid, the projected ceiling is **0.000261868269822354 OKB**. Recorded balances covered the buffer for the deployer, buyer and affiliate. The expected prompts are 19 deployer, 9 buyer and 3 affiliate. [Fork preflight evidence](evidence/xlayer-suite-fork-preflight.json)
+| Wallet | Native OKB |
+| --- | ---: |
+| Deployer | 0.00015638989269916 |
+| Buyer | 0.0000156652009721 |
+| Affiliate | 0.00002890252207521 |
+| Creator | 0.000036667386722282 |
+| Marketplace | 0.000036610746717562 |
 
-The suite first repeats the remaining operations in a disposable Anvil fork using the deployed contracts. It checks the live token, wallet balances and remaining aggregate gas allowance before showing any hidden signing prompt. Use the same command after a known authentication failure. Confirmed steps are re-read from their transaction hashes. If an attempted step has no hash after an ambiguous interruption, preserve its checkpoint and reconcile the sender nonce and explorer receipts before retrying. See [deployment and recovery](DEPLOYMENT.md).
+The buyer had 710 unbacked rUSD after the five settlements and had used the one-time claim. The aggregate confirmed fees stayed below the 0.005 OKB ceiling.
+
+## Reproduce the verification
 
 ```sh
-cd /home/sopski/projects/Revora
-PATH="$HOME/.foundry/bin:$PATH" \
-REVORA_DEPLOYER_ADDRESS=0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f \
-flock /tmp/revora-mainnet-settlement.lock node scripts/live-settlement.mjs --broadcast --suite
+forge build
+node scripts/verify-mainnet.mjs
 ```
 
-After signing, run `node scripts/verify-mainnet.mjs` to independently recheck both RPCs. It validates deployment code, receipt hashes and fees, each completed case’s agreement, token events, TapeOut withdrawal events and final balances. It checks the reserve immediately after the first withdrawal in Settlement 05. Fork reports remain separate from mainnet transaction evidence.
+The verifier checks signed intent where recorded, receipt status, exact rUSD transfers, agreement and finalization events, payout recipient and circuit bits, historic refund allocation and reserve, block timestamps, and final state. The live application uses the independently verified receipt index and re-reads the corresponding order and events on X Layer. The earlier [fork preflight](evidence/xlayer-suite-fork-preflight.json) remains separate from the real mainnet records. The unsigned unsafe withdrawal remains a read-only call with no transaction hash.

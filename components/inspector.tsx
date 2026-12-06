@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isAddress, type Address } from "viem";
+import { isAddress, type Address, type Hash } from "viem";
 import {
   chain, circuitId, client, loadHistory, mainnetProcessor, mainnetExplorer, repository, short, time, vaultAddress,
   type OrderData, type OrderHistory,
@@ -28,7 +28,8 @@ export function EventHistory({ data, knownHashes, detailed = false }: { data: Or
   const [older, setOlder] = useState<bigint>();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [context, setContext] = useState<Record<string, { timestamp?: bigint; reserve?: bigint; adjusted?: readonly bigint[] }>>({});
+  const [retry, setRetry] = useState(0);
+  const [context, setContext] = useState<Record<string, { timestamp?: bigint; reserve?: bigint; vault?: bigint; adjusted?: readonly bigint[] }>>({});
   useEffect(() => {
     let active = true;
     setEvents(undefined);
@@ -38,7 +39,7 @@ export function EventHistory({ data, knownHashes, detailed = false }: { data: Or
       if (active) { setEvents(history.events); setOlder(history.older); }
     }).catch((cause) => { if (active) setError(describeError(cause)); });
     return () => { active = false; };
-  }, [data.id, data.latest.number, knownHashes]);
+  }, [data.id, data.latest.number, knownHashes, retry]);
 
   useEffect(() => {
     if (!detailed || !events?.length || !vaultAddress) return;
@@ -54,6 +55,7 @@ export function EventHistory({ data, knownHashes, detailed = false }: { data: Or
         ? client.readContract({ address:account, abi:vaultAbi, functionName:"getBalances", args:[data.id], blockNumber }) : undefined]);
       return [blockNumber.toString(), { timestamp:block.status === "fulfilled" ? block.value.timestamp : undefined,
         reserve:balances.status === "fulfilled" ? balances.value?.obligation : undefined,
+        vault:balances.status === "fulfilled" ? balances.value?.vault : undefined,
         adjusted:balances.status === "fulfilled" ? balances.value?.adjusted : undefined }] as const;
     })).then((rows) => { if (active) setContext(Object.fromEntries(rows)); });
     return () => { active = false; };
@@ -76,13 +78,14 @@ export function EventHistory({ data, knownHashes, detailed = false }: { data: Or
   }
   return <section className="panel">
     <h2>{detailed ? "Settlement history" : "Settlement timeline"}</h2>
-    {error && <Notice tone="error">Could not retrieve event history. {error}</Notice>}
+    {error && <><Notice tone="error">Could not retrieve event history. {error}</Notice>
+      {!events && <button className="button secondary" onClick={() => setRetry((value) => value + 1)}>Retry history</button>}</>}
     {!events && !error ? <p role="status">Reading transaction history…</p> : !events?.length ? <p>No events in the selected block range.</p> :
         <ol className="timeline">{events.map((event) => { const at = context[String(event.blockNumber)]; return <li key={`${event.transactionHash}-${event.logIndex}`}>
           <div><strong>{eventNames[event.eventName]}</strong>
             {"amount" in event.args && <span> {money(event.args.amount, data)}</span>}
             {event.eventName === "Withdrawal" && <p className="meta">TapeOut input 0x0{event.args.circuitInput} and output 0x0{event.args.circuitOutput}</p>}
-            {(event.eventName === "Refunded" || event.eventName === "Withdrawal") && at?.reserve !== undefined && <p className="meta">Reserve after this block {money(at.reserve, data)}</p>}
+            {(event.eventName === "Refunded" || event.eventName === "Withdrawal") && at?.reserve !== undefined && at.vault !== undefined && <p className="meta">Reserve after this block {money(at.reserve, data)} · Vault balance {money(at.vault, data)}</p>}
             {event.eventName === "Refunded" && at?.adjusted && <p className="meta">Adjusted entitlements {at.adjusted.slice(0,data.order.terms.count).map((value) => money(value,data)).join(" · ")}</p>}
           </div>
           <div className="timeline-link break"><span className="meta">Block {event.blockNumber?.toString()}{at?.timestamp !== undefined && ` · ${time(at.timestamp)}`}</span>{event.transactionHash && <EvidenceLink kind="tx" value={event.transactionHash} label={detailed ? event.transactionHash : undefined} />}</div>
@@ -129,7 +132,7 @@ function Evidence({ data }: { data: OrderData }) {
   </section>;
 }
 
-export function Inspector() {
+export function Inspector({ knownHistory }: { knownHistory?: Record<string, Hash[]> } = {}) {
   const state = useOrder();
   const wallet = useWallet();
   const [selected, setSelected] = useState<Address>();
@@ -143,7 +146,7 @@ export function Inspector() {
     {data ? <div className="stack">
       <OrderSummary data={data} /><LiveSolvency data={data} /><Ledger data={data} />
       <div className="work-grid">
-        <div className="stack"><EventHistory key={`${data.id}:${data.latest.number}`} data={data} /><Evidence data={data} /></div>
+        <div className="stack"><EventHistory key={`${data.id}:${data.latest.number}`} data={data} knownHashes={knownHistory?.[data.id.toString()]} /><Evidence data={data} /></div>
         <div className="stack">
           {participant && <>
             <label className="panel">Participant to evaluate

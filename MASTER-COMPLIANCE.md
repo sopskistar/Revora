@@ -8,7 +8,7 @@ The original MASTER-BUILD.md is preserved. The December 4 correction replaces th
 | Actual product | Merchant agreement builder, buyer checkout, refund actions and participant withdrawals use the vault |
 | Public evidence | Break Revora publishes the reproducible casebook. Live Settlements and the inspector read the verified mainnet vault |
 | Genuine stablecoin | Circle native USDC reviewed in the existing architecture. See DEPLOYMENT.md and TEST-EVIDENCE.md |
-| Signer and deployment | Both mainnet contracts and canonical Settlement 02 verified. Four additional runs require owner signatures. Essential gas cap 0.005 OKB |
+| Signer and deployment | Both mainnet contracts and all five settlements verified. Aggregate fees were 0.000225764250813686 OKB within the 0.005 OKB ceiling |
 | Design and responsive verification | DESIGN-REFERENCES.md, DESIGN-SYSTEM.md, VISUAL-QA.md |
 | Video | Await the owner’s review of the completed production application before recording the final video. One professional male narrator throughout |
 | Hackathon form | Owner submission only |

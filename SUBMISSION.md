@@ -11,7 +11,7 @@ Revora keeps capped buyer refunds funded while a digital marketplace pays multip
 | --- | --- |
 | Contract source verification | Vault and rUSD verified on OKLink. Creation and runtime bytecode independently cross-checked on two official RPCs |
 | Public security evidence | Fixed local and pinned-fork checks, JSON and Markdown, and an independent execution replay |
-| Essential mainnet lifecycle | Canonical Settlement 02 verified across two RPCs. Four additional settlements await signatures and independent receipt verification |
+| Essential mainnet lifecycle | All five settlements, 50 successful receipts, 10 Cerebr authorizations and final wallet balances independently verified across both official RPCs |
 | Production acceptance | Canonical record and nine public routes passed production checks. Confirm the four remaining signed records in production before final acceptance |
 | Final video | Begin only after the owner reviews the completed production application. Use one professional male narrator throughout, genuine product footage, captions and an opening that establishes the problem and solution in five seconds |
 | Official submission | Requires owner approval |

@@ -355,9 +355,660 @@
       "operatorFeeWei": "0",
       "costWei": "872160072680",
       "contractAddress": null
+    },
+    "Settlement 01: agreement": {
+      "gasEstimate": "362798",
+      "gasLimit": "453498",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 12,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x09059b1e4580e5576a37d49c831394d344b6ebce222234cc7f95f2e9683dd886",
+      "valueWei": "0",
+      "hash": "0xfe41a2e0e5e6b35dfa042dc57a3fb2abebdefa6f3c24bd4e5a75c99ac07911ff",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xfe41a2e0e5e6b35dfa042dc57a3fb2abebdefa6f3c24bd4e5a75c99ac07911ff",
+      "block": "77746072",
+      "status": "success",
+      "gasUsed": "357372",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "8576928714744",
+      "contractAddress": null
+    },
+    "Settlement 01: approval": {
+      "gasEstimate": "46713",
+      "gasLimit": "58392",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 4,
+      "expectedTo": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+      "calldataHash": "0x9f61ee0a5d70fad675ef05c67a3733af3d0de5ee6f186629ed55778c1eecd965",
+      "valueWei": "0",
+      "hash": "0xcfdb7a414b3ecb250c0ae87ea5d397d766ba22203e93702cdae56549293e301c",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xcfdb7a414b3ecb250c0ae87ea5d397d766ba22203e93702cdae56549293e301c",
+      "block": "77746084",
+      "status": "success",
+      "gasUsed": "46330",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "1111920092660",
+      "contractAddress": null
+    },
+    "Settlement 01: payment": {
+      "gasEstimate": "106687",
+      "gasLimit": "133359",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 5,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x7ec8129b6654902a09ce04e45dd56dcc532497c9481b636c58fe2af90a1f2c7d",
+      "valueWei": "0",
+      "hash": "0x036dd5b4d36f31198d9a6d7b2f021db50086efe192ff89b47211929e4a6cdb3a",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x036dd5b4d36f31198d9a6d7b2f021db50086efe192ff89b47211929e4a6cdb3a",
+      "block": "77746131",
+      "status": "success",
+      "gasUsed": "96547",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2317128193094",
+      "contractAddress": null
+    },
+    "Settlement 01: close-protection": {
+      "gasEstimate": "41030",
+      "gasLimit": "51288",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 13,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x4de31013a080fc8f198c7d6cb67a9a41726b3451d71a4d869aab3936ca81307e",
+      "valueWei": "0",
+      "hash": "0xf6f1c62ac939e96f679304ea79fed678e1be5b246c38220d58621c97ae176f19",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xf6f1c62ac939e96f679304ea79fed678e1be5b246c38220d58621c97ae176f19",
+      "block": "77746152",
+      "status": "success",
+      "gasUsed": "35998",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "863952071996",
+      "contractAddress": null
+    },
+    "Settlement 01: withdraw-merchant": {
+      "gasEstimate": "155587",
+      "gasLimit": "194484",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 14,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xc9dcf29d0a21bfe3923ad48b8f580a653b2b59d2b556c71d57cb54486a04070d",
+      "valueWei": "0",
+      "hash": "0xc60dadc171c2cdd8d35589f2146f33bb086731542da25b66d493542f52a5bcfa",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xc60dadc171c2cdd8d35589f2146f33bb086731542da25b66d493542f52a5bcfa",
+      "block": "77746205",
+      "status": "success",
+      "gasUsed": "149918",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "3598032299836",
+      "contractAddress": null
+    },
+    "Settlement 01: withdraw-affiliate": {
+      "gasEstimate": "124243",
+      "gasLimit": "155304",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+      "nonce": 1,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xc792fd213db1db96a47b3f84aa6c00401ad2a11f12b45ab23cf13f6dd288aa32",
+      "valueWei": "0",
+      "hash": "0x65a30548fe07cde0c47198c69bcf0d219a903b5c2867dd101455f486343e63ee",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x65a30548fe07cde0c47198c69bcf0d219a903b5c2867dd101455f486343e63ee",
+      "block": "77746267",
+      "status": "success",
+      "gasUsed": "108628",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2607072217256",
+      "contractAddress": null
+    },
+    "Settlement 01: settle": {
+      "gasEstimate": "41377",
+      "gasLimit": "51722",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 15,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xe6c27df9a7b15042955fdeb9b9c0bf58e1e766cfa255fe31aa5675014a83c5ba",
+      "valueWei": "0",
+      "hash": "0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc",
+      "block": "77746288",
+      "status": "success",
+      "gasUsed": "36340",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "872160072680",
+      "contractAddress": null
+    },
+    "Settlement 03: agreement": {
+      "gasEstimate": "362870",
+      "gasLimit": "453588",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 16,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xb490e5930a0d17b8f7b1d870b016b75f6e3f020279c7c9f63f37ad98f1f55ff9",
+      "valueWei": "0",
+      "hash": "0x5cc5f718463e23f6167753e26b13d178952faf373e5d3a30b9b6dd2dcfbb59b0",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x5cc5f718463e23f6167753e26b13d178952faf373e5d3a30b9b6dd2dcfbb59b0",
+      "block": "77746324",
+      "status": "success",
+      "gasUsed": "357444",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "8578656714888",
+      "contractAddress": null
+    },
+    "Settlement 03: approval": {
+      "gasEstimate": "46725",
+      "gasLimit": "58407",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 6,
+      "expectedTo": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+      "calldataHash": "0xfa4db66417c5aa60a5fc871497d574a4edf60f8f10f4d3d610b63235554a5c16",
+      "valueWei": "0",
+      "hash": "0xf91c1ac5746ff5040854399b3623e580e3ad01a5aa2488f6bd64150bdfaf8b83",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xf91c1ac5746ff5040854399b3623e580e3ad01a5aa2488f6bd64150bdfaf8b83",
+      "block": "77746366",
+      "status": "success",
+      "gasUsed": "46342",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "1112208092684",
+      "contractAddress": null
+    },
+    "Settlement 03: payment": {
+      "gasEstimate": "106699",
+      "gasLimit": "133374",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 7,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x42a7815934182bb48d1ea168703089f159a04115461a1b945bd884eeb1b6f625",
+      "valueWei": "0",
+      "hash": "0x0d8fe4654fe1d178138ef7b3b645be061bcdb3f7e5ad8c69fbce5dbbbac599aa",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x0d8fe4654fe1d178138ef7b3b645be061bcdb3f7e5ad8c69fbce5dbbbac599aa",
+      "block": "77746381",
+      "status": "success",
+      "gasUsed": "96559",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2317416193118",
+      "contractAddress": null
+    },
+    "Settlement 03: refund-request": {
+      "gasEstimate": "109827",
+      "gasLimit": "137284",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 8,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x6dffbb3dbf1dd196143e69f7e720665f86a8645ba18a571770b893300b972889",
+      "valueWei": "0",
+      "hash": "0x8713ee001479347f9e7a2f3ead2638bc38175c24a4a19a551dc552bc1b5b71e7",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x8713ee001479347f9e7a2f3ead2638bc38175c24a4a19a551dc552bc1b5b71e7",
+      "block": "77746398",
+      "status": "success",
+      "gasUsed": "104696",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2512704209392",
+      "contractAddress": null
+    },
+    "Settlement 03: refund-1": {
+      "gasEstimate": "106281",
+      "gasLimit": "132852",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 17,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x1f9fa6435bbf2dd5211a0450793410876569e2d9cf6a7f46aa41e88316167c3a",
+      "valueWei": "0",
+      "hash": "0x9380762754ea55837911bcbe284172ecd7669abebdc24dd03c62fdc81fb2ad3c",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x9380762754ea55837911bcbe284172ecd7669abebdc24dd03c62fdc81fb2ad3c",
+      "block": "77746418",
+      "status": "success",
+      "gasUsed": "83076",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "1993824166152",
+      "contractAddress": null
+    },
+    "Settlement 03: close-protection": {
+      "gasEstimate": "41030",
+      "gasLimit": "51288",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 18,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xed530a9f5826f29c6b5c5890559a3c454683c482f4fe2f0f9f2eed303ca665d8",
+      "valueWei": "0",
+      "hash": "0xd226f1bd29585f0465923df6cd47a0a8015ed52d20ac3e8016eef23a6de7cce5",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xd226f1bd29585f0465923df6cd47a0a8015ed52d20ac3e8016eef23a6de7cce5",
+      "block": "77746473",
+      "status": "success",
+      "gasUsed": "35998",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "863952071996",
+      "contractAddress": null
+    },
+    "Settlement 03: settle": {
+      "gasEstimate": "41377",
+      "gasLimit": "51722",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 19,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xabe2784ba1ecd46f3bff6207fcb989c4b7e0959573dc7bd36ca022dc387e1560",
+      "valueWei": "0",
+      "hash": "0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2",
+      "block": "77746556",
+      "status": "success",
+      "gasUsed": "36340",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "872160072680",
+      "contractAddress": null
+    },
+    "Settlement 04: agreement": {
+      "gasEstimate": "362919",
+      "gasLimit": "453649",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 20,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x14b95570736d9846e139819f2165685f384714cff6f7ceeeebba655f9650ad14",
+      "valueWei": "0",
+      "hash": "0xf171ee04a8323bd7a69a70730333ed5686b2d60e802cf22c53247347a44fd4a0",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xf171ee04a8323bd7a69a70730333ed5686b2d60e802cf22c53247347a44fd4a0",
+      "block": "77746640",
+      "status": "success",
+      "gasUsed": "357492",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "8579808714984",
+      "contractAddress": null
+    },
+    "Settlement 04: approval": {
+      "gasEstimate": "46713",
+      "gasLimit": "58392",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 9,
+      "expectedTo": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+      "calldataHash": "0xdbee532abe1e30c2c9a766955d4cb21b00ae3882b75b0a79cd360e249ff49c24",
+      "valueWei": "0",
+      "hash": "0xbf45b5f4e88c01acccb949ebaa02ff426f0499882d772aae8ed3e5da289c9142",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xbf45b5f4e88c01acccb949ebaa02ff426f0499882d772aae8ed3e5da289c9142",
+      "block": "77746681",
+      "status": "success",
+      "gasUsed": "46330",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "1111920092660",
+      "contractAddress": null
+    },
+    "Settlement 04: payment": {
+      "gasEstimate": "106687",
+      "gasLimit": "133359",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 10,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xe28acf9801b1b86cfd1d940b3974d5e104abcbe5130128b80786cc9ec337d3dd",
+      "valueWei": "0",
+      "hash": "0xee2fe8d911b0a9df6dbdeeaf2977c94b692b6a0946725d2c1b406ea1930463bb",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xee2fe8d911b0a9df6dbdeeaf2977c94b692b6a0946725d2c1b406ea1930463bb",
+      "block": "77746710",
+      "status": "success",
+      "gasUsed": "96547",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2317128193094",
+      "contractAddress": null
+    },
+    "Settlement 04: refund-1": {
+      "gasEstimate": "96389",
+      "gasLimit": "120487",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 21,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x33c53836f2f74c2a1b9bc77aee820efd7955f470ca77d94dc7b6ea2dd9271d5a",
+      "valueWei": "0",
+      "hash": "0x1fc3bb12c6fe53104c40672e9373f41ee9c6cf56bbb3530df0e09c9a4d18eb45",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x1fc3bb12c6fe53104c40672e9373f41ee9c6cf56bbb3530df0e09c9a4d18eb45",
+      "block": "77746725",
+      "status": "success",
+      "gasUsed": "90598",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2174352181196",
+      "contractAddress": null
+    },
+    "Settlement 04: refund-2": {
+      "gasEstimate": "96389",
+      "gasLimit": "120487",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 22,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x739e1feb0903cc4803f1f0e23906bc0b4d90f3d3dec42fe74e255373cbbebed2",
+      "valueWei": "0",
+      "hash": "0xa9df2ed825ba63cf91cf12e5f60ce43f6e785eac5282cc31bf438a5282e2c8f2",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xa9df2ed825ba63cf91cf12e5f60ce43f6e785eac5282cc31bf438a5282e2c8f2",
+      "block": "77746780",
+      "status": "success",
+      "gasUsed": "90598",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2174352181196",
+      "contractAddress": null
+    },
+    "Settlement 04: close-protection": {
+      "gasEstimate": "41030",
+      "gasLimit": "51288",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 23,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x6cc6258c38e52520e682ee2d9159c9797d03b256cd1dae8e49ee60a6f655fc10",
+      "valueWei": "0",
+      "hash": "0x1cd8ea66a14d6ee2dc3910deb85d1598a9394fcefe5468cbd32002d26ec15a19",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x1cd8ea66a14d6ee2dc3910deb85d1598a9394fcefe5468cbd32002d26ec15a19",
+      "block": "77746825",
+      "status": "success",
+      "gasUsed": "35998",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "863952071996",
+      "contractAddress": null
+    },
+    "Settlement 04: withdraw-merchant": {
+      "gasEstimate": "155599",
+      "gasLimit": "194499",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 24,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xf81774660a7d377eefb5126178c3dfd35c0ceb1df7eb50737492f5dcbfa22e97",
+      "valueWei": "0",
+      "hash": "0x0e93dc2857a50cd531f08bea0bb103e2b78c3b0c54bab8786dd74f357789080b",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x0e93dc2857a50cd531f08bea0bb103e2b78c3b0c54bab8786dd74f357789080b",
+      "block": "77746844",
+      "status": "success",
+      "gasUsed": "149930",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "3598320299860",
+      "contractAddress": null
+    },
+    "Settlement 04: withdraw-affiliate": {
+      "gasEstimate": "124255",
+      "gasLimit": "155319",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+      "nonce": 2,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x8a5812ff4406454595c0b27c02c9872ec766ed5397aa1fdbdf03c95373f89ab9",
+      "valueWei": "0",
+      "hash": "0xadeb32981221328e8e4e3133a98d0af558df0fd6907e317bfff2b9ef448c43a1",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xadeb32981221328e8e4e3133a98d0af558df0fd6907e317bfff2b9ef448c43a1",
+      "block": "77746860",
+      "status": "success",
+      "gasUsed": "108640",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2607360217280",
+      "contractAddress": null
+    },
+    "Settlement 04: settle": {
+      "gasEstimate": "41377",
+      "gasLimit": "51722",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 25,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x0ce67a5eff056da99fe03707651d78c81d428ca3ff733cc2e7077e11312e047b",
+      "valueWei": "0",
+      "hash": "0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa",
+      "block": "77746893",
+      "status": "success",
+      "gasUsed": "36340",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "872160072680",
+      "contractAddress": null
+    },
+    "Settlement 05: agreement": {
+      "gasEstimate": "362895",
+      "gasLimit": "453619",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 26,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x0855363113cf6486e33d9375ffb238c8dbf662ea44c12f5e2966760e4144d21b",
+      "valueWei": "0",
+      "hash": "0x5d01318f2499858921933929e8532718ef013f7f1d085e1cc52a4fdc97c55cd8",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x5d01318f2499858921933929e8532718ef013f7f1d085e1cc52a4fdc97c55cd8",
+      "block": "77746909",
+      "status": "success",
+      "gasUsed": "357468",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "8579232714936",
+      "contractAddress": null
+    },
+    "Settlement 05: approval": {
+      "gasEstimate": "46713",
+      "gasLimit": "58392",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 11,
+      "expectedTo": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+      "calldataHash": "0xdbee532abe1e30c2c9a766955d4cb21b00ae3882b75b0a79cd360e249ff49c24",
+      "valueWei": "0",
+      "hash": "0xbb04c8c7534abe68ae1c916706ae2881de5db1e8e59da4cbfd9ea191f83073fd",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xbb04c8c7534abe68ae1c916706ae2881de5db1e8e59da4cbfd9ea191f83073fd",
+      "block": "77746931",
+      "status": "success",
+      "gasUsed": "46330",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "1111920092660",
+      "contractAddress": null
+    },
+    "Settlement 05: payment": {
+      "gasEstimate": "106687",
+      "gasLimit": "133359",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+      "nonce": 12,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x64b00acd2473923e1cd5dbf4d9150ee64eea4ee9c9f5dd42a9077a6dbb713592",
+      "valueWei": "0",
+      "hash": "0xd6c6cda6d84f6880bff3f8c5ef563349fc7b01bce86a87c0f30fef5d7e0dd318",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xd6c6cda6d84f6880bff3f8c5ef563349fc7b01bce86a87c0f30fef5d7e0dd318",
+      "block": "77746948",
+      "status": "success",
+      "gasUsed": "96547",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2317128193094",
+      "contractAddress": null
+    },
+    "Settlement 05: first-withdrawal": {
+      "gasEstimate": "155789",
+      "gasLimit": "194737",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 27,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0xd5cbd7257622222aeed96af226a7f933feb72c80f94f2cddba99bf828a273fee",
+      "valueWei": "0",
+      "hash": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+      "block": "77746977",
+      "status": "success",
+      "gasUsed": "150117",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "3602808300234",
+      "contractAddress": null
+    },
+    "Settlement 05: refund-1": {
+      "gasEstimate": "96389",
+      "gasLimit": "120487",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 28,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x999436a32651b29e8d6708d2c0a0c5abedecd0cb695f4ad12f1caf02e266e5ea",
+      "valueWei": "0",
+      "hash": "0x682770d1da97761dd2ed86f7a92471a446a3fdb041132f875817838f8c80a5da",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x682770d1da97761dd2ed86f7a92471a446a3fdb041132f875817838f8c80a5da",
+      "block": "77747000",
+      "status": "success",
+      "gasUsed": "90598",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2174352181196",
+      "contractAddress": null
+    },
+    "Settlement 05: close-protection": {
+      "gasEstimate": "41030",
+      "gasLimit": "51288",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 29,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x0f6e6c8572b734b9568576100c7640a5886956fb6f58985131f022c581844446",
+      "valueWei": "0",
+      "hash": "0x99afff2043a9dd5c3c6ff9e2e20e60fc7c3ff21b04cfd17e78b5a2ba32bb2611",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x99afff2043a9dd5c3c6ff9e2e20e60fc7c3ff21b04cfd17e78b5a2ba32bb2611",
+      "block": "77747012",
+      "status": "success",
+      "gasUsed": "35998",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "863952071996",
+      "contractAddress": null
+    },
+    "Settlement 05: withdraw-affiliate": {
+      "gasEstimate": "124243",
+      "gasLimit": "155304",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+      "nonce": 3,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x5de10396f42cfd2fe6d8cafcf1b11bb1f12c8e182cfd348874cf64236f2e667b",
+      "valueWei": "0",
+      "hash": "0x586f4e971b14274c694ea0a901c22e9a4485f9863a65bba34f069f3feaefc7d9",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0x586f4e971b14274c694ea0a901c22e9a4485f9863a65bba34f069f3feaefc7d9",
+      "block": "77747047",
+      "status": "success",
+      "gasUsed": "108628",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "2607072217256",
+      "contractAddress": null
+    },
+    "Settlement 05: settle": {
+      "gasEstimate": "41377",
+      "gasLimit": "51722",
+      "maxGasPriceWei": "24000002",
+      "maxRollupFeeWei": "0",
+      "from": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+      "nonce": 30,
+      "expectedTo": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+      "calldataHash": "0x7d3f6e2fc91c1d8db07ad03446c552145446340e8d4230284030e290ff1d2c1d",
+      "valueWei": "0",
+      "hash": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+      "url": "https://www.okx.com/web3/explorer/xlayer/tx/0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+      "block": "77747061",
+      "status": "success",
+      "gasUsed": "36340",
+      "effectiveGasPriceWei": "24000002",
+      "additionalL1FeeWei": "0",
+      "operatorFeeWei": "0",
+      "costWei": "872160072680",
+      "contractAddress": null
     }
   },
-  "totalGasWei": "141138155761512",
+  "totalGasWei": "225764250813686",
   "token": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
   "vault": "0x950Da09A280FF074031dEaD65C704df760D1B914",
   "vaultDeploymentBlock": "77721078",
@@ -475,5 +1126,868 @@
     "withdrawals": "60 rUSD",
     "vault": "0 rUSD"
   },
-  "finished": "2026-12-05T20:40:00.241Z"
+  "finished": "2026-12-05T20:40:00.241Z",
+  "suitePreflight": {
+    "environment": "Isolated X Layer mainnet fork",
+    "block": "77745660",
+    "maxFee": "120730114060842",
+    "wallets": {
+      "merchant": {
+        "address": "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+        "balance": "216965009747086",
+        "maxFee": "85415719117976"
+      },
+      "buyer": {
+        "address": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+        "balance": "31894674324556",
+        "maxFee": "23338465944872"
+      },
+      "affiliate": {
+        "address": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+        "balance": "36724026727002",
+        "maxFee": "11975928997994"
+      }
+    },
+    "buyerTokenBalance": "940000000",
+    "buyerClaimed": true,
+    "estimates": [
+      {
+        "label": "Settlement 01: agreement",
+        "role": "merchant",
+        "gasUsed": "357372",
+        "gasLimit": "489097",
+        "maxFee": "11738328978194"
+      },
+      {
+        "label": "Settlement 01: approval",
+        "role": "buyer",
+        "gasUsed": "46330",
+        "gasLimit": "62546",
+        "maxFee": "1501104125092"
+      },
+      {
+        "label": "Settlement 01: payment",
+        "role": "buyer",
+        "gasUsed": "96547",
+        "gasLimit": "143541",
+        "maxFee": "3444984287082"
+      },
+      {
+        "label": "Settlement 01: close-protection",
+        "role": "merchant",
+        "gasUsed": "35998",
+        "gasLimit": "55319",
+        "maxFee": "1327656110638"
+      },
+      {
+        "label": "Settlement 01: withdraw-merchant",
+        "role": "merchant",
+        "gasUsed": "149918",
+        "gasLimit": "209109",
+        "maxFee": "5018616418218"
+      },
+      {
+        "label": "Settlement 01: withdraw-affiliate",
+        "role": "affiliate",
+        "gasUsed": "108628",
+        "gasLimit": "166327",
+        "maxFee": "3991848332654"
+      },
+      {
+        "label": "Settlement 01: settle",
+        "role": "merchant",
+        "gasUsed": "36340",
+        "gasLimit": "55781",
+        "maxFee": "1338744111562"
+      },
+      {
+        "label": "Settlement 03: agreement",
+        "role": "merchant",
+        "gasUsed": "357444",
+        "gasLimit": "489195",
+        "maxFee": "11740680978390"
+      },
+      {
+        "label": "Settlement 03: approval",
+        "role": "buyer",
+        "gasUsed": "46342",
+        "gasLimit": "62562",
+        "maxFee": "1501488125124"
+      },
+      {
+        "label": "Settlement 03: payment",
+        "role": "buyer",
+        "gasUsed": "96559",
+        "gasLimit": "143557",
+        "maxFee": "3445368287114"
+      },
+      {
+        "label": "Settlement 03: refund-request",
+        "role": "buyer",
+        "gasUsed": "104696",
+        "gasLimit": "148056",
+        "maxFee": "3553344296112"
+      },
+      {
+        "label": "Settlement 03: refund-1",
+        "role": "merchant",
+        "gasUsed": "83076",
+        "gasLimit": "143127",
+        "maxFee": "3435048286254"
+      },
+      {
+        "label": "Settlement 03: close-protection",
+        "role": "merchant",
+        "gasUsed": "35998",
+        "gasLimit": "55319",
+        "maxFee": "1327656110638"
+      },
+      {
+        "label": "Settlement 03: settle",
+        "role": "merchant",
+        "gasUsed": "36340",
+        "gasLimit": "55781",
+        "maxFee": "1338744111562"
+      },
+      {
+        "label": "Settlement 04: agreement",
+        "role": "merchant",
+        "gasUsed": "357492",
+        "gasLimit": "489259",
+        "maxFee": "11742216978518"
+      },
+      {
+        "label": "Settlement 04: approval",
+        "role": "buyer",
+        "gasUsed": "46330",
+        "gasLimit": "62546",
+        "maxFee": "1501104125092"
+      },
+      {
+        "label": "Settlement 04: payment",
+        "role": "buyer",
+        "gasUsed": "96547",
+        "gasLimit": "143541",
+        "maxFee": "3444984287082"
+      },
+      {
+        "label": "Settlement 04: refund-1",
+        "role": "merchant",
+        "gasUsed": "90598",
+        "gasLimit": "129024",
+        "maxFee": "3096576258048"
+      },
+      {
+        "label": "Settlement 04: refund-2",
+        "role": "merchant",
+        "gasUsed": "90598",
+        "gasLimit": "129024",
+        "maxFee": "3096576258048"
+      },
+      {
+        "label": "Settlement 04: close-protection",
+        "role": "merchant",
+        "gasUsed": "35998",
+        "gasLimit": "55319",
+        "maxFee": "1327656110638"
+      },
+      {
+        "label": "Settlement 04: withdraw-merchant",
+        "role": "merchant",
+        "gasUsed": "149930",
+        "gasLimit": "209125",
+        "maxFee": "5019000418250"
+      },
+      {
+        "label": "Settlement 04: withdraw-affiliate",
+        "role": "affiliate",
+        "gasUsed": "108640",
+        "gasLimit": "166343",
+        "maxFee": "3992232332686"
+      },
+      {
+        "label": "Settlement 04: settle",
+        "role": "merchant",
+        "gasUsed": "36340",
+        "gasLimit": "55781",
+        "maxFee": "1338744111562"
+      },
+      {
+        "label": "Settlement 05: agreement",
+        "role": "merchant",
+        "gasUsed": "357468",
+        "gasLimit": "489227",
+        "maxFee": "11741448978454"
+      },
+      {
+        "label": "Settlement 05: approval",
+        "role": "buyer",
+        "gasUsed": "46330",
+        "gasLimit": "62546",
+        "maxFee": "1501104125092"
+      },
+      {
+        "label": "Settlement 05: payment",
+        "role": "buyer",
+        "gasUsed": "96547",
+        "gasLimit": "143541",
+        "maxFee": "3444984287082"
+      },
+      {
+        "label": "Settlement 05: first-withdrawal",
+        "role": "merchant",
+        "gasUsed": "150117",
+        "gasLimit": "209377",
+        "maxFee": "5025048418754"
+      },
+      {
+        "label": "Settlement 05: refund-1",
+        "role": "merchant",
+        "gasUsed": "90598",
+        "gasLimit": "129024",
+        "maxFee": "3096576258048"
+      },
+      {
+        "label": "Settlement 05: close-protection",
+        "role": "merchant",
+        "gasUsed": "35998",
+        "gasLimit": "55319",
+        "maxFee": "1327656110638"
+      },
+      {
+        "label": "Settlement 05: withdraw-affiliate",
+        "role": "affiliate",
+        "gasUsed": "108628",
+        "gasLimit": "166327",
+        "maxFee": "3991848332654"
+      },
+      {
+        "label": "Settlement 05: settle",
+        "role": "merchant",
+        "gasUsed": "36340",
+        "gasLimit": "55781",
+        "maxFee": "1338744111562"
+      }
+    ],
+    "simulatedCases": {
+      "01": {
+        "final": {
+          "block": "77745667",
+          "status": 4,
+          "refunded": "0",
+          "withdrawn": "80000000",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "03": {
+        "final": {
+          "block": "77745674",
+          "status": 4,
+          "refunded": "50000000",
+          "withdrawn": "0",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "35000000",
+            "15000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "04": {
+        "final": {
+          "block": "77745683",
+          "status": 4,
+          "refunded": "30000000",
+          "withdrawn": "70000000",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "49000000",
+            "21000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "05": {
+        "final": {
+          "block": "77745691",
+          "status": 4,
+          "refunded": "20000000",
+          "withdrawn": "80000000",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "reserveAfterFirstWithdrawal": "20000000"
+      }
+    }
+  },
+  "scenarios": {
+    "01": {
+      "steps": {
+        "agreement": "0xfe41a2e0e5e6b35dfa042dc57a3fb2abebdefa6f3c24bd4e5a75c99ac07911ff",
+        "approval": "0xcfdb7a414b3ecb250c0ae87ea5d397d766ba22203e93702cdae56549293e301c",
+        "payment": "0x036dd5b4d36f31198d9a6d7b2f021db50086efe192ff89b47211929e4a6cdb3a",
+        "close-protection": "0xf6f1c62ac939e96f679304ea79fed678e1be5b246c38220d58621c97ae176f19",
+        "withdraw-merchant": "0xc60dadc171c2cdd8d35589f2146f33bb086731542da25b66d493542f52a5bcfa",
+        "withdraw-affiliate": "0x65a30548fe07cde0c47198c69bcf0d219a903b5c2867dd101455f486343e63ee",
+        "settle": "0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc"
+      },
+      "checkpoints": {
+        "funded": {
+          "block": "77746131",
+          "status": 2,
+          "refunded": "0",
+          "withdrawn": "0",
+          "vault": "80000000",
+          "obligation": "0",
+          "original": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ]
+        },
+        "final": {
+          "block": "77746288",
+          "status": 4,
+          "refunded": "0",
+          "withdrawn": "80000000",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "orderId": "2",
+      "finished": true
+    },
+    "03": {
+      "steps": {
+        "agreement": "0x5cc5f718463e23f6167753e26b13d178952faf373e5d3a30b9b6dd2dcfbb59b0",
+        "approval": "0xf91c1ac5746ff5040854399b3623e580e3ad01a5aa2488f6bd64150bdfaf8b83",
+        "payment": "0x0d8fe4654fe1d178138ef7b3b645be061bcdb3f7e5ad8c69fbce5dbbbac599aa",
+        "refund-request": "0x8713ee001479347f9e7a2f3ead2638bc38175c24a4a19a551dc552bc1b5b71e7",
+        "refund-1": "0x9380762754ea55837911bcbe284172ecd7669abebdc24dd03c62fdc81fb2ad3c",
+        "close-protection": "0xd226f1bd29585f0465923df6cd47a0a8015ed52d20ac3e8016eef23a6de7cce5",
+        "settle": "0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2"
+      },
+      "checkpoints": {
+        "funded": {
+          "block": "77746381",
+          "status": 2,
+          "refunded": "0",
+          "withdrawn": "0",
+          "vault": "50000000",
+          "obligation": "50000000",
+          "original": [
+            "35000000",
+            "15000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "35000000",
+            "15000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "35000000",
+            "15000000",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "refund-1": {
+          "block": "77746418",
+          "status": 2,
+          "refunded": "50000000",
+          "withdrawn": "0",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "35000000",
+            "15000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        },
+        "final": {
+          "block": "77746556",
+          "status": 4,
+          "refunded": "50000000",
+          "withdrawn": "0",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "35000000",
+            "15000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "orderId": "3",
+      "finished": true
+    },
+    "04": {
+      "steps": {
+        "agreement": "0xf171ee04a8323bd7a69a70730333ed5686b2d60e802cf22c53247347a44fd4a0",
+        "approval": "0xbf45b5f4e88c01acccb949ebaa02ff426f0499882d772aae8ed3e5da289c9142",
+        "payment": "0xee2fe8d911b0a9df6dbdeeaf2977c94b692b6a0946725d2c1b406ea1930463bb",
+        "refund-1": "0x1fc3bb12c6fe53104c40672e9373f41ee9c6cf56bbb3530df0e09c9a4d18eb45",
+        "refund-2": "0xa9df2ed825ba63cf91cf12e5f60ce43f6e785eac5282cc31bf438a5282e2c8f2",
+        "close-protection": "0x1cd8ea66a14d6ee2dc3910deb85d1598a9394fcefe5468cbd32002d26ec15a19",
+        "withdraw-merchant": "0x0e93dc2857a50cd531f08bea0bb103e2b78c3b0c54bab8786dd74f357789080b",
+        "withdraw-affiliate": "0xadeb32981221328e8e4e3133a98d0af558df0fd6907e317bfff2b9ef448c43a1",
+        "settle": "0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa"
+      },
+      "checkpoints": {
+        "funded": {
+          "block": "77746710",
+          "status": 2,
+          "refunded": "0",
+          "withdrawn": "0",
+          "vault": "100000000",
+          "obligation": "30000000",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "21000000",
+            "9000000",
+            "0",
+            "0"
+          ],
+          "available": [
+            "49000000",
+            "21000000",
+            "0",
+            "0"
+          ]
+        },
+        "refund-1": {
+          "block": "77746725",
+          "status": 2,
+          "refunded": "10000000",
+          "withdrawn": "0",
+          "vault": "90000000",
+          "obligation": "20000000",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "63000000",
+            "27000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "14000000",
+            "6000000",
+            "0",
+            "0"
+          ],
+          "available": [
+            "49000000",
+            "21000000",
+            "0",
+            "0"
+          ]
+        },
+        "refund-2": {
+          "block": "77746780",
+          "status": 2,
+          "refunded": "30000000",
+          "withdrawn": "0",
+          "vault": "70000000",
+          "obligation": "0",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "49000000",
+            "21000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "49000000",
+            "21000000",
+            "0",
+            "0"
+          ]
+        },
+        "final": {
+          "block": "77746893",
+          "status": 4,
+          "refunded": "30000000",
+          "withdrawn": "70000000",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "49000000",
+            "21000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "orderId": "4",
+      "finished": true
+    },
+    "05": {
+      "steps": {
+        "agreement": "0x5d01318f2499858921933929e8532718ef013f7f1d085e1cc52a4fdc97c55cd8",
+        "approval": "0xbb04c8c7534abe68ae1c916706ae2881de5db1e8e59da4cbfd9ea191f83073fd",
+        "payment": "0xd6c6cda6d84f6880bff3f8c5ef563349fc7b01bce86a87c0f30fef5d7e0dd318",
+        "first-withdrawal": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+        "refund-1": "0x682770d1da97761dd2ed86f7a92471a446a3fdb041132f875817838f8c80a5da",
+        "close-protection": "0x99afff2043a9dd5c3c6ff9e2e20e60fc7c3ff21b04cfd17e78b5a2ba32bb2611",
+        "withdraw-affiliate": "0x586f4e971b14274c694ea0a901c22e9a4485f9863a65bba34f069f3feaefc7d9",
+        "settle": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7"
+      },
+      "checkpoints": {
+        "funded": {
+          "block": "77746948",
+          "status": 2,
+          "refunded": "0",
+          "withdrawn": "0",
+          "vault": "100000000",
+          "obligation": "20000000",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "14000000",
+            "6000000",
+            "0",
+            "0"
+          ],
+          "available": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ]
+        },
+        "after-first-withdrawal": {
+          "block": "77746977",
+          "status": 2,
+          "refunded": "0",
+          "withdrawn": "56000000",
+          "vault": "44000000",
+          "obligation": "20000000",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "14000000",
+            "6000000",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "24000000",
+            "0",
+            "0"
+          ]
+        },
+        "refund-1": {
+          "block": "77747000",
+          "status": 2,
+          "refunded": "20000000",
+          "withdrawn": "56000000",
+          "vault": "24000000",
+          "obligation": "0",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "24000000",
+            "0",
+            "0"
+          ]
+        },
+        "final": {
+          "block": "77747061",
+          "status": 4,
+          "refunded": "20000000",
+          "withdrawn": "80000000",
+          "vault": "0",
+          "obligation": "0",
+          "original": [
+            "70000000",
+            "30000000",
+            "0",
+            "0"
+          ],
+          "adjusted": [
+            "56000000",
+            "24000000",
+            "0",
+            "0"
+          ],
+          "reserved": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          "available": [
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        }
+      },
+      "orderId": "5",
+      "finished": true
+    }
+  }
 }

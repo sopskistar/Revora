@@ -1,0 +1,1346 @@
+[
+  {
+    "rpc": "https://rpc.xlayer.tech",
+    "chainId": 196,
+    "block": "77747501",
+    "contracts": {
+      "asset": {
+        "address": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+        "transaction": "0x8424a99aae27d326b9e262fb57f3288e8d51510fe8bd1c49f0e6505c492390fc",
+        "block": "77721040",
+        "codeHash": "0x9df3f14a9eedbca356c7125b27402b1c67d76e32fcbd6fe762b89df48f92f439"
+      },
+      "vault": {
+        "address": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+        "transaction": "0x7173e3c582a37859591118e7bbbd7844e335ad6d95d92dd0d7849897e8cca24e",
+        "block": "77721078",
+        "codeHash": "0xb79cb3bc4ab9527115b9784dca3c746790fdd424093f051856b695344300f57a"
+      }
+    },
+    "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+    "circuitId": 1,
+    "signerBalanceOkb": "0.00015638989269916",
+    "signerNonce": 31,
+    "agreement": {
+      "id": "1",
+      "status": 4,
+      "hash": "0xf6a3be7c9fdaa42e3114961e7b0aed3327c895a078ef81fa3326470afda01876",
+      "fundBy": "1796579537",
+      "refundBy": "1797097937"
+    },
+    "wallets": {
+      "buyer": {
+        "address": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+        "balanceOkb": "0.0000156652009721",
+        "latestNonce": 13,
+        "pendingNonce": 13,
+        "claimed": true,
+        "balanceRusdRaw": "710000000"
+      },
+      "affiliate": {
+        "address": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+        "balanceOkb": "0.00002890252207521",
+        "latestNonce": 4,
+        "pendingNonce": 4
+      },
+      "creator": {
+        "address": "0xdeC36b9B3A700efa3D60c383Dc6d02535b94Dece",
+        "balanceOkb": "0.000036667386722282",
+        "latestNonce": 1,
+        "pendingNonce": 1
+      },
+      "marketplace": {
+        "address": "0x3C0E51f9731c332A73d9B3c45a2F3805D91D8C79",
+        "balanceOkb": "0.000036610746717562",
+        "latestNonce": 1,
+        "pendingNonce": 1
+      }
+    },
+    "unconfirmed": [],
+    "verifiedCases": [
+      {
+        "id": "01",
+        "orderId": "2",
+        "settlement": "0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc",
+        "payment": "80000000",
+        "refunded": "0",
+        "withdrawn": "80000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 2,
+        "receipts": [
+          {
+            "label": "Settlement 01: agreement",
+            "hash": "0xfe41a2e0e5e6b35dfa042dc57a3fb2abebdefa6f3c24bd4e5a75c99ac07911ff",
+            "block": "77746072",
+            "timestamp": "1796515108",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: approval",
+            "hash": "0xcfdb7a414b3ecb250c0ae87ea5d397d766ba22203e93702cdae56549293e301c",
+            "block": "77746084",
+            "timestamp": "1796515120",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 01: payment",
+            "hash": "0x036dd5b4d36f31198d9a6d7b2f021db50086efe192ff89b47211929e4a6cdb3a",
+            "block": "77746131",
+            "timestamp": "1796515167",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: close-protection",
+            "hash": "0xf6f1c62ac939e96f679304ea79fed678e1be5b246c38220d58621c97ae176f19",
+            "block": "77746152",
+            "timestamp": "1796515188",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: withdraw-merchant",
+            "hash": "0xc60dadc171c2cdd8d35589f2146f33bb086731542da25b66d493542f52a5bcfa",
+            "block": "77746205",
+            "timestamp": "1796515241",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: withdraw-affiliate",
+            "hash": "0x65a30548fe07cde0c47198c69bcf0d219a903b5c2867dd101455f486343e63ee",
+            "block": "77746267",
+            "timestamp": "1796515303",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: settle",
+            "hash": "0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc",
+            "block": "77746288",
+            "timestamp": "1796515324",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "02",
+        "orderId": "1",
+        "settlement": "0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368",
+        "payment": "100000000",
+        "refunded": "40000000",
+        "withdrawn": "60000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "adjustedEntitlements": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          1500,
+          1000,
+          500
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0xdeC36b9B3A700efa3D60c383Dc6d02535b94Dece",
+          "0x3C0E51f9731c332A73d9B3c45a2F3805D91D8C79"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 4,
+        "partialRefund": {
+          "vault": "80000000",
+          "obligation": "20000000",
+          "original": [
+            "70000000",
+            "15000000",
+            "10000000",
+            "5000000"
+          ],
+          "adjusted": [
+            "56000000",
+            "12000000",
+            "8000000",
+            "4000000"
+          ],
+          "reserved": [
+            "14000000",
+            "3000000",
+            "2000000",
+            "1000000"
+          ],
+          "available": [
+            "42000000",
+            "9000000",
+            "6000000",
+            "3000000"
+          ]
+        },
+        "receipts": [
+          {
+            "label": "Create agreement",
+            "hash": "0xf6a3be7c9fdaa42e3114961e7b0aed3327c895a078ef81fa3326470afda01876",
+            "block": "77724183",
+            "timestamp": "1796493219",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Claim demonstration rUSD",
+            "hash": "0x3befb933f9f9f959346900f4a222dbd157a89c95683dd1d19884ab60155e18b0",
+            "block": "77733958",
+            "timestamp": "1796502994",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Approve payment",
+            "hash": "0xc72e918753caad68074c555724f3f5dc3bef79bc41a6404e2ceb1971e972854a",
+            "block": "77733973",
+            "timestamp": "1796503009",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Fund 100 rUSD order",
+            "hash": "0xbc9de4233ff965af30ce9ac35d1f9cb1b5210b5bf80e568e9710638c835f0ffe",
+            "block": "77733998",
+            "timestamp": "1796503034",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Request 20 rUSD refund",
+            "hash": "0x7cee0d55cfaffb1086e08d290a66f2602402362cfab6ddd85d68d43e0e2df130",
+            "block": "77734014",
+            "timestamp": "1796503050",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Refund 20 rUSD",
+            "hash": "0x811957cc72490e7d12c72177a340e44af855f468ad710202db912e3cc9025598",
+            "block": "77734032",
+            "timestamp": "1796503068",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 42 rUSD as merchant",
+            "hash": "0x9db83f55300512dd85a1f1d374ea46487fd886f623950e9802928583263e0270",
+            "block": "77734048",
+            "timestamp": "1796503084",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 9 rUSD as affiliate",
+            "hash": "0xd66b7ee6a093f2bce74a4c6be23c82ae4004ac0261f2ce998107c66328aae431",
+            "block": "77734063",
+            "timestamp": "1796503099",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 6 rUSD as creator",
+            "hash": "0x74177d904938f548729e8ee15cac6d545e6a3f9683f74bbb109fa2944eb69f20",
+            "block": "77734080",
+            "timestamp": "1796503116",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 3 rUSD as marketplace",
+            "hash": "0x9888480b8f9bebecc27072b078253608dea482aa5bda0206060d73c24a6a71a2",
+            "block": "77734094",
+            "timestamp": "1796503130",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Refund remaining 20 rUSD",
+            "hash": "0x745af938a955170b584e4aa6989e70a6c6398545ceea7dd65a260a7e862c12bd",
+            "block": "77734112",
+            "timestamp": "1796503148",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Close protection",
+            "hash": "0xcd997dd9b68361710eebabe9bb61ee7641c88849a8b9af18d31321d055d6ba7c",
+            "block": "77734138",
+            "timestamp": "1796503174",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Finalize settlement",
+            "hash": "0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368",
+            "block": "77734164",
+            "timestamp": "1796503200",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "03",
+        "orderId": "3",
+        "settlement": "0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2",
+        "payment": "50000000",
+        "refunded": "50000000",
+        "withdrawn": "0",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "35000000",
+          "15000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 0,
+        "receipts": [
+          {
+            "label": "Settlement 03: agreement",
+            "hash": "0x5cc5f718463e23f6167753e26b13d178952faf373e5d3a30b9b6dd2dcfbb59b0",
+            "block": "77746324",
+            "timestamp": "1796515360",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: approval",
+            "hash": "0xf91c1ac5746ff5040854399b3623e580e3ad01a5aa2488f6bd64150bdfaf8b83",
+            "block": "77746366",
+            "timestamp": "1796515402",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 03: payment",
+            "hash": "0x0d8fe4654fe1d178138ef7b3b645be061bcdb3f7e5ad8c69fbce5dbbbac599aa",
+            "block": "77746381",
+            "timestamp": "1796515417",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: refund-request",
+            "hash": "0x8713ee001479347f9e7a2f3ead2638bc38175c24a4a19a551dc552bc1b5b71e7",
+            "block": "77746398",
+            "timestamp": "1796515434",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: refund-1",
+            "hash": "0x9380762754ea55837911bcbe284172ecd7669abebdc24dd03c62fdc81fb2ad3c",
+            "block": "77746418",
+            "timestamp": "1796515454",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: close-protection",
+            "hash": "0xd226f1bd29585f0465923df6cd47a0a8015ed52d20ac3e8016eef23a6de7cce5",
+            "block": "77746473",
+            "timestamp": "1796515509",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: settle",
+            "hash": "0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2",
+            "block": "77746556",
+            "timestamp": "1796515592",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "04",
+        "orderId": "4",
+        "settlement": "0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa",
+        "payment": "100000000",
+        "refunded": "30000000",
+        "withdrawn": "70000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "70000000",
+          "30000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "49000000",
+          "21000000",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "49000000",
+          "21000000",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 2,
+        "receipts": [
+          {
+            "label": "Settlement 04: agreement",
+            "hash": "0xf171ee04a8323bd7a69a70730333ed5686b2d60e802cf22c53247347a44fd4a0",
+            "block": "77746640",
+            "timestamp": "1796515676",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: approval",
+            "hash": "0xbf45b5f4e88c01acccb949ebaa02ff426f0499882d772aae8ed3e5da289c9142",
+            "block": "77746681",
+            "timestamp": "1796515717",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 04: payment",
+            "hash": "0xee2fe8d911b0a9df6dbdeeaf2977c94b692b6a0946725d2c1b406ea1930463bb",
+            "block": "77746710",
+            "timestamp": "1796515746",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: refund-1",
+            "hash": "0x1fc3bb12c6fe53104c40672e9373f41ee9c6cf56bbb3530df0e09c9a4d18eb45",
+            "block": "77746725",
+            "timestamp": "1796515761",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: refund-2",
+            "hash": "0xa9df2ed825ba63cf91cf12e5f60ce43f6e785eac5282cc31bf438a5282e2c8f2",
+            "block": "77746780",
+            "timestamp": "1796515816",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: close-protection",
+            "hash": "0x1cd8ea66a14d6ee2dc3910deb85d1598a9394fcefe5468cbd32002d26ec15a19",
+            "block": "77746825",
+            "timestamp": "1796515861",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: withdraw-merchant",
+            "hash": "0x0e93dc2857a50cd531f08bea0bb103e2b78c3b0c54bab8786dd74f357789080b",
+            "block": "77746844",
+            "timestamp": "1796515880",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: withdraw-affiliate",
+            "hash": "0xadeb32981221328e8e4e3133a98d0af558df0fd6907e317bfff2b9ef448c43a1",
+            "block": "77746860",
+            "timestamp": "1796515896",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: settle",
+            "hash": "0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa",
+            "block": "77746893",
+            "timestamp": "1796515929",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "05",
+        "orderId": "5",
+        "settlement": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+        "payment": "100000000",
+        "refunded": "20000000",
+        "withdrawn": "80000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "70000000",
+          "30000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 2,
+        "reserveAfterFirstWithdrawal": {
+          "hash": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+          "block": "77746977",
+          "withdrawn": "56000000",
+          "vault": "44000000",
+          "reserve": "20000000"
+        },
+        "receipts": [
+          {
+            "label": "Settlement 05: agreement",
+            "hash": "0x5d01318f2499858921933929e8532718ef013f7f1d085e1cc52a4fdc97c55cd8",
+            "block": "77746909",
+            "timestamp": "1796515945",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: approval",
+            "hash": "0xbb04c8c7534abe68ae1c916706ae2881de5db1e8e59da4cbfd9ea191f83073fd",
+            "block": "77746931",
+            "timestamp": "1796515967",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 05: payment",
+            "hash": "0xd6c6cda6d84f6880bff3f8c5ef563349fc7b01bce86a87c0f30fef5d7e0dd318",
+            "block": "77746948",
+            "timestamp": "1796515984",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: first-withdrawal",
+            "hash": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+            "block": "77746977",
+            "timestamp": "1796516013",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: refund-1",
+            "hash": "0x682770d1da97761dd2ed86f7a92471a446a3fdb041132f875817838f8c80a5da",
+            "block": "77747000",
+            "timestamp": "1796516036",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: close-protection",
+            "hash": "0x99afff2043a9dd5c3c6ff9e2e20e60fc7c3ff21b04cfd17e78b5a2ba32bb2611",
+            "block": "77747012",
+            "timestamp": "1796516048",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: withdraw-affiliate",
+            "hash": "0x586f4e971b14274c694ea0a901c22e9a4485f9863a65bba34f069f3feaefc7d9",
+            "block": "77747047",
+            "timestamp": "1796516083",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: settle",
+            "hash": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+            "block": "77747061",
+            "timestamp": "1796516097",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      }
+    ],
+    "tapeOutAuthorizations": 10,
+    "transactionCount": 50,
+    "gasOkb": "0.000225764250813686",
+    "settlementOrder": "1"
+  },
+  {
+    "rpc": "https://xlayerrpc.okx.com",
+    "chainId": 196,
+    "block": "77747469",
+    "contracts": {
+      "asset": {
+        "address": "0x390bC613b1856897b8cDa1138DbAC2BfFc20e525",
+        "transaction": "0x8424a99aae27d326b9e262fb57f3288e8d51510fe8bd1c49f0e6505c492390fc",
+        "block": "77721040",
+        "codeHash": "0x9df3f14a9eedbca356c7125b27402b1c67d76e32fcbd6fe762b89df48f92f439"
+      },
+      "vault": {
+        "address": "0x950Da09A280FF074031dEaD65C704df760D1B914",
+        "transaction": "0x7173e3c582a37859591118e7bbbd7844e335ad6d95d92dd0d7849897e8cca24e",
+        "block": "77721078",
+        "codeHash": "0xb79cb3bc4ab9527115b9784dca3c746790fdd424093f051856b695344300f57a"
+      }
+    },
+    "processor": "0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF",
+    "circuitId": 1,
+    "signerBalanceOkb": "0.00015638989269916",
+    "signerNonce": 31,
+    "agreement": {
+      "id": "1",
+      "status": 4,
+      "hash": "0xf6a3be7c9fdaa42e3114961e7b0aed3327c895a078ef81fa3326470afda01876",
+      "fundBy": "1796579537",
+      "refundBy": "1797097937"
+    },
+    "wallets": {
+      "buyer": {
+        "address": "0xb932e4b923b8B18D95Eb76d60B6BBb15dE7cecaC",
+        "balanceOkb": "0.0000156652009721",
+        "latestNonce": 13,
+        "pendingNonce": 13,
+        "claimed": true,
+        "balanceRusdRaw": "710000000"
+      },
+      "affiliate": {
+        "address": "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+        "balanceOkb": "0.00002890252207521",
+        "latestNonce": 4,
+        "pendingNonce": 4
+      },
+      "creator": {
+        "address": "0xdeC36b9B3A700efa3D60c383Dc6d02535b94Dece",
+        "balanceOkb": "0.000036667386722282",
+        "latestNonce": 1,
+        "pendingNonce": 1
+      },
+      "marketplace": {
+        "address": "0x3C0E51f9731c332A73d9B3c45a2F3805D91D8C79",
+        "balanceOkb": "0.000036610746717562",
+        "latestNonce": 1,
+        "pendingNonce": 1
+      }
+    },
+    "unconfirmed": [],
+    "verifiedCases": [
+      {
+        "id": "01",
+        "orderId": "2",
+        "settlement": "0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc",
+        "payment": "80000000",
+        "refunded": "0",
+        "withdrawn": "80000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 2,
+        "receipts": [
+          {
+            "label": "Settlement 01: agreement",
+            "hash": "0xfe41a2e0e5e6b35dfa042dc57a3fb2abebdefa6f3c24bd4e5a75c99ac07911ff",
+            "block": "77746072",
+            "timestamp": "1796515108",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: approval",
+            "hash": "0xcfdb7a414b3ecb250c0ae87ea5d397d766ba22203e93702cdae56549293e301c",
+            "block": "77746084",
+            "timestamp": "1796515120",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 01: payment",
+            "hash": "0x036dd5b4d36f31198d9a6d7b2f021db50086efe192ff89b47211929e4a6cdb3a",
+            "block": "77746131",
+            "timestamp": "1796515167",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: close-protection",
+            "hash": "0xf6f1c62ac939e96f679304ea79fed678e1be5b246c38220d58621c97ae176f19",
+            "block": "77746152",
+            "timestamp": "1796515188",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: withdraw-merchant",
+            "hash": "0xc60dadc171c2cdd8d35589f2146f33bb086731542da25b66d493542f52a5bcfa",
+            "block": "77746205",
+            "timestamp": "1796515241",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: withdraw-affiliate",
+            "hash": "0x65a30548fe07cde0c47198c69bcf0d219a903b5c2867dd101455f486343e63ee",
+            "block": "77746267",
+            "timestamp": "1796515303",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 01: settle",
+            "hash": "0x2d6c51ed9de3be6b48eca38a596c04f32eaeb1e7ec7f37ae6e098ec4a89d1bfc",
+            "block": "77746288",
+            "timestamp": "1796515324",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "02",
+        "orderId": "1",
+        "settlement": "0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368",
+        "payment": "100000000",
+        "refunded": "40000000",
+        "withdrawn": "60000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "adjustedEntitlements": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          1500,
+          1000,
+          500
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0xdeC36b9B3A700efa3D60c383Dc6d02535b94Dece",
+          "0x3C0E51f9731c332A73d9B3c45a2F3805D91D8C79"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 4,
+        "partialRefund": {
+          "vault": "80000000",
+          "obligation": "20000000",
+          "original": [
+            "70000000",
+            "15000000",
+            "10000000",
+            "5000000"
+          ],
+          "adjusted": [
+            "56000000",
+            "12000000",
+            "8000000",
+            "4000000"
+          ],
+          "reserved": [
+            "14000000",
+            "3000000",
+            "2000000",
+            "1000000"
+          ],
+          "available": [
+            "42000000",
+            "9000000",
+            "6000000",
+            "3000000"
+          ]
+        },
+        "receipts": [
+          {
+            "label": "Create agreement",
+            "hash": "0xf6a3be7c9fdaa42e3114961e7b0aed3327c895a078ef81fa3326470afda01876",
+            "block": "77724183",
+            "timestamp": "1796493219",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Claim demonstration rUSD",
+            "hash": "0x3befb933f9f9f959346900f4a222dbd157a89c95683dd1d19884ab60155e18b0",
+            "block": "77733958",
+            "timestamp": "1796502994",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Approve payment",
+            "hash": "0xc72e918753caad68074c555724f3f5dc3bef79bc41a6404e2ceb1971e972854a",
+            "block": "77733973",
+            "timestamp": "1796503009",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Fund 100 rUSD order",
+            "hash": "0xbc9de4233ff965af30ce9ac35d1f9cb1b5210b5bf80e568e9710638c835f0ffe",
+            "block": "77733998",
+            "timestamp": "1796503034",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Request 20 rUSD refund",
+            "hash": "0x7cee0d55cfaffb1086e08d290a66f2602402362cfab6ddd85d68d43e0e2df130",
+            "block": "77734014",
+            "timestamp": "1796503050",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Refund 20 rUSD",
+            "hash": "0x811957cc72490e7d12c72177a340e44af855f468ad710202db912e3cc9025598",
+            "block": "77734032",
+            "timestamp": "1796503068",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 42 rUSD as merchant",
+            "hash": "0x9db83f55300512dd85a1f1d374ea46487fd886f623950e9802928583263e0270",
+            "block": "77734048",
+            "timestamp": "1796503084",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 9 rUSD as affiliate",
+            "hash": "0xd66b7ee6a093f2bce74a4c6be23c82ae4004ac0261f2ce998107c66328aae431",
+            "block": "77734063",
+            "timestamp": "1796503099",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 6 rUSD as creator",
+            "hash": "0x74177d904938f548729e8ee15cac6d545e6a3f9683f74bbb109fa2944eb69f20",
+            "block": "77734080",
+            "timestamp": "1796503116",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Withdraw 3 rUSD as marketplace",
+            "hash": "0x9888480b8f9bebecc27072b078253608dea482aa5bda0206060d73c24a6a71a2",
+            "block": "77734094",
+            "timestamp": "1796503130",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Refund remaining 20 rUSD",
+            "hash": "0x745af938a955170b584e4aa6989e70a6c6398545ceea7dd65a260a7e862c12bd",
+            "block": "77734112",
+            "timestamp": "1796503148",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Close protection",
+            "hash": "0xcd997dd9b68361710eebabe9bb61ee7641c88849a8b9af18d31321d055d6ba7c",
+            "block": "77734138",
+            "timestamp": "1796503174",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Finalize settlement",
+            "hash": "0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368",
+            "block": "77734164",
+            "timestamp": "1796503200",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "03",
+        "orderId": "3",
+        "settlement": "0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2",
+        "payment": "50000000",
+        "refunded": "50000000",
+        "withdrawn": "0",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "35000000",
+          "15000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 0,
+        "receipts": [
+          {
+            "label": "Settlement 03: agreement",
+            "hash": "0x5cc5f718463e23f6167753e26b13d178952faf373e5d3a30b9b6dd2dcfbb59b0",
+            "block": "77746324",
+            "timestamp": "1796515360",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: approval",
+            "hash": "0xf91c1ac5746ff5040854399b3623e580e3ad01a5aa2488f6bd64150bdfaf8b83",
+            "block": "77746366",
+            "timestamp": "1796515402",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 03: payment",
+            "hash": "0x0d8fe4654fe1d178138ef7b3b645be061bcdb3f7e5ad8c69fbce5dbbbac599aa",
+            "block": "77746381",
+            "timestamp": "1796515417",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: refund-request",
+            "hash": "0x8713ee001479347f9e7a2f3ead2638bc38175c24a4a19a551dc552bc1b5b71e7",
+            "block": "77746398",
+            "timestamp": "1796515434",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: refund-1",
+            "hash": "0x9380762754ea55837911bcbe284172ecd7669abebdc24dd03c62fdc81fb2ad3c",
+            "block": "77746418",
+            "timestamp": "1796515454",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: close-protection",
+            "hash": "0xd226f1bd29585f0465923df6cd47a0a8015ed52d20ac3e8016eef23a6de7cce5",
+            "block": "77746473",
+            "timestamp": "1796515509",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 03: settle",
+            "hash": "0x9b1e3edcb3db46dad43e2e701d24bd50ee4322ea9cd82894f38c2ad131d910a2",
+            "block": "77746556",
+            "timestamp": "1796515592",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "04",
+        "orderId": "4",
+        "settlement": "0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa",
+        "payment": "100000000",
+        "refunded": "30000000",
+        "withdrawn": "70000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "70000000",
+          "30000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "49000000",
+          "21000000",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "49000000",
+          "21000000",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 2,
+        "receipts": [
+          {
+            "label": "Settlement 04: agreement",
+            "hash": "0xf171ee04a8323bd7a69a70730333ed5686b2d60e802cf22c53247347a44fd4a0",
+            "block": "77746640",
+            "timestamp": "1796515676",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: approval",
+            "hash": "0xbf45b5f4e88c01acccb949ebaa02ff426f0499882d772aae8ed3e5da289c9142",
+            "block": "77746681",
+            "timestamp": "1796515717",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 04: payment",
+            "hash": "0xee2fe8d911b0a9df6dbdeeaf2977c94b692b6a0946725d2c1b406ea1930463bb",
+            "block": "77746710",
+            "timestamp": "1796515746",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: refund-1",
+            "hash": "0x1fc3bb12c6fe53104c40672e9373f41ee9c6cf56bbb3530df0e09c9a4d18eb45",
+            "block": "77746725",
+            "timestamp": "1796515761",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: refund-2",
+            "hash": "0xa9df2ed825ba63cf91cf12e5f60ce43f6e785eac5282cc31bf438a5282e2c8f2",
+            "block": "77746780",
+            "timestamp": "1796515816",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: close-protection",
+            "hash": "0x1cd8ea66a14d6ee2dc3910deb85d1598a9394fcefe5468cbd32002d26ec15a19",
+            "block": "77746825",
+            "timestamp": "1796515861",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: withdraw-merchant",
+            "hash": "0x0e93dc2857a50cd531f08bea0bb103e2b78c3b0c54bab8786dd74f357789080b",
+            "block": "77746844",
+            "timestamp": "1796515880",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: withdraw-affiliate",
+            "hash": "0xadeb32981221328e8e4e3133a98d0af558df0fd6907e317bfff2b9ef448c43a1",
+            "block": "77746860",
+            "timestamp": "1796515896",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 04: settle",
+            "hash": "0x53a762ae4985d50c1db2b03606f81c0cbe08ae7f7c01415ea328947a3e1cc5fa",
+            "block": "77746893",
+            "timestamp": "1796515929",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      },
+      {
+        "id": "05",
+        "orderId": "5",
+        "settlement": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+        "payment": "100000000",
+        "refunded": "20000000",
+        "withdrawn": "80000000",
+        "vault": "0",
+        "reserve": "0",
+        "originalEntitlements": [
+          "70000000",
+          "30000000",
+          "0",
+          "0"
+        ],
+        "adjustedEntitlements": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "56000000",
+          "24000000",
+          "0",
+          "0"
+        ],
+        "sharesBasisPoints": [
+          7000,
+          3000,
+          0,
+          0
+        ],
+        "participants": [
+          "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+          "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+          "0x0000000000000000000000000000000000000000",
+          "0x0000000000000000000000000000000000000000"
+        ],
+        "status": 4,
+        "tapeOutAuthorizations": 2,
+        "reserveAfterFirstWithdrawal": {
+          "hash": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+          "block": "77746977",
+          "withdrawn": "56000000",
+          "vault": "44000000",
+          "reserve": "20000000"
+        },
+        "receipts": [
+          {
+            "label": "Settlement 05: agreement",
+            "hash": "0x5d01318f2499858921933929e8532718ef013f7f1d085e1cc52a4fdc97c55cd8",
+            "block": "77746909",
+            "timestamp": "1796515945",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: approval",
+            "hash": "0xbb04c8c7534abe68ae1c916706ae2881de5db1e8e59da4cbfd9ea191f83073fd",
+            "block": "77746931",
+            "timestamp": "1796515967",
+            "status": "success",
+            "target": "asset"
+          },
+          {
+            "label": "Settlement 05: payment",
+            "hash": "0xd6c6cda6d84f6880bff3f8c5ef563349fc7b01bce86a87c0f30fef5d7e0dd318",
+            "block": "77746948",
+            "timestamp": "1796515984",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: first-withdrawal",
+            "hash": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+            "block": "77746977",
+            "timestamp": "1796516013",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: refund-1",
+            "hash": "0x682770d1da97761dd2ed86f7a92471a446a3fdb041132f875817838f8c80a5da",
+            "block": "77747000",
+            "timestamp": "1796516036",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: close-protection",
+            "hash": "0x99afff2043a9dd5c3c6ff9e2e20e60fc7c3ff21b04cfd17e78b5a2ba32bb2611",
+            "block": "77747012",
+            "timestamp": "1796516048",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: withdraw-affiliate",
+            "hash": "0x586f4e971b14274c694ea0a901c22e9a4485f9863a65bba34f069f3feaefc7d9",
+            "block": "77747047",
+            "timestamp": "1796516083",
+            "status": "success",
+            "target": "vault"
+          },
+          {
+            "label": "Settlement 05: settle",
+            "hash": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+            "block": "77747061",
+            "timestamp": "1796516097",
+            "status": "success",
+            "target": "vault"
+          }
+        ]
+      }
+    ],
+    "tapeOutAuthorizations": 10,
+    "transactionCount": 50,
+    "gasOkb": "0.000225764250813686",
+    "settlementOrder": "1"
+  }
+]

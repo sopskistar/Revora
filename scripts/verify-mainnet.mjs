@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createPublicClient, encodeDeployData, getAddress, http, keccak256, parseEventLogs, formatEther, zeroAddress } from 'viem';
+import { createPublicClient, encodeDeployData, getAddress, http, keccak256, parseEventLogs, formatEther, formatTransactionReceipt, zeroAddress } from 'viem';
 import { scenarios, unit } from './settlement-suite.mjs';
 import { settlementReference } from '../src/settlement-references.mjs';
 
@@ -22,10 +22,19 @@ async function verify(rpc) {
   let totalFees = 0n;
   const receipts = {};
   const unconfirmed = [];
+  const hashes = new Set();
   for (const [label, recorded] of Object.entries(proof.transactions)) {
     if (!recorded.hash) { unconfirmed.push({ label, from: recorded.from, nonce: recorded.nonce }); continue; }
-    const tx = await client.getTransaction({ hash: recorded.hash });
-    const receipt = await client.getTransactionReceipt({ hash: recorded.hash });
+    assert.ok(!hashes.has(recorded.hash), `Duplicate receipt for ${label}`);
+    hashes.add(recorded.hash);
+    const [tx, raw] = await Promise.all([
+      client.getTransaction({ hash: recorded.hash }),
+      client.request({ method: 'eth_getTransactionReceipt', params: [recorded.hash] }),
+    ]);
+    assert.ok(raw, `Missing receipt for ${label}`);
+    const receipt = formatTransactionReceipt(raw);
+    assert.equal(receipt.transactionHash, recorded.hash);
+    assert.equal(receipt.blockHash, tx.blockHash);
     assert.equal(receipt.status, 'success');
     assert.equal(getAddress(tx.from), getAddress(recorded.from));
     assert.equal(tx.nonce, recorded.nonce);
@@ -37,7 +46,6 @@ async function verify(rpc) {
     assert.equal(receipt.blockNumber, BigInt(recorded.block));
     assert.equal(receipt.gasUsed, BigInt(recorded.gasUsed));
     assert.equal(receipt.effectiveGasPrice, BigInt(recorded.effectiveGasPriceWei));
-    const raw = await client.request({ method: 'eth_getTransactionReceipt', params: [recorded.hash] });
     const operator = raw.operatorFee ? BigInt(raw.operatorFee)
       : BigInt(raw.operatorFeeConstant ?? 0) + receipt.gasUsed * BigInt(raw.operatorFeeScalar ?? 0) / 1_000_000n;
     const fee = receipt.gasUsed * receipt.effectiveGasPrice + BigInt(raw.l1Fee ?? 0) + operator;
@@ -80,6 +88,25 @@ async function verify(rpc) {
     assert.equal(transfers.length, 1, `Unexpected rUSD transfer count for ${receipt.transactionHash}`);
     assert.deepEqual(transfers[0].args, { from, to, value });
   };
+  const verifiedCases = [];
+  const state = (order, balances) => ({
+    payment: order.terms.payment, refunded: order.refunded, withdrawn: order.withdrawn,
+    vault: balances.vault, reserve: balances.obligation, originalEntitlements: balances.original,
+    adjustedEntitlements: balances.adjusted, paid: order.paid, sharesBasisPoints: order.terms.shares,
+    participants: order.terms.participants, status: order.status,
+  });
+  const labelCase = (label) => /^Settlement (\d+): /.exec(label)?.[1] ?? '02';
+  const caseReceipts = async (id) => {
+    const matches = Object.entries(receipts).filter(([label]) => !label.startsWith('Deploy ') && !label.endsWith(' gas') && labelCase(label) === id);
+    const blocks = new Map();
+    return Promise.all(matches.map(async ([label, receipt]) => {
+      if (!blocks.has(receipt.blockNumber)) blocks.set(receipt.blockNumber, client.getBlock({ blockNumber: receipt.blockNumber, includeTransactions: false }));
+      const block = await blocks.get(receipt.blockNumber);
+      assert.equal(block.hash, receipt.blockHash);
+      return { label, hash: receipt.transactionHash, block: receipt.blockNumber, timestamp: block.timestamp, status: receipt.status,
+        target: getAddress(receipt.to) === proof.vault ? 'vault' : 'asset' };
+    }));
+  };
   assert.equal(await read('asset'), proof.token);
   assert.equal(await read('processor'), processor);
   assert.equal(await read('CIRCUIT_ID'), 1n);
@@ -118,6 +145,7 @@ async function verify(rpc) {
       return event.args;
     };
     const [order, balances] = await Promise.all([read('getOrder', [id]), read('getBalances', [id])]);
+    assert.equal(await read('orderForReference',[proof.dedicatedSigner,settlementReference('02')]),id);
     assert.equal(order.status, 4);
     assert.equal(order.terms.payment, 100_000_000n);
     assert.equal(order.refunded, 40_000_000n);
@@ -156,8 +184,9 @@ async function verify(rpc) {
       checkedTransfer(receipt, proof.vault, participant, BigInt(amount));
     }
     assert.equal(Object.keys(proof.tapeOutWithdrawals).length, 4);
+    verifiedCases.push({ id:'02', orderId:proof.orderId, settlement:receipts['Finalize settlement'].transactionHash,
+      ...state(order,balances), tapeOutAuthorizations:4, partialRefund:afterPartial, receipts:await caseReceipts('02') });
   }
-  const verifiedCases = [];
   const buyer = proof.actors.buyer;
   for (const plan of scenarios) {
     const record = proof.scenarios?.[plan.id];
@@ -206,6 +235,7 @@ async function verify(rpc) {
       assert.deepEqual([result.participant,result.amount,result.circuitInput,result.circuitOutput],[recipient,amount*unit,3,1]);
       checkedTransfer(tx(step),proof.vault,recipient,amount*unit);
     };
+    let reserveAfterFirstWithdrawal;
     if (plan.early) {
       payout('first-withdrawal',proof.dedicatedSigner,plan.early);
       assert.ok(tx('first-withdrawal').blockNumber < tx('refund-1').blockNumber);
@@ -213,6 +243,8 @@ async function verify(rpc) {
       assert.equal(reserve.obligation,plan.cap*unit);
       assert.equal(reserve.vault,(plan.payment-plan.early)*unit);
       assert.ok(reserve.vault>=reserve.obligation);
+      reserveAfterFirstWithdrawal = { hash:tx('first-withdrawal').transactionHash, block:tx('first-withdrawal').blockNumber,
+        withdrawn:plan.early*unit, vault:reserve.vault, reserve:reserve.obligation };
     }
     const merchantRemainder = plan.paid[0]-(plan.early??0n);
     if (merchantRemainder) payout('withdraw-merchant',proof.dedicatedSigner,merchantRemainder);
@@ -224,14 +256,21 @@ async function verify(rpc) {
     assert.deepEqual(order.paid,[...plan.paid.map((amount)=>amount*unit),0n,0n]);
     assert.equal(balances.vault,0n);
     assert.equal(balances.obligation,0n);
-    verifiedCases.push({ id:plan.id, orderId:record.orderId, settlement:tx('settle').transactionHash });
+    verifiedCases.push({ id:plan.id, orderId:record.orderId, settlement:tx('settle').transactionHash, ...state(order,balances),
+      tapeOutAuthorizations:Number(Boolean(plan.early))+Number(merchantRemainder>0n)+Number(plan.paid[1]>0n),
+      reserveAfterFirstWithdrawal, receipts:await caseReceipts(plan.id) });
   }
   return { rpc, chainId: 196, block: (await client.getBlockNumber()).toString(), contracts, processor, circuitId: 1,
     signerBalanceOkb: formatEther(await client.getBalance({ address: proof.dedicatedSigner })),
     signerNonce: await client.getTransactionCount({ address: proof.dedicatedSigner, blockTag: 'pending' }),
-    agreement, wallets, unconfirmed, verifiedCases, transactionCount: Object.keys(receipts).length, gasOkb: formatEther(totalFees), settlementOrder: proof.finished ? proof.orderId : null };
+    agreement, wallets, unconfirmed, verifiedCases:verifiedCases.sort((a,b)=>a.id.localeCompare(b.id)),
+    tapeOutAuthorizations:verifiedCases.reduce((sum,c)=>sum+c.tapeOutAuthorizations,0),
+    transactionCount: Object.keys(receipts).length, gasOkb: formatEther(totalFees), settlementOrder: proof.finished ? proof.orderId : null };
 }
 
 const results = await Promise.all(['https://rpc.xlayer.tech', 'https://xlayerrpc.okx.com'].map(verify));
 assert.deepEqual(results[0].contracts, results[1].contracts);
-console.log(JSON.stringify(results, null, 2));
+assert.deepEqual(results[0].verifiedCases, results[1].verifiedCases);
+assert.equal(results[0].transactionCount, results[1].transactionCount);
+assert.equal(results[0].gasOkb, results[1].gasOkb);
+console.log(JSON.stringify(results, (_key,value)=>typeof value==='bigint'?value.toString():value, 2));

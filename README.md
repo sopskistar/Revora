@@ -14,7 +14,7 @@ The merchant commits a split, refund cap and deadline before the buyer pays. The
 
 ## What has been verified
 
-The browser workflow on a pinned X Layer fork created and funded an order, evaluated the unsafe 43-unit withdrawal, paid a 20-unit partial refund, exercised four valid withdrawals, refunded the rest of the cap and finalized. The independent local deployment script reproduced the same reconciliation. The public site currently has no mainnet vault configured. [Test evidence](TEST-EVIDENCE.md)
+The browser workflow on a pinned X Layer fork created and funded an order, evaluated the unsafe 43-unit withdrawal, paid a 20-unit partial refund, exercised four valid withdrawals, refunded the rest of the cap and finalized. The independent local deployment script reproduced the same reconciliation. The public site serves five independently verified X Layer mainnet settlements using unbacked rUSD. [Test evidence](TEST-EVIDENCE.md)
 
 The unbacked rUSD demo asset has no redemption value. The 2:52 local-fork demo is available as a workspace MP4 at `evidence/video/revora-demo-fork.mp4`. See the [storyboard](video/STORYBOARD.md) and [rendering instructions](video/README.md).
 
@@ -53,6 +53,6 @@ The initial vault handles one exact-transfer token and up to four participant wa
 
 ## Public verification
 
-- [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Verified deployment and canonical mainnet settlement](LIVE-SETTLEMENTS.md)
+- [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Verified deployment and all five mainnet settlements](LIVE-SETTLEMENTS.md)
 - [Break Revora](https://revora-six-sand.vercel.app/attacks/) · [Defensive evidence and reproduction](ATTACKS.md)
 - [Submission acceptance checklist](SUBMISSION.md)
