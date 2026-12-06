@@ -23,11 +23,14 @@ export function SettlementExplorer({ receipts }: { receipts: ReceiptIndex }) {
     let active = true;
     async function read() {
       if (!vaultAddress || await client.getChainId() !== deployment.chainId) throw new Error("The RPC did not return the verified X Layer network.");
-      const records:RecordData[] = [];
-      for (const definition of definitions) {
-        const id = await client.readContract({ address:vaultAddress, abi:vaultAbi, functionName:"orderForReference", args:[deployment.deployer as `0x${string}`, settlementReference(definition.id)] });
-        if (id > 0n) records.push({ definition, data:await loadOrder(id) });
-      }
+      const address = vaultAddress;
+      const indexed = await Promise.all(definitions.map(async (definition) => ({
+        definition,
+        id: await client.readContract({ address, abi:vaultAbi, functionName:"orderForReference", args:[deployment.deployer as `0x${string}`, settlementReference(definition.id)] }),
+      })));
+      const records = await Promise.all(indexed.filter(({ id }) => id > 0n).map(async ({ definition, id }) => ({
+        definition, data: await loadOrder(id),
+      })));
       if (active) setRows(records);
     }
     void read().catch((cause) => { if (active) setError(describeError(cause)); })

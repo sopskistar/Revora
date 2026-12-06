@@ -109,7 +109,7 @@ export function ProductShowcase() {
           return <div className="screen-plane" key={screen.id} data-position={offset}>
             {/* Static local captures of the real application. Intrinsic dimensions keep the stage stable. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/showcase/${screen.id}.webp`} width="1200" height="780" loading="lazy" decoding="async" alt="" />
+            <img src={`/showcase/${screen.id}.webp`} width="1200" height="780" loading={index < 2 || index === screens.length - 1 ? "eager" : "lazy"} fetchPriority="low" decoding="async" alt="" />
           </div>;
         })}
       </div>
