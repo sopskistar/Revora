@@ -19,7 +19,7 @@ Use the existing Revora design, one professional male narrator, and concise capt
 
 - [Stripe Connect transfer reversals](https://docs.stripe.com/api/transfer_reversals)
 - [Adyen split refunds](https://docs.adyen.com/marketplaces/split-transactions/split-refunds)
-- [Simple Affiliate earnings and refund FAQ](https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#what-changes-unpaid-earnings) and [manual reversal guide](https://simple-affiliate.com/pages/sc-faq/what-happens-to-a-commission-after-a-refund)
+- [Simple Affiliate earnings and refund FAQ](https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#unpaid) and [manual reversal guide](https://simple-affiliate.com/pages/sc-faq/what-happens-to-a-commission-after-a-refund)
 - [Agreement #1 settlement](https://revora-six-sand.vercel.app/settlements/#settlement-02) and [finalization receipt](https://www.okx.com/web3/explorer/xlayer/tx/0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368)
 - [Agreement #5 settlement](https://revora-six-sand.vercel.app/settlements/#settlement-05) and [first withdrawal receipt](https://www.okx.com/web3/explorer/xlayer/tx/0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e)
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF) · [TapeOut integration](../TAPEOUT-INTEGRATION.md) · [Five mainnet settlements](../LIVE-SETTLEMENTS.md) · [Defensive evidence](../ATTACKS.md)

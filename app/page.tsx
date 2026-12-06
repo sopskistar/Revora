@@ -45,7 +45,7 @@ function RefundRecovery() {
       <dl className="recovery-sources" aria-label="Documented refund recovery mechanisms">
         <div><dt><a href="https://docs.stripe.com/api/transfer_reversals">Stripe Connect <Arrow diagonal /></a></dt><dd>Some transfer reversals require funds in the recipient’s balance.</dd></div>
         <div><dt><a href="https://docs.adyen.com/marketplaces/split-transactions/split-refunds">Adyen <Arrow diagonal /></a></dt><dd>Without applicable split instructions or defaults, the refund can be booked to the platform’s liable balance.</dd></div>
-        <div><dt><a href="https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#what-changes-unpaid-earnings">Simple Affiliate <Arrow diagonal /></a></dt><dd>A reversed commission after payout can leave a negative balance that future commissions offset.</dd></div>
+        <div><dt><a href="https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#unpaid">Simple Affiliate <Arrow diagonal /></a></dt><dd>A reversed commission after payout can leave a negative balance that future commissions offset.</dd></div>
       </dl>
     </div>
   </section>;
