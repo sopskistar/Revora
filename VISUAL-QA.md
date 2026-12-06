@@ -45,3 +45,11 @@ Vercel production deployment `dpl_AvAQMgtjSjHXKaETdcseNriKp2jq` rendered both ne
 Production deployment `dpl_HwPEh9BMqnBVbjYQ9wx3MBLEpDjn` served nine HTTP 200 routes. Chromium opened the actual settled agreement `#1`, verified the final explorer receipt and historical adjusted entitlements, then refreshed the live vault. The disclosure opened by keyboard. Desktop, tablet and mobile captures retained reduced motion and showed no browser errors. A browser-only fixture verified loading, RPC error and empty states, and an unmodified RPC retry restored the genuine canonical record.
 
 [Desktop](evidence/design/canonical-mainnet/settlement-1440.png) · [Tablet](evidence/design/canonical-mainnet/settlement-768.png) · [Mobile](evidence/design/canonical-mainnet/settlement-390.png) · [Production checks](evidence/design/canonical-mainnet/browser.json)
+
+## Five-settlement production acceptance · December 6
+
+Chromium checked all nine public routes at the existing production alias on the five-settlement release. All five real records matched the dual-RPC verification report. The explorer opened all 44 operation links with their exact hashes, blocks and UTC timestamps, and the five inspector pages displayed the verified final settlement receipts. The 1440, 768 and 390 pixel captures preserved reduced-motion settings and showed no document overflow.
+
+The browser-only failure fixture confirmed loading, RPC failure, index refresh, history retry and an empty index. Genuine reads returned the settled record after each retry. The first production run saw an interrupted browser network connection. A rerun passed all checks.
+
+[Browser report](evidence/design/five-mainnet-settlements/browser.json) · [Overview](evidence/design/five-mainnet-settlements/settlements-1440.png) · [Reserve proof desktop](evidence/design/five-mainnet-settlements/reserve-1440.png) · [Tablet](evidence/design/five-mainnet-settlements/reserve-768.png) · [Phone](evidence/design/five-mainnet-settlements/reserve-390.png)

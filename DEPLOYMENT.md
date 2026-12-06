@@ -13,6 +13,8 @@
 | Previous web application build | December 4, 2026 · `717683c3c0705a62f15c2e2292d9801ebce7c7c5` · Vercel `dpl_6iYiLP4HUVKvQcxbQPNhTCySPKca` |
 | Settlement vault, payment token and live receipts | Verified on X Layer mainnet. [Addresses, receipts, fees and continuation](LIVE-SETTLEMENTS.md) |
 
+The GitHub SSH remote is `git@github-sopskistar:sopskistar/Revora.git`. The linked Vercel project is `sopskistars-projects/revora` (`prj_3MGkxmLWCG3LRCKuEZGrK2ONMXUI`). Use `--global-config "$HOME/.vercel-accounts/sopskistar"` and `--scope sopskistars-projects` for scoped Vercel operations. The production alias is `https://revora-six-sand.vercel.app/`.
+
 Vercel automatically published the accepted landing refinement from GitHub. Use the verified deployment manifest for the default mainnet vault and deployment block. Use `https://rpc.xlayer.tech` or `https://xlayerrpc.okx.com` and the explorer in the [official network information](https://web3.okx.com/onchainos/dev-docs/xlayer/developer/build-on-xlayer/network-information). Testnet-only eligibility is unconfirmed. The five published mainnet settlements use unbacked demonstration rUSD.
 
 ## Reproduce locally

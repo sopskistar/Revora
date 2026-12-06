@@ -9,7 +9,7 @@ Last updated 2026-12-06. Initial repository baseline `7abcf44`. Internal complet
 | 2 — Contracts | Locally and fork verified | December 5 Foundry suite passed all 28 tests, including the real processor and native USDC fork tests, two fuzz tests and the settlement invariant |
 | 3 — Workflows | Fork verified | Final December 4 browser rerun passed. Payment, refund, withdrawals, receipt lookup and public explorer used the actual fork vault |
 | 4 — Design correction | Built, reviewed and deployed | Warm editorial redesign, public explorer and protocol proof. See DESIGN-REFERENCES.md, DESIGN-SYSTEM.md and VISUAL-QA.md |
-| 5 — Deployment | Five mainnet settlements independently verified | Both official RPCs verified 50 successful receipts, 10 Cerebr authorizations, and 0.000225764250813686 OKB in fees. [Live evidence](LIVE-SETTLEMENTS.md) |
+| 5 — Deployment | Five mainnet settlements independently verified | Both official RPCs verified 50 successful receipts, 10 Cerebr authorizations, and 0.000225764250813686 OKB in fees. All five records passed production browser checks. [Live evidence](LIVE-SETTLEMENTS.md) · [Production QA](VISUAL-QA.md#five-settlement-production-acceptance--december-6) |
 | Security evidence | Defensive acceptance gallery | Local fixtures, pinned upstream replay, independently rerunnable evidence. [Casebook](ATTACKS.md) |
 | 6 — Submission | Mainnet and owner gated | The owner reviews the completed production app before video production. The official form requires separate final approval |
 
