@@ -6,12 +6,12 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 
 export const metadata: Metadata = {
   ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
-  title: { default: "Revora — Revenue flows both ways", template: "%s | Revora" },
-  description: "Reserve-backed revenue settlement for digital marketplaces.",
+  title: { default: "Revora — Split the revenue. Share the refund.", template: "%s | Revora" },
+  description: "Protect customer refunds and adjust everyone’s earnings when a marketplace sale is refunded.",
   icons: { icon: "/brand/mark.svg" },
   openGraph: {
-    title: "Revora — Revenue flows both ways",
-    description: "Reserve-backed revenue settlement for digital marketplaces.",
+    title: "Revora — Split the revenue. Share the refund.",
+    description: "Protect customer refunds and adjust everyone’s earnings when a marketplace sale is refunded.",
     ...(siteUrl ? { images: ["/brand/social.png"] } : {}),
   },
 };

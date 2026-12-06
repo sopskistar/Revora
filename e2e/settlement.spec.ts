@@ -3,7 +3,8 @@ import { createPublicClient, createWalletClient, http, type Address } from "viem
 import { mkdir, writeFile } from "node:fs/promises";
 
 const rpcUrl = process.env.REVORA_E2E_RPC ?? "http://127.0.0.1:8545";
-const screenshots = "evidence/design/after";
+const evidenceDirectory = process.env.REVORA_E2E_EVIDENCE ?? "evidence/design";
+const screenshots = `${evidenceDirectory}/after`;
 const titles = ["Merchant", "Affiliate", "Creator", "Marketplace"];
 
 async function injected(browser: Browser, address: Address, baseURL: string) {
@@ -67,10 +68,16 @@ async function connect(page: Page) {
 test("landing, proof, responsive layout and reduced motion", async ({ page }) => {
   await mkdir(screenshots, { recursive: true });
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Revenue flows/);
-  await expect(page.getByText("How one payment settles")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/Split the revenue/);
+  await expect(page.getByRole("region", { name: "How one payment settles" })).toBeVisible();
   await expect(page.getByText("$100", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Open workspace" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Launch App" }).first()).toBeVisible();
+  const ledger = page.getByRole("region", { name: "How one payment settles" });
+  await ledger.getByRole("button", { name: "Settled" }).click();
+  await expect(ledger.getByRole("button", { name: "Settled" })).toHaveAttribute("aria-pressed", "true");
+  await expect(ledger.locator(".ledger-balances")).toContainText(/Refunded40.*Withdrawn60/);
+  await ledger.getByRole("button", { name: "Payment" }).click();
+  await page.reload();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   await page.keyboard.press("Tab");
@@ -82,12 +89,15 @@ test("landing, proof, responsive layout and reduced motion", async ({ page }) =>
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `${screenshots}/landing-${name}.png`, fullPage: true });
   }
+  await page.getByRole("button", { name: "Next product screen" }).click();
+  await expect(page.getByRole("region", { name: "One agreement, from checkout to payout." })).toContainText("Buyer checkout");
   await page.getByRole("link", { name: "Proof", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Protocol proof" })).toBeVisible();
   await expect(page.getByRole("cell", { name: "0x01", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Check configured RPC" }).click();
   await expect(page.getByText(/reported block/)).toBeVisible();
   await page.screenshot({ path: `${screenshots}/proof-mobile.png`, fullPage: true });
+  await page.getByLabel("Application menu").click();
   await page.getByRole("link", { name: "Developers", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Integration guide" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Contract ABI" })).toBeVisible();
@@ -96,6 +106,7 @@ test("landing, proof, responsive layout and reduced motion", async ({ page }) =>
 test("canonical merchant, buyer and participant flow against an X Layer fork", async ({ browser, baseURL }) => {
   test.skip(process.env.REVORA_E2E_FORK !== "1", "Requires locally deployed vault on a pinned X Layer fork");
   if (!baseURL) throw new Error("No app URL configured");
+  await mkdir(screenshots, { recursive: true });
   const rpc = createPublicClient({ transport: http(rpcUrl) });
   if (await rpc.getChainId() !== 31337) throw new Error("This test only sends transactions on local chain 31337");
   const [buyer, merchant, affiliate, creator, marketplace] = await createWalletClient({ transport: http(rpcUrl) }).getAddresses();
@@ -112,7 +123,7 @@ test("canonical merchant, buyer and participant flow against an X Layer fork", a
     await merchantPage.getByLabel(`Wallet ${index + 1}`, { exact: true }).fill(actors[index]);
     await merchantPage.getByLabel("Share (%)").nth(index).fill(String(share));
   }
-  await expect(merchantPage.getByText("40 rUSD protected")).toBeVisible();
+  await expect(merchantPage.getByRole("region", { name: "Agreement preview" }).getByText("40 rUSD", { exact: true })).toBeVisible();
   await merchantPage.screenshot({ path: `${screenshots}/agreement-desktop.png`, fullPage: true });
   await merchantPage.getByRole("button", { name: "Publish agreement" }).click();
   const checkout = merchantPage.getByRole("link", { name: "Open buyer checkout" });
@@ -194,7 +205,7 @@ test("canonical merchant, buyer and participant flow against an X Layer fork", a
   await expect(inspector.getByText("Earnings withdrawn", { exact: true })).toHaveCount(titles.length);
   await inspector.setViewportSize({ width: 1440, height: 940 });
   await inspector.screenshot({ path: `${screenshots}/inspector-final-desktop.png`, fullPage: true });
-  await writeFile("evidence/design/local-browser-settlement.json", JSON.stringify({
+  await writeFile(`${evidenceDirectory}/local-browser-settlement.json`, JSON.stringify({
     environment: "Local Anvil fork of X Layer mainnet at block 77482567",
     order: id, status: "Settled", original: 100, refunded: 40, withdrawn: 60, remaining: 0,
     rejected: "Read-only evaluation of 43 rUSD from merchant; no transaction submitted",

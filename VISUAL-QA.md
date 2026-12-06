@@ -53,3 +53,15 @@ Chromium checked all nine public routes at the existing production alias on the 
 The browser-only failure fixture confirmed loading, RPC failure, index refresh, history retry and an empty index. Genuine reads returned the settled record after each retry. The first production run saw an interrupted browser network connection. A rerun passed all checks.
 
 [Browser report](evidence/design/five-mainnet-settlements/browser.json) · [Overview](evidence/design/five-mainnet-settlements/settlements-1440.png) · [Reserve proof desktop](evidence/design/five-mainnet-settlements/reserve-1440.png) · [Tablet](evidence/design/five-mainnet-settlements/reserve-768.png) · [Phone](evidence/design/five-mainnet-settlements/reserve-390.png)
+
+## OpenRail frontend review · December 6
+
+OpenRail was the sole visual reference for this pass. Chromium inspected the landing page and application. Frame extraction at three-second intervals covered both supplied recordings, with an additional half-second contact sheet for the rotating screen sequence. The application uses a left rail, grouped navigation and denser financial surfaces. The landing page uses a split opening, an interactive settlement ledger and a scroll-driven perspective sequence with seven captures of Revora itself.
+
+Agreement #1 is presented in three states from the verified mainnet evidence. The phase controls move the refund and withdrawal indicators and resize the beneficiary entitlement bars. The showcase angles the outgoing and incoming Revora screens around the reading plane. On smaller screens and with reduced motion, navigation stays manual and does not pin the viewport. No user wallet is needed to inspect the showcase.
+
+The frontend design and Premium UI Design guidance informed composition and hierarchy. UI/UX Pro Max was used for reduced motion and interaction research. Frontend Motion Design and Design System guided the transition and theme tokens. Hallmark and Impeccable informed the craft review. Frontend Visual QA was applied through Chromium screenshots at desktop, tablet and phone widths. Creative Studio guidance was applied to the design and review workflow.
+
+The existing production checkpoint is `2a686053cd775b348d5e1a9a1115148b3d241f76`. The redesigned branch is an owner-review preview. All published protocol facts continue to come from the [verified mainnet evidence](evidence/xlayer-mainnet-verification.json). The seven compressed product captures are in [public/showcase](public/showcase/). OpenRail research captures are for private comparison.
+
+The production export passed Chromium verification for nine routes, five genuine settlement and inspector histories, and all 44 linked operation hashes, blocks and timestamps. Browser fixtures exercised loading, empty, RPC error and history retry states, then recovered using genuine reads. All five model tests, all 28 Solidity tests and the verifier for the 14 published defensive cases passed.

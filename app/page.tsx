@@ -1,60 +1,107 @@
 import { Brand } from "@/components/shared";
-import { repository } from "@/web/chain";
+import { ProductShowcase, SettlementLedger } from "@/components/product-motion";
+import { formatAmount, repository } from "@/web/chain";
+import verification from "@/evidence/xlayer-mainnet-verification.json";
+import "./landing.css";
 
-function Arrow() {
-  return <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.5" /></svg>;
-}
+const evidence = verification[0];
+const agreement = evidence.verifiedCases.find((item) => item.orderId === evidence.agreement.id && item.partialRefund);
+if (!agreement?.partialRefund) throw new Error("Missing verified Agreement #1 evidence");
+const canonical = agreement;
+const partial = agreement.partialRefund;
+const amount = (value: string) => formatAmount(BigInt(value));
+const stages = [
+  { title: "Payment", reserve: amount((BigInt(canonical.payment) - BigInt(partial.vault) + BigInt(partial.obligation)).toString()), refunded: "0", withdrawn: "0", allocations: canonical.originalEntitlements.map(amount) },
+  { title: "First refund", reserve: amount(partial.obligation), refunded: amount((BigInt(canonical.payment) - BigInt(partial.vault)).toString()), withdrawn: "0", allocations: partial.adjusted.map(amount) },
+  { title: "Settled", reserve: amount(canonical.reserve), refunded: amount(canonical.refunded), withdrawn: amount(canonical.withdrawn), allocations: canonical.adjustedEntitlements.map(amount) },
+];
+const total = (key: "payment" | "refunded" | "withdrawn" | "reserve") => formatAmount(evidence.verifiedCases.reduce((sum, item) => sum + BigInt(item[key]), 0n));
 
-function SettlementDiagram() {
-  return <figure className="mechanism" aria-labelledby="mechanism-caption">
-    <figcaption id="mechanism-caption">How one payment settles</figcaption>
-    <div className="mechanism-map">
-      <div className="mechanism-node origin"><strong>Buyer payment</strong><span>Committed agreement</span></div>
-      <svg className="mechanism-path" viewBox="0 0 1000 172" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M500 0v50q0 35-35 35H285q-35 0-35 35v52M500 50q0 35 35 35h180q35 0 35 35v52" />
-        <path className="reserve-path" d="M500 50q0 35 35 35h180q35 0 35 35v52" />
-      </svg>
-      <div className="mechanism-outcomes">
-        <div className="mechanism-node"><strong>Participant earnings</strong><span>Withdraw within the safe limit</span></div>
-        <div className="mechanism-node held"><strong>Refund reserve</strong><span>Return funds with merchant approval</span></div>
-      </div>
-    </div>
-  </figure>;
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
 }
 
 export default function Home() {
-  return <>
+  return <div className="landing">
     <a href="#main" className="skip">Skip to content</a>
     <header className="landing-header wide">
       <Brand />
       <nav aria-label="Primary">
-        <a href="#how">Mechanism</a><a href="/inspect/">Explorer</a><a href="/proof/">Proof</a><a href="/developers/">Developers</a>
+        <a href="#how">How it works</a><a href="#product-screens">Product</a><a href="/settlements/">Settlements</a><a href="/proof/">Proof</a>
       </nav>
-      <a href="/workspace/" className="button">Open workspace <Arrow /></a>
+      <a href="/workspace/" className="button">Launch App <Arrow diagonal /></a>
     </header>
     <main id="main">
       <section className="hero wide">
-        <div className="hero-type"><h1>Revenue flows<br />both ways.</h1></div>
-        <div className="hero-message">
-          <p>Refund-aware settlement for creator marketplaces, affiliate networks, and digital commerce.</p>
-          <a href="/workspace/" className="inline-link">Create an agreement <Arrow /></a>
+        <div className="hero-copy">
+          <p className="hero-flag"><i /> Refund-aware revenue sharing</p>
+          <h1>Split the revenue.<br /><em>Share the refund.</em></h1>
+          <p className="hero-lead">When a sale has multiple earners, the merchant shouldn’t carry the whole refund. Revora protects refundable funds and adjusts everyone’s earnings when money goes back to the buyer.</p>
+          <div className="hero-actions">
+            <a href="/workspace/" className="button">Launch App <Arrow diagonal /></a>
+            <a href="/settlements/" className="button secondary">Live Settlements <Arrow /></a>
+          </div>
+          <p className="hero-proof"><a href="/inspect/?order=1">Agreement #1</a> · {amount(canonical.payment)} rUSD paid · {amount(canonical.refunded)} refunded · {amount(canonical.withdrawn)} withdrawn</p>
         </div>
-        <SettlementDiagram />
+        <SettlementLedger payment={amount(canonical.payment)} stages={stages} />
       </section>
-      <section className="wide editorial" id="how">
-        <h2>Keep refunds funded after earnings are paid.</h2>
-        <div><p>After a payout, marketplaces may have to recover commissions or cover a refund themselves.</p>
-          <p>Revora holds the agreed reserve in a vault. Participants can withdraw their share of funds outside the reserve. Merchants approve eligible refunds.</p>
-          <a href="/inspect/" className="inline-link">Inspect a settlement <Arrow /></a>
+      <div className="provenance-rail">
+        <div className="wide">
+          <span className="caption">Verified infrastructure</span>
+          <a href="/settlements/"><span className="rail-icon" aria-hidden="true">×</span> X Layer mainnet</a>
+          <a href="/proof/"><span className="rail-icon" aria-hidden="true">◈</span> TapeOut · Cerebr circuit {evidence.circuitId}</a>
+          <a href="/inspect/?order=1">{canonical.tapeOutAuthorizations} authorizations on Agreement #1 <Arrow diagonal /></a>
+        </div>
+      </div>
+      <section className="wide landing-section" id="how">
+        <div className="section-heading"><p className="caption">Refund solvency</p><h2>Keep a refund funded after the sale.</h2><p>Commit the policy before checkout so every participant knows their share and exactly how refunds affect it.</p></div>
+        <div className="feature-spread">
+          <article className="feature-panel">
+            <div className="feature-reserve" role="img" aria-label={`Of the ${stages[0].reserve} rUSD held at payment, ${stages[1].refunded} was refunded first and ${stages[1].reserve} remained protected.`}>
+              <div className="reserve-outline"><span>Protected at payment</span><strong>{stages[0].reserve} <small>rUSD</small></strong></div>
+              <div className="reserve-breakdown"><span><i />{stages[1].refunded} returned</span><span><i />{stages[1].reserve} still protected</span></div>
+            </div>
+            <h3>Set aside the refund obligation.</h3><p>The vault holds the refundable amount. Participants can withdraw earnings only while the remaining balance covers the obligation.</p>
+          </article>
+          <article className="feature-panel">
+            <div className="feature-payout" aria-label="Agreement 1 revised entitlement after the first refund">
+              <div className="caption">Agreement #1 · after first refund</div>
+              <div><span>Original beneficiary total</span><strong>{amount(canonical.payment)} rUSD</strong></div>
+              <div><span>Customer refund</span><strong>−{stages[1].refunded} rUSD</strong></div>
+              <div><span>Adjusted beneficiary total</span><strong>{amount(partial.vault)} rUSD</strong></div>
+            </div>
+            <h3>Recalculate every share.</h3><p>Each approved refund updates what participants earned. The buyer’s refund and the revised payout stay linked to the same agreement.</p>
+          </article>
         </div>
       </section>
-      <section className="wide editorial">
-        <h2>Trace every withdrawal back to its limits.</h2>
-        <div><p>TapeOut’s Cerebr circuit checks earnings and reserve coverage together. The X Layer vault independently enforces both limits.</p>
-          <a href="/proof/" className="inline-link">Verify the proof <Arrow /></a>
+      <ProductShowcase />
+      <section className="wide landing-section mainnet-proof">
+        <div className="section-heading"><p className="caption">Mainnet evidence</p><h2>Every amount reconciles.</h2><p>Five protocol validation scenarios cover standard payouts, refunds, and withdrawals while reserves stay protected.</p></div>
+        <div className="proof-board">
+          <div className="proof-balance" aria-label="Funded, refunded and withdrawn totals">
+            <div><span>Funded</span><strong>{total("payment")} <small>rUSD</small></strong></div>
+            <div><span>Refunded</span><strong>{total("refunded")} <small>rUSD</small></strong></div>
+            <div><span>Withdrawn</span><strong>{total("withdrawn")} <small>rUSD</small></strong></div>
+            <div><span>Outstanding reserves</span><strong>{total("reserve")} <small>rUSD</small></strong></div>
+          </div>
+          <dl className="proof-numbers">
+            <div><dt>Completed settlements</dt><dd>{evidence.verifiedCases.length}</dd></div>
+            <div><dt>Confirmed transactions</dt><dd>{evidence.transactionCount}</dd></div>
+            <div><dt>TapeOut authorizations</dt><dd>{evidence.tapeOutAuthorizations}</dd></div>
+            <div><dt>Network fees</dt><dd>{evidence.gasOkb} OKB</dd></div>
+          </dl>
+          <footer><p>rUSD is an unbacked test asset. These onchain records show protocol validation activity.</p><a href="/settlements/" className="inline-link">Browse verified receipts <Arrow /></a></footer>
         </div>
+      </section>
+      <section className="wide landing-section landing-technical">
+        <div className="section-heading"><p className="caption">Withdrawal authorization</p><h2>Every payout has a limit.</h2></div>
+        <div><p>Programmable refund-aware revenue settlement infrastructure powered by TapeOut and X Layer. Protect customer refunds, distribute revenue fairly, and prevent underfunded refund obligations.</p><p>TapeOut’s Cerebr circuit evaluates the entitlement and reserve limits. The X Layer vault independently enforces both and performs the accounting.</p><div className="button-row"><a href="/proof/" className="inline-link">Verify the proof <Arrow /></a><a href="/attacks/" className="inline-link">Break Revora <Arrow /></a></div></div>
+      </section>
+      <section className="wide landing-section landing-close">
+        <div><h2>Share revenue with refund protection.</h2><p>For affiliate platforms, creator marketplaces, and digital-product stores.</p></div>
+        <a href="/workspace/" className="button">Launch App <Arrow diagonal /></a>
       </section>
     </main>
-    <footer className="landing-footer wide"><Brand /><p>Share the revenue. Share the refund responsibility.</p><div className="button-row"><a href="/attacks/">Break Revora</a><a href="/settlements/">Live Settlements</a><a href={repository}>GitHub repository</a></div></footer>
-  </>;
+    <footer className="landing-footer wide"><Brand /><div><a href="/developers/">Developers</a><a href="/settlements/">Live Settlements</a><a href={repository}>GitHub <Arrow diagonal /></a></div></footer>
+  </div>;
 }

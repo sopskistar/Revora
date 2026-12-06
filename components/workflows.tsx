@@ -141,7 +141,7 @@ function Builder({ wallet }: { wallet: Wallet }) {
     setRows(rows.map((row, i) => i === index ? { ...row, [field]: value } : row));
   }
 
-  return <section className="panel">
+  return <div className="work-grid builder-layout"><section className="panel">
     <h2>Create agreement</h2>
     {created && <Notice tone="success">Agreement #{created.toString()} published.
       <CopyLink route={paths.checkout} id={created} label="Open buyer checkout" />
@@ -172,14 +172,20 @@ function Builder({ wallet }: { wallet: Wallet }) {
           {wallet.account && !rows[0].address && <button type="button" className="button ghost" onClick={() => updateRow(0, "address", wallet.account!)}>Use my wallet</button>}
         </div>
       </fieldset>
-      {preview ? <div className="builder-preview" aria-live="polite">
-        <strong>{money(preview.maximum, assetInfo)} protected</strong>
-        <p>{money(preview.total - preview.maximum, assetInfo)} can be withdrawn while protection is open.</p>
-        <ul>{preview.safe.map((value, index) => <li key={index}>Participant {index + 1}<strong>{money(value, assetInfo)}</strong></li>)}</ul>
-      </div> : <p className="meta">Enter a valid total, cap and 100% split to see the reserve preview.</p>}
       <button className="button" type="submit" disabled={!enabled(wallet) || !assetReady || !preview}>Publish agreement</button>
     </form>
-  </section>;
+  </section>
+  <div className="stack">
+    <section className="panel builder-financials" aria-labelledby="builder-financials-title">
+      <h2 id="builder-financials-title">Agreement preview</h2>
+      {preview ? <div className="builder-preview" aria-live="polite">
+        <dl><div><dt>Protected reserve</dt><dd>{money(preview.maximum, assetInfo)}</dd></div>
+          <div><dt>Safely withdrawable</dt><dd>{money(preview.total - preview.maximum, assetInfo)}</dd></div></dl>
+        <ul aria-label="Withdrawable by beneficiary">{preview.safe.map((value, index) => <li key={index}>Participant {index + 1}<strong>{money(value, assetInfo)}</strong></li>)}</ul>
+      </div> : <p className="meta">Enter a valid total, cap and 100% split to see the reserve preview.</p>}
+    </section>
+    <OrderList wallet={wallet} role="workspace" />
+  </div></div>;
 }
 
 function OrderActions({ data, wallet, refresh }: { data: OrderData; wallet: Wallet; refresh: () => void }) {
@@ -205,7 +211,7 @@ function OrderActions({ data, wallet, refresh }: { data: OrderData; wallet: Wall
     if (await wallet.send(label, { fn, args })) { setRaw(""); refresh(); }
   }
 
-  return <section className="panel">
+  return <section className="panel" id="refund-controls">
     <h2>Refund operations</h2>
     <dl className="detail-list">
       <div><dt>Refund deadline</dt><dd>{time(order.terms.refundBy)}</dd></div>
@@ -246,6 +252,10 @@ function OrderActions({ data, wallet, refresh }: { data: OrderData; wallet: Wall
 export function Merchant() {
   const wallet = useWallet();
   const state = useOrder();
+  const loaded = state.item !== undefined;
+  useEffect(() => {
+    if (loaded && location.hash === "#refund-controls") document.getElementById("refund-controls")?.scrollIntoView();
+  }, [loaded]);
   return <AppShell wallet={wallet} screen="workspace" title="Merchant workspace" introduction="Commit the split and refund policy before the buyer pays.">
     <NoVault />
     {state.error && <Notice tone="error">{state.error}</Notice>}
@@ -255,7 +265,7 @@ export function Merchant() {
       <ConfirmedReceipts data={state.item} />
       <a href={paths.workspace}>All agreements</a>
     </div> : state.id ? <p role="status">{state.error ? "Order unavailable." : "Reading the agreement…"}</p> :
-      vaultAddress ? <div className="work-grid"><Builder wallet={wallet} /><OrderList wallet={wallet} role="workspace" /></div> :
+      vaultAddress ? <Builder wallet={wallet} /> :
       <section className="panel workspace-empty"><h2>Agreement creation will open with the vault.</h2>
         <p>When the vault is configured, a merchant can commit payment terms, name the buyer and share the agreement’s checkout link.</p>
         <a className="inline-link" href={paths.proof}>Review deployment status</a>

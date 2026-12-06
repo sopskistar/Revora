@@ -31,28 +31,52 @@ export function WalletControl({ wallet }: { wallet: Wallet }) {
   return <span className="wallet-address" title={wallet.account}>{short(wallet.account)}</span>;
 }
 
+const navigation = [
+  { title: "Commerce", links: [["workspace", "Merchant", "M3 8l7-4 7 4-7 4z M3 8v6l7 4 7-4V8 M10 12v6"], ["checkout", "Checkout", "M3 5h14v11H3z M3 8h14m-11 5h3"], ["participants", "Earnings", "M4 15v-4m4 4V8m4 7V6m4 9V4"]] },
+  { title: "Verification", links: [["settlements", "Settlements", "M4 5h12M4 10h12M4 15h12"], ["inspect", "Explorer", "M13 13l4 4 M14 9a5 5 0 1 1-10 0 5 5 0 0 1 10 0"], ["attacks", "Break Revora", "M10 3l6 3v4c0 3-2 5-6 7-4-2-6-4-6-7V6z M7 10l2 2 4-4"], ["proof", "Proof", "M4 4h12v12H4z M7 10l2 2 4-4"], ["developers", "Developers", "M7 6l-4 4 4 4m6-8 4 4-4 4 M11 5l-2 10"]] },
+] as const;
+
 export function AppShell({ children, title, introduction, screen, wallet }: {
   children: ReactNode; title: string; introduction?: string; screen: keyof typeof paths; wallet?: Wallet;
 }) {
-  const menu = { workspace: "Merchant", checkout: "Checkout", participants: "Earnings", inspect: "Explorer", proof: "Proof", developers: "Developers", attacks: "Break Revora", settlements: "Settlements" };
-  return <>
+  const active = navigation.flatMap(({ links }) => [...links]).find(([name]) => name === screen)?.[1];
+  const links = navigation.map(({ title: group, links: items }) => <div className="app-nav-group" key={group}>
+    <p>{group}</p>{items.map(([name, label, icon]) =>
+      <a key={name} aria-current={screen === name ? "page" : undefined} href={paths[name]}>
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon} /></svg>
+        {label}
+      </a>)}
+  </div>);
+  return <div className="app-frame">
     <a href="#main" className="skip">Skip to content</a>
-    <header className="app-header">
-      <div className="wide header-inner">
-        <Brand />
-        <nav aria-label="Application">{(Object.keys(menu) as (keyof typeof paths)[]).map((name) =>
-          <a key={name} aria-current={screen === name ? "page" : undefined} href={paths[name]}>{menu[name]}</a>
-        )}</nav>
-        {wallet ? <WalletControl wallet={wallet} /> : <a className="button secondary" href={paths.workspace}>Open workspace</a>}
-      </div>
-    </header>
-    <main id="main" className="wide app-main">
-      <div className="page-head"><h1>{title}</h1><span className="network">{vaultAddress ? chain.name : "Vault awaiting deployment"}</span></div>
-      {introduction && <p className="intro">{introduction}</p>}
-      {wallet && <TransactionNotice wallet={wallet} />}
-      {children}
-    </main>
-  </>;
+    <aside className="app-sidebar">
+      <div className="app-brand"><Brand /></div>
+      <nav aria-label="Application">{links}</nav>
+      <a className="sidebar-network" href={paths.proof}><i /> {vaultAddress ? chain.name : "Vault awaiting deployment"} <span aria-hidden="true">↗</span></a>
+    </aside>
+    <div className="app-content">
+      <header className="app-header">
+        <div className="header-inner">
+          <div className="app-mobile-brand"><Brand /></div>
+          <div className="app-breadcrumb"><span>Revora</span><i aria-hidden="true">/</i>{active}</div>
+          <details className="app-menu">
+            <summary aria-label="Application menu"><span aria-hidden="true">☰</span><span>Menu</span></summary>
+            <nav aria-label="Application">{links}</nav>
+          </details>
+          <div className="header-actions">
+            <span className="network"><i />{vaultAddress ? chain.name : "Vault awaiting deployment"}</span>
+            {wallet ? <WalletControl wallet={wallet} /> : <a className="button secondary" href={paths.workspace}>Open workspace</a>}
+          </div>
+        </div>
+      </header>
+      <main id="main" className="app-main">
+        <div className="page-head"><h1>{title}</h1></div>
+        {introduction && <p className="intro">{introduction}</p>}
+        {wallet && <TransactionNotice wallet={wallet} />}
+        {children}
+      </main>
+    </div>
+  </div>;
 }
 
 export function Notice({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "error" | "success" }) {
