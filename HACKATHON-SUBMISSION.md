@@ -1,6 +1,6 @@
 # Revora submission package
 
-**Revenue flows both ways.** Share the revenue. Share the refund responsibility.
+**Split the revenue. Share the refund.**
 
 ## Short description
 
@@ -8,18 +8,20 @@ Revora protects capped refunds when a digital-product sale pays multiple earners
 
 ## Detailed description
 
-Digital marketplaces often pay merchants, affiliates and creators from one sale. A later refund can fall to the platform if recipients already withdrew. Stripe Connect, Adyen and affiliate platforms provide allocation, reversal and negative-balance tools. Revora's approach commits an order-level reserve up front so the marketplace can verify that the promised amount is still available without recovering past payouts.
+Revora began as **ReturnSplit**, with the principle “When a sale is reversed, every commission should reverse correctly too.” A single marketplace sale can pay its merchant, affiliate, creator and marketplace. When a refund arrives after payout, the platform may have to refund the buyer while it reconciles and recovers distributed funds.
 
-The initial customer is a digital asset, course or creator marketplace with at least two independent earners per order. A buyer funds a committed agreement. The vault preserves the refund cap, updates proportional entitlements after a refund and lets participants withdraw their safe amounts. The merchant approves refunds. Buyers receive a receipt with the original terms and the entire settlement history.
+Existing payment systems address this with split refunds, transfer reversals, reserves and netting. Stripe documents a destination-balance requirement for certain reversals. Adyen recommends explicit partial-refund splits and can fall back to the liable platform account. Simple Affiliate can offset a reversed commission against later earnings if the participant has already been paid. [Stripe Connect](https://docs.stripe.com/api/transfer_reversals) · [Adyen](https://docs.adyen.com/marketplaces/split-transactions/split-refunds) · [Simple Affiliate](https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#what-changes-unpaid-earnings) · [Research analysis](docs/PROBLEM-VALIDATION.md)
 
-A 100 rUSD payment with a 40-unit cap leaves 60 available. A proposed 43-unit merchant withdrawal is rejected because the merchant can safely take 42. A 20-unit refund reduces the four adjusted entitlements to 56, 12, 8 and 4. After all 60 available units are withdrawn, the remaining 20 can still refund the buyer. The order ends at 100 = 40 + 60 + 0.
+Revora puts the protected liability in the funded order. The merchant commits the split, cap and deadlines before checkout. The vault holds the protected amount and offers independent beneficiary withdrawals subject to entitlement and reserve coverage. Merchant-approved refunds recalculate entitlements. X Layer records the terms, transfers and final financial state. Cerebr circuit 1 combines the two withdrawal checks and Solidity enforces them independently.
+
+The first target is a digital asset, course or creator marketplace with at least two independent earners per order. Agreement #1 reconciled 100 rUSD paid, 40 refunded and 60 withdrawn. Agreement #5 demonstrates the timing problem directly. A first withdrawal of 56 rUSD left 44 in the vault and all 20 of the protected reserve. The later refund used that reserve, and the order settled at 100 paid, 20 refunded and 80 withdrawn. [Mainnet receipt and reconciliation evidence](LIVE-SETTLEMENTS.md)
 
 ## Ecosystem and evidence
 
 - [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
 - [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault and rUSD asset are source-verified. Both official X Layer RPCs independently verified five mainnet settlements, 50 successful transaction receipts and 10 Cerebr authorizations. [Deployment and receipts](LIVE-SETTLEMENTS.md) The fork uses real upstream code and unbacked demo rUSD.
-- [Settlement inspector screenshots](evidence/design/after/) and [demo storyboard](video/STORYBOARD.md). The existing 2:52 recording covers the isolated fork. The final mainnet video awaits owner review. [Fork video reproduction](video/README.md)
+- [Settlement inspector screenshots](evidence/design/after/) and [final demo storyboard](video/MAINNET-STORYBOARD.md) and [narration](video/MAINNET-NARRATION.md). The existing 2:52 recording covers the isolated fork. The final mainnet video awaits owner review. [Fork video reproduction](video/README.md)
 
 ```mermaid
 flowchart LR
@@ -49,4 +51,4 @@ Revora focuses on digital-product settlement. It excludes a full marketplace, fi
 
 ## Defensive evidence
 
-[Break Revora](https://revora-six-sand.vercel.app/attacks/) presents the [reproducible security checks](ATTACKS.md). [Live Settlements](https://revora-six-sand.vercel.app/settlements/) links funded agreements to their actual inspector records and transaction receipts. The final video uses one professional male narrator throughout.
+[Break Revora](https://revora-six-sand.vercel.app/attacks/) presents 14 defensive cases from local and isolated fork verification. See the [reproducible security checks](ATTACKS.md). [Live Settlements](https://revora-six-sand.vercel.app/settlements/) links funded agreements to their actual inspector records and transaction receipts. The final video uses one professional male narrator throughout.

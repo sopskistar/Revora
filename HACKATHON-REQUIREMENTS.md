@@ -1,6 +1,6 @@
 # OKX X Layer TapeOut Accelerate requirements
 
-Verified December 2 and rechecked December 5, 2026 from the [official English event page](https://web3.okx.com/xlayer/build-x-series). The event instructions list December 7, 2026 at 23:59 UTC and the terms and FAQ call the deadline provisional. The official page governs schedule changes.
+Verified December 2 and rechecked December 5 and December 6, 2026 from the [official English event page](https://web3.okx.com/xlayer/build-x-series). The event instructions list December 7, 2026 at 23:59 UTC and the terms and FAQ call the deadline provisional. The official page governs schedule changes.
 
 | Item | Finding |
 | --- | --- |

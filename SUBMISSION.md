@@ -4,7 +4,7 @@ Revora keeps capped buyer refunds funded while a digital marketplace pays multip
 
 - [Application](https://revora-six-sand.vercel.app/) · [GitHub](https://github.com/sopskistar/Revora)
 - [Live Settlements and deployment receipts](LIVE-SETTLEMENTS.md) · [Break Revora verification](ATTACKS.md)
-- [Target customers, competitive positioning and business model](HACKATHON-SUBMISSION.md)
+- [Target customers, competitive positioning and business model](HACKATHON-SUBMISSION.md) · [Problem validation](docs/PROBLEM-VALIDATION.md)
 - [Circuit integration](TAPEOUT-INTEGRATION.md) · [Security assumptions](SECURITY.md)
 
 | Gate | Evidence |
@@ -16,4 +16,4 @@ Revora keeps capped buyer refunds funded while a digital marketplace pays multip
 | Final video | Begin only after the owner reviews the completed production application. Use one professional male narrator throughout, genuine product footage, captions and an opening that establishes the problem and solution in five seconds |
 | Official submission | Requires owner approval |
 
-The planned final video is at most three minutes. Its local-fork predecessor is preserved under `evidence/video/` and is labeled as fork evidence. Use the final mainnet receipts and verified security page in the new cut. Provide editable Remotion source and a checked Windows Downloads export if the user's Windows filesystem is available.
+The final video plan targets 2:48. [Storyboard and sources](video/MAINNET-STORYBOARD.md) · [Narration](video/MAINNET-NARRATION.md) Its local-fork predecessor is preserved under `evidence/video/` and is labeled as fork evidence. Use the final mainnet receipts and verified security page in the new cut. Provide editable Remotion source and a checked Windows Downloads export if the user's Windows filesystem is available.

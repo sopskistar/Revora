@@ -12,6 +12,7 @@ type LedgerStage = {
 
 const roles = ["Merchant", "Affiliate", "Creator", "Marketplace"];
 const sectionId = "product-screens";
+const showcaseMotion = "(min-width: 850px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
 
 export function SettlementLedger({ payment, stages }: { payment: string; stages: LedgerStage[] }) {
   const [selected, setSelected] = useState(0);
@@ -68,23 +69,46 @@ export function ProductShowcase() {
   const current = screens[active];
 
   useEffect(() => {
-    const motion = matchMedia("(min-width: 850px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)");
+    const section = track.current;
+    const panel = stage.current;
+    if (!section || !panel) return;
+
+    const motion = matchMedia(showcaseMotion);
+    let nearViewport = false;
     let frame = 0;
+    let top = 0;
+    let travel = 0;
     const sync = () => {
       frame = 0;
-      if (!motion.matches || !track.current || !stage.current) return;
-      const bounds = track.current.getBoundingClientRect();
-      const travel = bounds.height - stage.current.offsetHeight;
-      if (travel <= 0 || bounds.bottom < 0 || bounds.top > innerHeight) return;
-      const progress = (20 - bounds.top) / travel;
-      setActive(Math.max(0, Math.min(screens.length - 1, Math.round(progress * (screens.length - 1)))));
+      if (!motion.matches || !nearViewport || travel <= 0) return;
+      const progress = (scrollY + 20 - top) / travel;
+      const next = Math.max(0, Math.min(screens.length - 1, Math.round(progress * (screens.length - 1))));
+      setActive(next);
     };
-    const queue = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    const queue = () => {
+      if (nearViewport && motion.matches && !frame) frame = requestAnimationFrame(sync);
+    };
+    const measure = () => {
+      const bounds = section.getBoundingClientRect();
+      top = bounds.top + scrollY;
+      travel = bounds.height - panel.offsetHeight;
+      queue();
+    };
+    const intersection = new IntersectionObserver(([entry]) => {
+      nearViewport = entry.isIntersecting;
+      if (nearViewport) measure();
+    }, { rootMargin: "80px" });
+    const resize = new ResizeObserver(measure);
+    intersection.observe(section);
+    resize.observe(section);
+    resize.observe(panel);
     window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    motion.addEventListener("change", measure);
     return () => {
+      intersection.disconnect();
+      resize.disconnect();
       window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
+      motion.removeEventListener("change", measure);
       cancelAnimationFrame(frame);
     };
   }, []);
@@ -92,7 +116,7 @@ export function ProductShowcase() {
   function select(index: number) {
     const next = (index + screens.length) % screens.length;
     setActive(next);
-    if (!matchMedia("(min-width: 850px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)").matches || !track.current || !stage.current) return;
+    if (!matchMedia(showcaseMotion).matches || !track.current || !stage.current) return;
     const distance = track.current.offsetHeight - stage.current.offsetHeight;
     window.scrollTo({ top: scrollY + track.current.getBoundingClientRect().top - 19 + next * distance / (screens.length - 1), behavior: "instant" });
   }

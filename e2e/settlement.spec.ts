@@ -72,6 +72,13 @@ test("landing, proof, responsive layout and reduced motion", async ({ page }) =>
   await expect(page.getByRole("region", { name: "How one payment settles" })).toBeVisible();
   await expect(page.getByText("$100", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Launch App" }).first()).toBeVisible();
+  const story = page.getByRole("region", { name: "The hidden cost of shared revenue." });
+  await expect(story.getByText("Originally ReturnSplit")).toBeAttached();
+  await expect(story.getByRole("link", { name: "Stripe Connect" })).toHaveAttribute("href", "https://docs.stripe.com/api/transfer_reversals");
+  await expect(story.getByRole("link", { name: "Adyen" })).toHaveAttribute("href", "https://docs.adyen.com/marketplaces/split-transactions/split-refunds");
+  await expect(story.getByRole("link", { name: "Simple Affiliate" })).toHaveAttribute("href", /simple-affiliate\.com\/blogs\/faqs/);
+  await expect(page.getByText("Left in vault after 56 rUSD withdrawal")).toBeAttached();
+  await expect(page.getByRole("link", { name: "20 rUSD stayed protected" })).toHaveAttribute("href", /0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e$/);
   const ledger = page.getByRole("region", { name: "How one payment settles" });
   await ledger.getByRole("button", { name: "Settled" }).click();
   await expect(ledger.getByRole("button", { name: "Settled" })).toHaveAttribute("aria-pressed", "true");

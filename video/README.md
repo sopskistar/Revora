@@ -1,4 +1,8 @@
-# Render the Revora walkthrough
+# Revora walkthroughs
+
+The owner-review package includes the [mainnet storyboard and sources](MAINNET-STORYBOARD.md) and the [single-narrator script](MAINNET-NARRATION.md). The existing renderer and scene assets below reproduce the earlier walkthrough.
+
+## Existing fork render
 
 Use the existing Hackathon Video Studio dependencies at `~/hackathon-video-studio`, or install the pinned video dependencies in this folder and set `REVORA_VIDEO_STUDIO` to this folder. Playwright creates the genuine capture screens in evidence/screenshots. The FFmpeg build needs its flite filter for local synthetic narration.
 

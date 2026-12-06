@@ -69,3 +69,11 @@ The production export passed Chromium verification for nine routes, five genuine
 The wallet workflow and reduced-motion Playwright checks passed against a private X Layer fork on chain 31337. Chromium rendered all nine public routes at 1440, 768 and 390 pixels without page errors. Review of the first recording identified late-loading screen captures and a serial mainnet index read. The first showcase planes now load ahead of scroll, and the five independent settlement reads run in parallel while retaining their defined ordering.
 
 The showcase uses opacity overlays and transform transitions, with the first screen and typography loaded ahead of interaction. Keyboard and reduced-motion checks passed. In a headless Chromium sample the overlay version reduced the median frame interval from about 167 ms to 83 ms. This environment still dropped frames and does not establish smoothness on physical devices.
+
+## ReturnSplit storytelling review · December 6
+
+The existing landing design now connects the documented refund recovery problem to two verified orders. Agreement #5 shows the protected reserve surviving an early withdrawal. Agreement #1 shows how refunds adjust participant entitlements and reconcile. Current source links and the original help center references are indexed in [Problem validation](docs/PROBLEM-VALIDATION.md).
+
+Chromium checked the new sections at 1440, 768 and 390 pixels, the source link assertions, and the keyboard-operated showcase with reduced motion. The end-to-end browser run passed on a local X Layer fork. The read-only mainnet verifier independently rechecked 50 successful receipts and ten TapeOut authorizations against both official X Layer RPCs. Contract and evidence files were kept at the existing checkpoint.
+
+The showcase now measures geometry on entry and resize and ignores offscreen scroll activity. Fully faded planes stop rendering. An instrumented Chromium run recorded eight showcase rectangle reads before the section and eight during the showcase at `3f8b92f`, versus zero in each sequence after initial measurement in the updated build. Both runs ended on the same product screen. Three paired headless frame samples still contained dropped frames and showed no consistent frame-rate gain. Smoothness on physical devices remains open for review.

@@ -1,6 +1,6 @@
 import { Brand } from "@/components/shared";
 import { ProductShowcase, SettlementLedger } from "@/components/product-motion";
-import { formatAmount, repository } from "@/web/chain";
+import { formatAmount, mainnetExplorer, repository } from "@/web/chain";
 import verification from "@/evidence/xlayer-mainnet-verification.json";
 import "./landing.css";
 
@@ -16,6 +16,40 @@ const stages = [
   { title: "Settled", reserve: amount(canonical.reserve), refunded: amount(canonical.refunded), withdrawn: amount(canonical.withdrawn), allocations: canonical.adjustedEntitlements.map(amount) },
 ];
 const total = (key: "payment" | "refunded" | "withdrawn" | "reserve") => formatAmount(evidence.verifiedCases.reduce((sum, item) => sum + BigInt(item[key]), 0n));
+
+const reserveAgreement = evidence.verifiedCases.find(({ orderId }) => orderId === "5");
+if (!reserveAgreement?.reserveAfterFirstWithdrawal) throw new Error("Missing verified Agreement #5 reserve checkpoint");
+const checkpoint = reserveAgreement.reserveAfterFirstWithdrawal;
+const reserveAmounts = {
+  payment: amount(reserveAgreement.payment),
+  firstWithdrawal: amount(checkpoint.withdrawn),
+  remainingVault: amount(checkpoint.vault),
+  protectedReserve: amount(checkpoint.reserve),
+  refunded: amount(reserveAgreement.refunded),
+  withdrawn: amount(reserveAgreement.withdrawn),
+  finalVault: amount(reserveAgreement.vault),
+};
+
+function RefundRecovery() {
+  return <section className="wide landing-section refund-story" id="origin" aria-labelledby="refund-story-title">
+    <div className="section-heading">
+      <h2 id="refund-story-title">The hidden cost of shared revenue.</h2>
+      <p>A sale can pay a merchant, creator, affiliate, and marketplace. If the buyer gets a refund after payout, the merchant or platform may have to cover it while recovering the others’ shares.</p>
+    </div>
+    <div className="refund-story-body">
+      <div className="returnsplit">
+        <p className="caption">Originally ReturnSplit</p>
+        <blockquote>“When a sale is reversed, every commission should reverse correctly too.”</blockquote>
+        <p>That idea became Revora. Commit the refund cap before checkout and protect those funds in the vault as participants withdraw earnings.</p>
+      </div>
+      <dl className="recovery-sources" aria-label="Documented refund recovery mechanisms">
+        <div><dt><a href="https://docs.stripe.com/api/transfer_reversals">Stripe Connect <Arrow diagonal /></a></dt><dd>Some transfer reversals require funds in the recipient’s balance.</dd></div>
+        <div><dt><a href="https://docs.adyen.com/marketplaces/split-transactions/split-refunds">Adyen <Arrow diagonal /></a></dt><dd>Without applicable split instructions or defaults, the refund can be booked to the platform’s liable balance.</dd></div>
+        <div><dt><a href="https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#what-changes-unpaid-earnings">Simple Affiliate <Arrow diagonal /></a></dt><dd>A reversed commission after payout can leave a negative balance that future commissions offset.</dd></div>
+      </dl>
+    </div>
+  </section>;
+}
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   return <span aria-hidden="true">{diagonal ? "↗" : "→"}</span>;
@@ -53,15 +87,18 @@ export default function Home() {
           <a href="/inspect/?order=1">{canonical.tapeOutAuthorizations} authorizations on Agreement #1 <Arrow diagonal /></a>
         </div>
       </div>
-      <section className="wide landing-section" id="how">
+      <RefundRecovery />
+      <section className="wide landing-section refund-mechanism" id="how">
         <div className="section-heading"><p className="caption">Refund solvency</p><h2>Keep a refund funded after the sale.</h2><p>Commit the policy before checkout so every participant knows their share and exactly how refunds affect it.</p></div>
         <div className="feature-spread">
           <article className="feature-panel">
-            <div className="feature-reserve" role="img" aria-label={`Of the ${stages[0].reserve} rUSD held at payment, ${stages[1].refunded} was refunded first and ${stages[1].reserve} remained protected.`}>
-              <div className="reserve-outline"><span>Protected at payment</span><strong>{stages[0].reserve} <small>rUSD</small></strong></div>
-              <div className="reserve-breakdown"><span><i />{stages[1].refunded} returned</span><span><i />{stages[1].reserve} still protected</span></div>
+            <div className="feature-reserve">
+              <p className="caption">Agreement #5 · {reserveAmounts.payment} rUSD paid</p>
+              <div className="reserve-outline"><span>Left in vault after {reserveAmounts.firstWithdrawal} rUSD withdrawal</span><strong>{reserveAmounts.remainingVault} <small>rUSD</small></strong></div>
+              <div className="reserve-breakdown reserve-proof-links"><a href={`${mainnetExplorer}/tx/${checkpoint.hash}`}>{reserveAmounts.protectedReserve} rUSD stayed protected <Arrow diagonal /></a></div>
             </div>
-            <h3>Set aside the refund obligation.</h3><p>The vault holds the refundable amount. Participants can withdraw earnings only while the remaining balance covers the obligation.</p>
+            <h3>Pay out without draining the reserve.</h3><p>The buyer then received an eligible {reserveAmounts.refunded} rUSD refund. The agreement settled with {reserveAmounts.withdrawn} rUSD withdrawn and {reserveAmounts.finalVault} left in the vault.</p>
+            <a href="/settlements/#settlement-05" className="inline-link">See Agreement #5 <Arrow /></a>
           </article>
           <article className="feature-panel">
             <div className="feature-payout" aria-label="Agreement 1 revised entitlement after the first refund">
@@ -70,7 +107,8 @@ export default function Home() {
               <div><span>Customer refund</span><strong>−{stages[1].refunded} rUSD</strong></div>
               <div><span>Adjusted beneficiary total</span><strong>{amount(partial.vault)} rUSD</strong></div>
             </div>
-            <h3>Recalculate every share.</h3><p>Each approved refund updates what participants earned. The buyer’s refund and the revised payout stay linked to the same agreement.</p>
+            <h3>Recalculate every share.</h3><p>The approved refunds ultimately returned {amount(canonical.refunded)} rUSD and participants withdrew {amount(canonical.withdrawn)} rUSD from the original {amount(canonical.payment)} rUSD payment.</p>
+            <a href="/settlements/#settlement-02" className="inline-link">See Agreement #1 <Arrow /></a>
           </article>
         </div>
       </section>
@@ -95,7 +133,7 @@ export default function Home() {
       </section>
       <section className="wide landing-section landing-technical">
         <div className="section-heading"><p className="caption">Withdrawal authorization</p><h2>Every payout has a limit.</h2></div>
-        <div><p>Programmable refund-aware revenue settlement infrastructure powered by TapeOut and X Layer. Protect customer refunds, distribute revenue fairly, and prevent underfunded refund obligations.</p><p>TapeOut’s Cerebr circuit evaluates the entitlement and reserve limits. The X Layer vault independently enforces both and performs the accounting.</p><div className="button-row"><a href="/proof/" className="inline-link">Verify the proof <Arrow /></a><a href="/attacks/" className="inline-link">Break Revora <Arrow /></a></div></div>
+        <div><p>Programmable refund-aware revenue settlement infrastructure powered by TapeOut and X Layer. Protect customer refunds, distribute revenue fairly, and prevent underfunded refund obligations.</p><p>Each order combines a committed refund liability with verifiable entitlements and an enforced withdrawal limit. TapeOut’s Cerebr circuit combines the entitlement and reserve checks. The X Layer vault independently enforces both and performs the accounting.</p><div className="button-row"><a href="/proof/" className="inline-link">Verify the proof <Arrow /></a><a href="/attacks/" className="inline-link">Break Revora <Arrow /></a></div></div>
       </section>
       <section className="wide landing-section landing-close">
         <div><h2>Share revenue with refund protection.</h2><p>For affiliate platforms, creator marketplaces, and digital-product stores.</p></div>
