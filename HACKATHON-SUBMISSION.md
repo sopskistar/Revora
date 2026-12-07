@@ -21,7 +21,7 @@ The first target is a digital asset, course or creator marketplace with at least
 - [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
 - [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault and rUSD asset are source-verified. Both official X Layer RPCs independently verified five mainnet settlements, 50 successful transaction receipts and 10 Cerebr authorizations. [Deployment and receipts](LIVE-SETTLEMENTS.md) The fork uses real upstream code and unbacked demo rUSD.
-- [Settlement inspector screenshots](evidence/design/after/) and [final demo storyboard](video/MAINNET-STORYBOARD.md) and [narration](video/MAINNET-NARRATION.md). The existing 2:52 recording covers the isolated fork. The final mainnet video awaits owner review. [Fork video reproduction](video/README.md)
+- [Settlement inspector screenshots](evidence/design/after/) and [final demo storyboard](video/MAINNET-STORYBOARD.md) and [narration](video/MAINNET-NARRATION.md). The existing 2:52 recording covers the isolated fork. The final mainnet video is pending production acceptance. [Fork video reproduction](video/README.md)
 
 ```mermaid
 flowchart LR
@@ -37,17 +37,19 @@ flowchart LR
 
 ## Commercial model
 
-Reach marketplace operators and developers directly and through creator-commerce communities. Pilot a small digital-product cohort and measure reconciliation time, rejected or unrecoverable commission reversals, participant payout time and checkout completion. Charge a proposed percentage settlement fee or a developer subscription if those outcomes justify the switching cost. Buyers would continue using Revora if they can verify coverage and accounting per order, and participants can rely on the same availability rules. These are hypotheses and MVP transactions collect no fees.
+The primary proposed revenue model is a usage-based settlement fee for affiliate platforms, creator marketplaces, digital-product stores, social commerce and Web3 marketplaces. Reach operators directly and through developer integrations, commerce platform partnerships and open-source connectors. A pilot should measure reconciliation time, unrecovered commissions, payout timing and checkout completion. Operators would pay if the savings justify switching and would retain the service if participants get predictable payouts and reliable per-order records.
+
+Potential additions include marketplace integration APIs, merchant subscriptions, enterprise reporting and affiliate or creator-platform integrations. These are hypotheses. MVP transactions collect no fees. [Go-to-market research](MARKET-RESEARCH.md)
 
 ## Scope and readiness
 
-Revora focuses on digital-product settlement. It excludes a full marketplace, fiat rails, lending, cross-chain transfers and dispute arbitration. It is tested on an X Layer fork and has live TapeOut read-only proof. All five mainnet settlements are independently verified. Owner review and the final mainnet video remain before submission. [Acceptance checklist](SUBMISSION.md) The official submission form is login-gated in the unauthenticated check. [Competition requirements](HACKATHON-REQUIREMENTS.md)
+Revora focuses on digital-product settlement. It excludes a full marketplace, fiat rails, lending, cross-chain transfers and dispute arbitration. It is tested on an X Layer fork and has live TapeOut read-only proof. All five mainnet settlements are independently verified. Final media and submission approval are pending. [Acceptance checklist](SUBMISSION.md) The official submission form is login-gated in the unauthenticated check. [Competition requirements](HACKATHON-REQUIREMENTS.md)
 
 ## Judge verification
 
 1. Review the [public protocol proof](https://revora-six-sand.vercel.app/proof/) and check the configured RPC. Reproduce both accepted and denied TapeOut responses with the pinned commands in [TapeOut integration](TAPEOUT-INTEGRATION.md).
 2. Use the [developer guide](https://revora-six-sand.vercel.app/developers/) and the [fork instructions](DEPLOYMENT.md) to publish an agreement, fund its checkout, request and approve a refund, inspect a denied withdrawal, and reconcile the final settlement with the participant receipts.
-3. Review the source-verified vault and payment asset in the deployment manifest. Open the five verified mainnet records, inspect their transaction histories and check the zero final vault balances. The final video follows owner review. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.
+3. Review the source-verified vault and payment asset in the deployment manifest. Open the five verified mainnet records, inspect their transaction histories and check the zero final vault balances. The MVP is unaudited. Only the merchant may authorize refunds, and a failed upstream processor can delay participant withdrawals.
 
 ## Defensive evidence
 

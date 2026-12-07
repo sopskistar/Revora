@@ -1,3 +1,4 @@
+import { DemoPlayer } from "@/components/demo-player";
 import { Brand } from "@/components/shared";
 import { ProductShowcase, SettlementLedger } from "@/components/product-motion";
 import { formatAmount, mainnetExplorer, repository } from "@/web/chain";
@@ -29,6 +30,20 @@ const reserveAmounts = {
   withdrawn: amount(reserveAgreement.withdrawn),
   finalVault: amount(reserveAgreement.vault),
 };
+
+function publicMedia(value?: string) {
+  if (!value || value.includes("\\")) return undefined;
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  try {
+    const url = new URL(value);
+    if (url.protocol === "https:" && !url.username && !url.password) return url.href;
+  } catch { /* Incomplete release configuration keeps the demo hidden. */ }
+}
+
+const video = publicMedia(process.env.REVORA_DEMO_VIDEO_URL);
+const poster = publicMedia(process.env.REVORA_DEMO_POSTER_URL);
+const captions = publicMedia(process.env.REVORA_DEMO_CAPTIONS_URL);
+const demo = process.env.REVORA_DEMO_APPROVED === "1" && video && poster ? { video, poster, captions } : undefined;
 
 function RefundRecovery() {
   return <section className="wide landing-section refund-story" id="origin" aria-labelledby="refund-story-title">
@@ -74,6 +89,7 @@ export default function Home() {
           <div className="hero-actions">
             <a href="/workspace/" className="button">Launch App <Arrow diagonal /></a>
             <a href="/settlements/" className="button secondary">Live Settlements <Arrow /></a>
+            {demo && <DemoPlayer {...demo} />}
           </div>
           <p className="hero-proof"><a href="/inspect/?order=1">Agreement #1</a> · {amount(canonical.payment)} rUSD paid · {amount(canonical.refunded)} refunded · {amount(canonical.withdrawn)} withdrawn</p>
         </div>

@@ -1,14 +1,14 @@
 # Revora mainnet demo narration
 
-Owner-review script. Target runtime 2:48. One natural, confident professional male narrator. Read the opening in the first five seconds, then aim for about 135–150 words per minute. Leave room for receipt and chart holds. Pair with the [storyboard and sources](MAINNET-STORYBOARD.md).
+Production script. Target runtime 2:48. One natural, confident professional male narrator. Read the opening in the first five seconds, then aim for about 135–150 words per minute. Leave room for receipt and chart holds. Pair with the [storyboard and sources](MAINNET-STORYBOARD.md).
 
 ### 0:00–0:05 · The problem
 
-Everyone earns from a sale. Why should the merchant pay the whole refund?
+Revora protects customer refunds before shared revenue is withdrawn.
 
 ### 0:05–0:31 · Why ReturnSplit became Revora
 
-That question started ReturnSplit. It became Revora, which holds refund money before the sale proceeds go out. The problem shows up in real payment workflows. Some Stripe Connect reversals depend on the recipient’s balance. Adyen recommends explicit splits for partial refunds. Simple Affiliate can recover a paid commission through later earnings. We wanted each order to carry its own refund protection.
+When everyone earns from a sale, why should the merchant cover the entire refund? That question started ReturnSplit. The problem shows up in real payment workflows. Some Stripe Connect reversals depend on the recipient’s balance. Adyen recommends explicit splits for partial refunds. Simple Affiliate can recover a paid commission through later earnings. We wanted each order to carry its own refund protection.
 
 ### 0:31–0:52 · How the reserve works
 
@@ -32,6 +32,6 @@ Two X Layer RPCs independently verified five completed settlements, fifty succes
 
 ### 2:26–2:48 · Who it’s for
 
-Revora is built for creator marketplaces, affiliate platforms and digital stores that share proceeds. We’ll test settlement fees or a developer subscription with pilot partners, based on reconciliation time and payout timing. The value is simple. Keep the buyer’s refund funded and give everyone a ledger they can verify.
+Revora is built for creator marketplaces, affiliate platforms and digital stores that share proceeds. We’ll reach marketplaces through direct outreach and developer integrations, and test a usage-based settlement fee with pilot partners. The value is simple. Keep the buyer’s refund funded and give everyone a ledger they can verify.
 
 Split the revenue. Share the refund.

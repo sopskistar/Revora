@@ -31,19 +31,18 @@ bash scripts/verify-browser.sh
 
 The browser script starts a pinned mainnet fork on localhost and deploys the local vault with Anvil's fake funded accounts. It uses the actual TapeOut processor code from the fork. It never broadcasts to X Layer. See `.env.example` for manual frontend configuration. Point the local config at the deployed vault address and its receipt block.
 
-## Mainnet continuation · December 5, 2026
+## Mainnet deployment and replay reference
 
-The owner authorized the rUSD deployment and essential verification under a total gas ceiling of **0.005 OKB**. The dedicated Foundry keystore is `revora-deployer`. Both official X Layer RPCs returned chain 196, **0.0005 OKB**, latest and pending nonce `0`, and empty signer code at block **77,718,748** for the funded signer below. GitHub `main` matched `5ed1ebefc100dfc382761aa734b554af2644515b`. The local Foundry broadcast manifests were for chain 31337. This is a preflight snapshot for the confirmed signer. Check live state again before signing.
+The original rUSD deployment and verification used a gas ceiling of **0.005 OKB**. The dedicated Foundry keystore is `revora-deployer`. Both official X Layer RPCs returned chain 196, **0.0005 OKB**, latest and pending nonce `0`, and empty signer code at block **77,718,748** for the funded signer below. GitHub `main` matched `5ed1ebefc100dfc382761aa734b554af2644515b`. The local Foundry broadcast manifests were for chain 31337. This is a preflight snapshot for the confirmed signer. Check live state again before signing.
 
 ```sh
-cd /home/sopski/projects/Revora
 export PATH="$HOME/.foundry/bin:$PATH"
 export REVORA_DEPLOYER_ADDRESS=0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f
 cast wallet address --account revora-deployer
 node scripts/live-settlement.mjs
 ```
 
-`cast` prompts in the owner's terminal. Confirm that its printed address matches `REVORA_DEPLOYER_ADDRESS`. Use the repository's pinned Solidity 0.8.28 artifacts. If a rebuild is needed on this machine, use `forge build --use /tmp/revora-solc-0.8.28`.
+`cast` prompts in the signer’s terminal. Confirm that its printed address matches `REVORA_DEPLOYER_ADDRESS`. Use the repository's pinned Solidity 0.8.28 artifacts. If a rebuild is needed on this machine, use `forge build --use /tmp/revora-solc-0.8.28`.
 
 The fee quote was 20,000,001 wei per gas. At that quote the 8,000,000-gas planning allowance with 20% price headroom is **0.000192000016 OKB**. The four role grants together allocate **0.000160000012 OKB** for gas from the same balance. Grants are transfers, and their transaction fees count toward aggregate gas. X Layer's fee oracle returned zero for the queried L1 data and operator fees. The broadcaster refreshes both fee components, checks the live balance and caps each transaction. Spend and balance figures here are from preflight.
 

@@ -1,3 +1,5 @@
 # Revora visual identity
 
-The December 4 owner correction superseded the original receipt-led visual direction. See [Design system](DESIGN-SYSTEM.md), [Reference research](DESIGN-REFERENCES.md) and [Visual QA](VISUAL-QA.md). The opposing-route mark is original to Revora and uses the new mineral-ink and oxide color system. The before screenshots are historical evidence. The existing video assets are preserved under the owner’s production pause.
+Revora uses charcoal surfaces, coral accents and an original opposing-route mark. The landing page leads with the refund problem and an interactive mainnet settlement ledger. The application uses grouped navigation, compact forms and readable financial records. The showcase uses Revora screen captures and preserves a manual, reduced-motion mode.
+
+[Design system](DESIGN-SYSTEM.md) · [References](DESIGN-REFERENCES.md) · [Visual verification](VISUAL-QA.md)

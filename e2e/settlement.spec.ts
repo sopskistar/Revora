@@ -72,6 +72,8 @@ test("landing, proof, responsive layout and reduced motion", async ({ page }) =>
   await expect(page.getByRole("region", { name: "How one payment settles" })).toBeVisible();
   await expect(page.getByText("$100", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Launch App" }).first()).toBeVisible();
+  await expect(page.getByRole("button", { name: "Watch Demo" })).toHaveCount(0);
+  await expect(page.locator("video")).toHaveCount(0);
   const story = page.getByRole("region", { name: "The hidden cost of shared revenue." });
   await expect(story.getByText("Originally ReturnSplit")).toBeAttached();
   await expect(story.getByRole("link", { name: "Stripe Connect" })).toHaveAttribute("href", "https://docs.stripe.com/api/transfer_reversals");

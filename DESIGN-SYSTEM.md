@@ -2,12 +2,12 @@
 
 | Layer | Treatment |
 | --- | --- |
-| Foundation | Warm paper `#f6f3ec`, mineral ink `#201e1b`, oxide `#a32c18`, signal coral `#f86b4f` |
-| Semantics | Dark technical plate for mechanism, coral reserve stroke, text plus color for operation status |
-| Typography | Self-hosted Instrument Serif for editorial hierarchy, Manrope for UI, system mono for hashes and code |
-| Layout | Capped responsive canvas, ruled sections, single-column mobile work areas and scrollable participant ledgers |
-| Controls | Native fields and buttons, visible focus, clear disabled and RPC states |
-| Motion | Ledger settlement animation keyed to a new order version, with short CSS transforms and reduced-motion fallback |
-| Identity | Preserved original opposing-route geometry. Mineral ink, oxide version and monochrome exports support light and dark placements |
+| Foundation | Charcoal canvas `#101019`, surface `#181924`, primary text `#f1edf4`, coral `#ff8b72` |
+| Semantics | Reserve and payout hues support explicit labels and amounts |
+| Typography | Self-hosted Manrope and system mono for hashes and code |
+| Layout | Responsive split landing, navigation rail on desktop, compact menu on phones, scrollable financial tables |
+| Controls | Native fields and buttons, visible focus and explicit pending, loading and RPC error states |
+| Motion | Ledger and perspective transitions, manual controls with reduced motion, passive scroll observation |
+| Identity | Original opposing-route mark with light and monochrome export variants |
 
-Use the diagram for relationships. Use a linked receipt, address or event for every confirmed financial claim.
+Every confirmed financial claim links to a receipt, address, event or reproducible evidence.

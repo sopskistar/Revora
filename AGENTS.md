@@ -1,6 +1,6 @@
 # Revora
 
-Revora is reserve-backed revenue settlement for digital-product marketplaces. Revenue flows both ways. Preserve the original brief in MASTER-BUILD.md and keep work within the agreed scope.
+Revora is reserve-backed revenue settlement for digital-product marketplaces. Preserve the original brief in MASTER-BUILD.md and keep work within the agreed scope.
 
 ## Resume
 
@@ -18,13 +18,11 @@ Read MASTER-BUILD.md, PRODUCT.md, ARCHITECTURE.md, BUILD-STATUS.md, MASTER-COMPL
 - Run `node --test tests/*.test.mjs` for the reference model once present, `forge test` for contracts and project scripts for frontend checks once defined. Update TEST-EVIDENCE.md with actual commands and results.
 - Commit verified milestones and push normally if the configured permissions allow it. The official submission requires the user's explicit authorization.
 
-## December 4 continuation
+## Release requirements
 
-- The owner rejected the previous visual direction and withdrew the illustrative Settlement Lab requirement. Keep financial data tied to actual records and label all fork evidence.
-- Consult the Creative Studio master direction at `~/hackathon-creative-studio/MASTER-CREATIVE-DIRECTION.md`. OpenRail and Pokter are craftsmanship references. Preserve original Revora artwork and the distinct product domain.
-- The final mainnet demo video is authorized once mainnet deployment, meaningful TapeOut verification, financial acceptance and frontend acceptance have passed. Preserve existing video assets until that gate.
-- Mainnet writes require the owner to confirm the dedicated funded signer. Total authorized essential gas remains 0.005 OKB. Prefer an interactive encrypted keystore and no plaintext password file.
-- Do not submit the official form.
+- Use genuine settlement records and label local, fork and mainnet evidence.
+- Use approved media only for the public demo. Submission requires explicit authorization.
+- Live transactions require separate authorization. Use encrypted signers and keep credentials outside the repository.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

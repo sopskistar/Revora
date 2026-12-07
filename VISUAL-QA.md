@@ -1,36 +1,8 @@
 # Visual QA
 
-## Before and after
+## Historical screenshots
 
-- [Prior landing, desktop](evidence/design/before/baseline-desktop.png) and [phone](evidence/design/before/baseline-mobile.png).
-- Redesigned landing: [1920](evidence/design/after/landing-desktop-wide.png), [1440](evidence/design/after/landing-desktop.png), [768](evidence/design/after/landing-tablet.png), [390](evidence/design/after/landing-mobile.png), [360](evidence/design/after/landing-mobile-small.png).
-- Order states, explicitly labeled local fork: [agreement builder](evidence/design/after/agreement-desktop.png), [funded checkout](evidence/design/after/checkout-funded.png), [refund preview](evidence/design/after/refund-preview.png), [unsafe withdrawal](evidence/design/after/unsafe-withdrawal-desktop.png), [public explorer](evidence/design/after/explorer-desktop.png), [inspector desktop](evidence/design/after/inspector-desktop.png), [tablet](evidence/design/after/inspector-tablet.png), [phone](evidence/design/after/inspector-mobile.png), [settled](evidence/design/after/inspector-final-desktop.png).
-
-The previous hero devoted half its width to an invented example. The new opener uses a full-width, unnumbered technical illustration. Typography and white space establish hierarchy, while the vault-derived ledger and receipt timeline carry actual financial evidence in the application. The new operational screens replace bordered cards with horizontal rules. The older landing fit more explanation within its first panel. The revised diagram communicates the relationship between funds earlier, with the detailed terms on the real order.
-
-## Critique and changes
-
-- Hallmark source scan reported zero failures. The transaction confirmation finding is a static-analysis false positive because the wallet waits for a successful receipt. Form gaps intentionally differ from editorial section spacing. Optional Puppeteer render support was unavailable. Chromium captured the actual implementation.
-- Impeccable's detector flagged Instrument Serif under an overused-font rule whose reason lists other faces. The manual review retained the existing distinctive display face, then refined mobile navigation into balanced rows and the receipt and focus states. No independent numeric critique score was assigned.
-- Browser review caught a duplicate React key on two live settlement siblings when financial changes animated, and the refinements use separately keyed financial quantities. The screenshot capture moves focus away from the skip link only after independently testing it.
-- The geometric SVG uses one prop-free asset with no animation or chart dependency. Live confirmation uses short opacity and transform transitions, with reduced motion enabled in the browser layout test. Numeric amounts and textual status remain legible without the chart's color.
-- The desktop ledger uses a horizontal scrolling region at phone width rather than clipping fields. The public log reads use a bounded page size to respect both official RPCs' 100-block range limit. No synthetic performance score was assigned.
-
-## Reference captures
-
-OpenRail landing, mobile, workspace, docs and proof rendered in Chromium. Pokter landing, discovery, public proof, workspace and developer guide rendered in Chromium. All five shared image links rendered in Chromium after the web connector returned errors. Research captures are local under `evidence/design/research/` and are excluded from publication. The [reference notes](DESIGN-REFERENCES.md) link the original sources.
-
-The [public proof capture](evidence/design/after/proof-public-desktop.png) shows a successful real RPC read on chain 196 and the still-unconfigured settlement vault. The public smoke test loaded all seven routes without signing in.
-
-Studio guidance used in this pass: Hallmark for the redesign sweep, Impeccable for craft and detection, UI UX Pro Max for table and touch guidance, Anthropic Frontend Design and Premium UI Design for hierarchy and reference comparison, Brand Identity Studio for the asset variants, Frontend Motion Design for the confirmed-ledger transition, Frontend Visual QA for browser captures, and Design System for the semantic tokens. The independent Impeccable agent critique was not run. The installed source detector was run and the rendered screens were reviewed manually.
-
-## December 5 render acceptance
-
-The live landing was captured in Chromium at 1920, 1440, 768, 390 and 360 pixels. The public smoke test passed all seven routes and found no document overflow with reduced motion enabled. [Public browser evidence](evidence/design/acceptance/public-browser.json)
-
-Hallmark's render tier flagged 127 words in a single scroll viewport and a wrapping proof link on the public landing. The refinement tightened the explanatory copy and shortened the link while preserving the editorial layout and payment diagram. Rechecking the fully loaded local static export returned **0 failures, 4 reflexes and 4 warnings**. Both local font files loaded. The copy warning fell to 92 words and the wrapping finding cleared. Hallmark reads the diagram outside its hero-content measurement, so the screenshot shows the dark diagram occupying the area that the tool reports as whitespace. The compact proof section, editorial spacing and short page remain deliberate.
-
-The revised layout was captured at the same five sizes. [Desktop](evidence/design/acceptance/refined/landing-1440.png) · [Tablet](evidence/design/acceptance/refined/landing-768.png) · [Mobile](evidence/design/acceptance/refined/landing-360.png). These captures are from the verified local export. Vercel published the same revision. Live contract configuration remains pending. Independent Impeccable review awaits consent for its two reviewer agents.
+The historical Revora captures show earlier revisions and isolated fork states. Network labels and original evidence remain available for reproducibility. See the [current release screenshots](docs/screenshots/) for the public frontend.
 
 ## Mainnet evidence routes · December 5
 
@@ -54,15 +26,9 @@ The browser-only failure fixture confirmed loading, RPC failure, index refresh, 
 
 [Browser report](evidence/design/five-mainnet-settlements/browser.json) · [Overview](evidence/design/five-mainnet-settlements/settlements-1440.png) · [Reserve proof desktop](evidence/design/five-mainnet-settlements/reserve-1440.png) · [Tablet](evidence/design/five-mainnet-settlements/reserve-768.png) · [Phone](evidence/design/five-mainnet-settlements/reserve-390.png)
 
-## OpenRail frontend review · December 6
+## Responsive frontend verification
 
-OpenRail was the sole visual reference for this pass. Chromium inspected the landing page and application. Frame extraction at three-second intervals covered both supplied recordings, with an additional half-second contact sheet for the rotating screen sequence. The application uses a left rail, grouped navigation and denser financial surfaces. The landing page uses a split opening, an interactive settlement ledger and a scroll-driven perspective sequence with seven captures of Revora itself.
-
-Agreement #1 is presented in three states from the verified mainnet evidence. The phase controls move the refund and withdrawal indicators and resize the beneficiary entitlement bars. The showcase angles the outgoing and incoming Revora screens around the reading plane. On smaller screens and with reduced motion, navigation stays manual and does not pin the viewport. No user wallet is needed to inspect the showcase.
-
-The frontend design and Premium UI Design guidance informed composition and hierarchy. UI/UX Pro Max was used for reduced motion and interaction research. Frontend Motion Design and Design System guided the transition and theme tokens. Hallmark and Impeccable informed the craft review. Frontend Visual QA was applied through Chromium screenshots at desktop, tablet and phone widths. Creative Studio guidance was applied to the design and review workflow.
-
-The existing production checkpoint is `2a686053cd775b348d5e1a9a1115148b3d241f76`. The redesigned branch is an owner-review preview. All published protocol facts continue to come from the [verified mainnet evidence](evidence/xlayer-mainnet-verification.json). The seven compressed product captures are in [public/showcase](public/showcase/). OpenRail research captures are for private comparison.
+The application uses grouped navigation, compact financial forms and a ledger-driven landing page. The showcase presents seven actual Revora screens through perspective transitions. It supports manual navigation with reduced motion.
 
 The production export passed Chromium verification for nine routes, five genuine settlement and inspector histories, and all 44 linked operation hashes, blocks and timestamps. Browser fixtures exercised loading, empty, RPC error and history retry states, then recovered using genuine reads. All five model tests, all 28 Solidity tests and the verifier for the 14 published defensive cases passed.
 

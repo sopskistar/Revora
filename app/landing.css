@@ -175,3 +175,8 @@
   .proof-balance, .proof-numbers { grid-template-columns: 1fr 1fr; }
   .landing-close { align-items: flex-start; flex-direction: column; }
 }
+.demo-dialog { width: min(calc(100% - 1.5rem), 62rem); max-height: calc(100% - 1.5rem); padding: clamp(.8rem, 2vw, 1.25rem); border: 1px solid var(--edge); border-radius: .8rem; background: var(--sheet); color: var(--ink); }
+.demo-dialog::backdrop { background: #07070cdd; }
+.demo-dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: .65rem; margin-bottom: .85rem; }
+.demo-dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 72svh; background: var(--paper); }
+.demo-dialog .inline-link { font-size: .82rem; }

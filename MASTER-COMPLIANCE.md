@@ -1,14 +1,10 @@
-# Master directive checkpoint
+# Release verification
 
-The original MASTER-BUILD.md is preserved. The December 4 correction replaces the previous visual direction and excludes fictional operational financial activity. The test fixture remains in local automated tests and explicitly labeled original fork artifacts.
-
-| Requirement | Current evidence |
+| Area | Evidence |
 | --- | --- |
-| Existing vault financial mechanism | Existing Solidity and upstream integration preserved |
-| Actual product | Merchant agreement builder, buyer checkout, refund actions and participant withdrawals use the vault |
-| Public evidence | Break Revora publishes the reproducible casebook. Live Settlements and the inspector read the verified mainnet vault |
-| Genuine stablecoin | Circle native USDC reviewed in the existing architecture. See DEPLOYMENT.md and TEST-EVIDENCE.md |
-| Signer and deployment | Both mainnet contracts and all five settlements verified. Aggregate fees were 0.000225764250813686 OKB within the 0.005 OKB ceiling |
-| Design and responsive verification | DESIGN-REFERENCES.md, DESIGN-SYSTEM.md, VISUAL-QA.md |
-| Video | Await the owner’s review of the completed production application before recording the final video. One professional male narrator throughout |
-| Hackathon form | Owner submission only |
+| Financial mechanism | [Architecture](ARCHITECTURE.md) and [contract tests](TEST-EVIDENCE.md) |
+| Product workflows | Merchant agreement, buyer checkout, refund, beneficiary withdrawal and reconciliation in the [browser tests](e2e/settlement.spec.ts) |
+| Live records | [Five verified X Layer settlements](LIVE-SETTLEMENTS.md), with 50 receipts and 10 Cerebr authorizations |
+| Defensive tests | [Break Revora casebook](ATTACKS.md), including local and pinned-fork evidence |
+| Token scope | Public vault uses unbacked rUSD. Native USDC is covered by an isolated fork test. [Deployment details](DEPLOYMENT.md) |
+| Frontend | [Visual QA](VISUAL-QA.md) and [release checklist](SUBMISSION.md) |
