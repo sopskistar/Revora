@@ -8,7 +8,7 @@ Revora keeps refunds funded when a digital marketplace sale pays multiple earner
 
 **Live on X Layer mainnet.** The five settled orders use unbacked rUSD for protocol validation. They represent demonstration activity.
 
-[Live application](https://revora-six-sand.vercel.app/) · [Interactive Demo](https://revora-six-sand.vercel.app/demo/) · [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Break It](https://revora-six-sand.vercel.app/attacks/) · [Protocol Proof](https://revora-six-sand.vercel.app/proof/)
+[Watch the narrated demo (2:57)](https://youtu.be/bVLE7p7pc_A) · [Live application](https://revora-six-sand.vercel.app/) · [Interactive Demo](https://revora-six-sand.vercel.app/demo/) · [Live Settlements](https://revora-six-sand.vercel.app/settlements/) · [Break It](https://revora-six-sand.vercel.app/attacks/) · [Protocol Proof](https://revora-six-sand.vercel.app/proof/)
 
 ![Revora production home with the payment ledger and Try Demo action](docs/screenshots/landing.webp)
 

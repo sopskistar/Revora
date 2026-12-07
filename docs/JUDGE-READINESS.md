@@ -36,7 +36,7 @@ The project is a mainnet-validated hackathon MVP. The public judge path is [Inte
 | Five-minute guide, architecture, evidence and verification | Met | Five numbered checks, read-only commands, implementation table and direct receipt links. [README](../README.md) |
 | Security, commercial potential and honest limitations | Met | Recorded defensive cases, processor dependency, MVP constraints and a proposed fee model. [README](../README.md) |
 | Verbatim approved narration | Met | [Approved script](../video/MAINNET-NARRATION.md) |
-| Five-second opening, documented research and working product footage | Partially met | The opening, captured primary sources and final product shot list are prepared. Private video delivery and owner review complete this gate. [Storyboard](../video/MAINNET-STORYBOARD.md) |
-| Financial outcomes, TapeOut, target users and business model in video | Partially met | Evidence and approved narration are in place. The final cut is under private production. [Storyboard](../video/MAINNET-STORYBOARD.md) |
-| One consistent narrator and duration | Partially met | Private production includes one voice and FFprobe runtime verification. The official recommendation is three minutes or less. [Event rules](https://web3.okx.com/xlayer/build-x-series) |
-| Public submission links | Partially met | App, source, proofs and records are public. The video URL follows owner review and publication authorization. The official form requires sign-in and separate submission authorization. [Submission draft](../HACKATHON-SUBMISSION.md) |
+| Five-second opening, documented research and working product footage | Met | The approved cut opens with Revora’s payment flow, then uses primary-source documentation and production browser captures. [Video](https://youtu.be/bVLE7p7pc_A) |
+| Financial outcomes, TapeOut, target users and business model in video | Met | The video covers Agreements #1 and #5, Cerebr integration and the proposed commercial model. [Video](https://youtu.be/bVLE7p7pc_A) |
+| One consistent narrator and duration | Met | The approved cut uses one narrator and runs 2:57.301. [Video](https://youtu.be/bVLE7p7pc_A) |
+| Public submission links | Met | App, source, proofs, records and the video are publicly linked. The owner supplies the signed-in form submission. [Submission draft](../HACKATHON-SUBMISSION.md) |

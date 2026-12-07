@@ -14,7 +14,7 @@ The previous public source revision is `2a686053cd775b348d5e1a9a1115148b3d241f76
 
 ## Verification and media
 
-Use the [test commands](../README.md#run-locally), [browser checklist](../VISUAL-QA.md) and [read-only mainnet evidence](../LIVE-SETTLEMENTS.md). The demo player is enabled at build time only when approved public video and poster URLs are configured. [Media publication](../video/README.md#publish-approved-mainnet-media)
+Use the [test commands](../README.md#run-locally), [browser checklist](../VISUAL-QA.md) and [read-only mainnet evidence](../LIVE-SETTLEMENTS.md). The approved video is available through the landing-page modal. Playback starts from YouTube’s own controls. [Media publication](../video/README.md#publish-approved-mainnet-media)
 
 ## December 7 production checkpoint
 
@@ -22,4 +22,4 @@ The redesigned application shipped from `main` at `22c6effe0fa1143db25b6fb98f542
 
 A fresh unauthenticated browser passed all nine routes, all five settlement and inspector records, 44 operation links and timestamps, and viewport checks at 1440, 768 and 390 pixels. The landing copy, research destinations, product carousel and README screenshots matched production. The temporary review branch was deleted locally and on GitHub after verification. Controlled browser fault injection verified loading, RPC failure, independent history retry, index refresh and empty results. Actual wallet writes were covered in the existing two passing isolated-fork Playwright scenarios. [Public verification report](../evidence/design/five-mainnet-settlements/browser-release-2026-12-07.json) · [Test evidence](../TEST-EVIDENCE.md)
 
-The owner-approved narration is in [MAINNET-NARRATION.md](../video/MAINNET-NARRATION.md). The [storyboard](../video/MAINNET-STORYBOARD.md) and [submission draft](../HACKATHON-SUBMISSION.md) are ready for the next approval gates. Full video production follows inspection of the public site and the owner's render authorization. Watch Demo stays hidden until an approved video and poster are configured. Publishing the video and sending the official form require separate authorization. The [official event page](https://web3.okx.com/xlayer/build-x-series) lists December 7, 2026 at 23:59 UTC (December 8 at 00:59 WAT). The [official form](https://forms.gle/EoDNbxQ65dev1wFd9) returned HTTP 401 without sign-in.
+At that production checkpoint, the owner-approved narration was in [MAINNET-NARRATION.md](../video/MAINNET-NARRATION.md). The [storyboard](../video/MAINNET-STORYBOARD.md) and [submission draft](../HACKATHON-SUBMISSION.md) were prepared for review. The media release and the owner’s signed-in form submission were separate steps. The [official event page](https://web3.okx.com/xlayer/build-x-series) lists December 7, 2026 at 23:59 UTC (December 8 at 00:59 WAT). The [official form](https://forms.gle/EoDNbxQ65dev1wFd9) returned HTTP 401 without sign-in.

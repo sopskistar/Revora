@@ -102,3 +102,8 @@ The approval, refunds and withdrawals in the Foundry tests executed on a fork. T
 - `npm run build` exported all ten public routes. The judge browser regression checked both complete replays and matched all 21 displayed transaction hashes and balance snapshots, validated the landing navigation order and tested keyboard advancement and reduced motion at four viewport widths. [Browser verifier](scripts/verify-judge-browser.mjs)
 - `node scripts/verify-replay.mjs` independently matched all historical balances and receipts against both official X Layer RPCs and reconciled funded steps with the accounting model. The README commands reproduced the circuit truth table at the pinned block on both endpoints. [Replay evidence](evidence/xlayer-mainnet-replay.json)
 - All five accounting checks and the 28-test Foundry suite with isolated fork coverage passed. The existing security verifier replayed all 14 published defensive cases. [Defensive casebook](ATTACKS.md)
+
+## Approved video release
+
+- The production build exported all ten application routes. The five accounting model checks passed.
+- Signed-out YouTube oEmbed returned the owner-approved Revora video and official embed source. The landing modal uses the approved Revora poster, defers third-party loading until requested, and leaves YouTube autoplay disabled. The browser verifier covers the modal’s keyboard entry, Escape dismissal, focus restoration, and separate Try Demo and Break It links.

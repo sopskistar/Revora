@@ -13,7 +13,7 @@ Revora keeps capped buyer refunds funded while a digital marketplace pays multip
 | Public security evidence | Fixed local and pinned-fork checks, JSON and Markdown, and an independent execution replay |
 | Essential mainnet lifecycle | All five settlements, 50 successful receipts, 10 Cerebr authorizations and final wallet balances independently verified across both official RPCs |
 | Production acceptance | All five public settlement records and inspector pages passed production checks with 44 operation links and UTC timestamps across desktop, tablet and phone. [December 7 production check](evidence/design/five-mainnet-settlements/browser-release-2026-12-07.json) |
-| Final video | Production is public and private rendering is authorized. The finished video requires owner review before publication |
-| Official submission | Requires release approval |
+| Final video | The owner approved the final 2:57 walkthrough. [Public video](https://youtu.be/bVLE7p7pc_A) |
+| Official submission | Owner submits through the official form |
 
 The final video plan targets 2:48. [Storyboard and sources](video/MAINNET-STORYBOARD.md) · [Narration](video/MAINNET-NARRATION.md) Its local-fork predecessor is preserved under `evidence/video/` and is labeled as fork evidence. Use the final mainnet receipts and verified security page in the new cut. Provide editable Remotion source and a verified MP4 export.

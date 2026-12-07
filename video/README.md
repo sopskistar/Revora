@@ -16,4 +16,4 @@ Scene durations, headings, captions and narration are in scenes.json. See STORYB
 
 ## Publish approved mainnet media
 
-Set `REVORA_DEMO_APPROVED=1`, `REVORA_DEMO_VIDEO_URL`, and `REVORA_DEMO_POSTER_URL` in the Vercel build environment only after approval. Use a public MP4 and thumbnail on HTTPS or under this site’s public root. Set `REVORA_DEMO_CAPTIONS_URL` for an English WebVTT track. When captions are configured, serve both media and captions with CORS headers if hosted on another origin. Rebuild, then verify public playback, captions, fullscreen and the thumbnail before adding a Watch Demo link to the README.
+The approved [mainnet walkthrough](https://youtu.be/bVLE7p7pc_A) is linked from the landing-page Watch Demo modal and the README. The modal loads the YouTube player on demand and uses the exported Revora poster.

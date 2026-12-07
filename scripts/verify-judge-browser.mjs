@@ -51,7 +51,16 @@ try {
   await page.waitForURL('**/attacks/');
   await page.getByRole('heading', { name: '14 of 14 outcomes matched' }).waitFor();
   await visit('/');
-  assert.equal(await page.getByText('Watch Demo', { exact: true }).count(), 0);
+  const watch = page.getByRole('button', { name: 'Watch Demo' });
+  await watch.waitFor();
+  assert.equal(await page.locator('.demo-screen iframe').count(), 0);
+  await watch.press('Enter');
+  const dialog = page.getByRole('dialog', { name: 'Revora product demo' });
+  await dialog.waitFor();
+  assert.equal(await dialog.getByRole('link', { name: 'Watch on YouTube' }).getAttribute('href'), 'https://youtu.be/bVLE7p7pc_A');
+  await dialog.getByRole('button', { name: 'Close' }).press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  assert.ok(await watch.evaluate((button) => document.activeElement === button));
   await page.getByRole('link', { name: 'Try Demo' }).click();
   await page.waitForURL('**/demo/');
 
