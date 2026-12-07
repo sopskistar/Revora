@@ -1,7 +1,7 @@
 .landing { --content: 86rem; }
 .landing-header { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.landing-header nav { display: flex; gap: clamp(.9rem, 2.8vw, 2.3rem); font-size: .86rem; }
-.landing-header nav a { color: var(--ink-muted); text-decoration: none; transition: color var(--duration); }
+.landing-header nav { display: flex; gap: clamp(.65rem, 2.1vw, 1.8rem); font-size: .86rem; }
+.landing-header nav a { white-space: nowrap; color: var(--ink-muted); text-decoration: none; transition: color var(--duration); }
 .landing-header nav a:hover { color: var(--ink); }
 .landing .button { padding-inline: 1.15rem; min-height: 3rem; gap: .65rem; border-radius: 2rem; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(1.4rem, 4.5vw, 4.5rem); align-items: center; padding-block: clamp(4.1rem, 10vw, 9rem) clamp(4.5rem, 7vw, 7rem); }
@@ -154,6 +154,12 @@
   .screen-plane { width: 69%; }
   .screen-space { height: clamp(13rem, 45vw, 28rem); }
 }
+@media (max-width: 740px) {
+  .landing-header { flex-wrap: wrap; gap: .45rem; padding-block: .78rem; }
+  .landing-header nav { order: 3; width: 100%; justify-content: space-between; gap: .1rem .45rem; flex-wrap: wrap; font-size: .75rem; }
+  .landing-header nav a { display: inline-grid; align-items: center; min-height: 2.75rem; }
+  .landing-header > .button { min-height: 2.65rem; }
+}
 @media (max-width: 660px) {
   .hero, .landing-technical, .feature-spread { grid-template-columns: minmax(0,1fr); }
   .hero { padding-block: 2.3rem 3.2rem; }
@@ -161,10 +167,6 @@
   .hero-lead { margin-block: .9rem 1.15rem; }
   .hero-flag { margin-bottom: 1rem; }
   .hero-ledger { margin-top: .55rem; }
-  .landing-header { flex-wrap: wrap; gap: .45rem; padding-block: .78rem; }
-  .landing-header nav { order: 3; width: 100%; justify-content: space-between; gap: .45rem; font-size: .75rem; }
-  .landing-header nav a { display: inline-grid; align-items: center; min-height: 2.55rem; }
-  .landing-header > .button { min-height: 2.65rem; }
   .provenance-rail > div { justify-content: start; gap: .35rem 1rem; }
   .provenance-rail .caption { width: 100%; }
   .provenance-rail a { font-size: .76rem; min-height: 1.75rem; }

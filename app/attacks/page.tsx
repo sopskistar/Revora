@@ -7,7 +7,7 @@ const repo = "https://github.com/sopskistar/Revora/blob/main/";
 
 export default function BreakRevora() {
   const matched = report.results.filter(({ result }) => result === "matched").length;
-  return <AppShell screen="attacks" title="Break Revora" introduction="We challenged Revora's refund reserves, settlement accounting and withdrawal authorization. Explore what was tested, what actually happened and the evidence behind every outcome.">
+  return <AppShell screen="attacks" title="Break Revora" introduction="We challenged Revora's refund reserves, settlement accounting and withdrawal authorization. Inspect recorded local and isolated-fork tests of Revora’s financial safeguards.">
     <section className="evidence-plate" aria-labelledby="evidence-run-heading">
       <div>
         <p className="evidence-kicker">Defensive verification run</p>
@@ -25,18 +25,21 @@ export default function BreakRevora() {
         <h2 id="casebook-heading">The casebook</h2>
         {report.results.map((row) => <article key={row.id} id={row.id} className="evidence-case">
           <div className="evidence-meta"><span>{row.layer}</span><span>{row.environment}</span></div>
-          <h3>{row.title}</h3>
-          <p>{row.objective}</p>
+          <h3><a href={`#${row.id}`}>{row.title}</a></h3>
+          <p><strong>Attempt</strong> {row.objective}</p>
           <p className="evidence-result"><strong>{row.result === "matched" ? "Observed" : row.result === "unexpected" ? "Unexpected outcome" : "Unverified"}</strong> {row.actual}</p>
           <details>
             <summary>Open technical evidence</summary>
             <dl className="detail-list">
               <div><dt>Financial state</dt><dd>{row.state}</dd></div>
+              <div><dt>Rule under test</dt><dd>{row.layer}</dd></div>
               <div><dt>Expected outcome</dt><dd>{row.expected}</dd></div>
               <div><dt>Evidence integrity</dt><dd>{row.result === "matched" ? "Matched recorded execution. The verifier replays this assertion and checks source digests." : "Needs investigation."}</dd></div>
               <div><dt>Run scope</dt><dd>{row.environment}{row.forkBlock ? ` · pinned block ${row.forkBlock.toLocaleString("en-US")}` : " · disposable contract fixture"}. No public transaction hash.</dd></div>
             </dl>
+            <h4>Reproduce in Foundry</h4>
             <pre><code>{row.reproduction}</code></pre>
+            <h4>Protection and test source</h4>
             <ul className="evidence-sources">{row.sources.map((source) => <li key={source}><a href={`${repo}${source}`}>{source}</a></li>)}</ul>
           </details>
         </article>)}
@@ -50,7 +53,7 @@ export default function BreakRevora() {
           <dt>Confirmed X Layer mainnet</dt><dd>Broadcast operations are linked from the settlement evidence.</dd>
         </dl>
         <p>These scenarios cover specific financial and authorization rules. Revora has no independent audit.</p>
-        <div className="evidence-sources"><a href={`${repo}ATTACKS.md`}>Read the evidence report</a><a href={paths.settlements}>Open live settlements</a></div>
+        <div className="evidence-sources"><a href={`${repo}ATTACKS.md`}>Read the evidence report</a><a href={paths.demo}>Replay a mainnet settlement</a><a href={paths.settlements}>Open live settlements</a></div>
       </aside>
     </div>
   </AppShell>;

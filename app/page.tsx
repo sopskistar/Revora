@@ -76,7 +76,7 @@ export default function Home() {
     <header className="landing-header wide">
       <Brand />
       <nav aria-label="Primary">
-        <a href="#how">How it works</a><a href="#product-screens">Product</a><a href="/settlements/">Settlements</a><a href="/proof/">Proof</a>
+        <a href="#how">How it works</a><a href="/demo/">Demo</a><a href="#product-screens">Product</a><a href="/settlements/">Settlements</a><a href="/proof/">Proof</a><a href="/attacks/">Break It</a>
       </nav>
       <a href="/workspace/" className="button">Launch App <Arrow diagonal /></a>
     </header>
@@ -87,7 +87,7 @@ export default function Home() {
           <h1>Split the revenue.<br /><em>Share the refund.</em></h1>
           <p className="hero-lead">When a sale has multiple earners, the merchant shouldn’t carry the whole refund. Revora protects refundable funds and adjusts everyone’s earnings when money goes back to the buyer.</p>
           <div className="hero-actions">
-            <a href="/workspace/" className="button">Launch App <Arrow diagonal /></a>
+            <a href="/demo/" className="button">Try Demo <Arrow /></a>
             <a href="/settlements/" className="button secondary">Live Settlements <Arrow /></a>
             {demo && <DemoPlayer {...demo} />}
           </div>
@@ -149,7 +149,7 @@ export default function Home() {
       </section>
       <section className="wide landing-section landing-technical">
         <div className="section-heading"><p className="caption">Withdrawal authorization</p><h2>Every payout has a limit.</h2></div>
-        <div><p>Programmable refund-aware revenue settlement infrastructure powered by TapeOut and X Layer. Protect customer refunds, distribute revenue fairly, and prevent underfunded refund obligations.</p><p>Each order combines a committed refund liability with verifiable entitlements and an enforced withdrawal limit. TapeOut’s Cerebr circuit combines the entitlement and reserve checks. The X Layer vault independently enforces both and performs the accounting.</p><div className="button-row"><a href="/proof/" className="inline-link">Verify the proof <Arrow /></a><a href="/attacks/" className="inline-link">Break Revora <Arrow /></a></div></div>
+        <div><p>Programmable refund-aware revenue settlement infrastructure powered by TapeOut and X Layer. Protect customer refunds, distribute revenue fairly, and prevent underfunded refund obligations.</p><p>Each order combines a committed refund liability with verifiable entitlements and an enforced withdrawal limit. TapeOut’s Cerebr circuit combines the entitlement and reserve checks. The X Layer vault independently enforces both and performs the accounting.</p><div className="button-row"><a href="/proof/" className="inline-link">Verify the proof <Arrow /></a><a href="/attacks/" className="inline-link">Break It <Arrow /></a></div></div>
       </section>
       <section className="wide landing-section landing-close">
         <div><h2>Share revenue with refund protection.</h2><p>For affiliate platforms, creator marketplaces, and digital-product stores.</p></div>

@@ -1,0 +1,734 @@
+[
+  {
+    "orderId": "5",
+    "settlementId": "05",
+    "terms": {
+      "payment": "100000000",
+      "cap": "20000000",
+      "refundBy": "1797120732",
+      "shares": [
+        7000,
+        3000
+      ],
+      "participants": [
+        "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+        "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750"
+      ]
+    },
+    "steps": [
+      {
+        "label": "Settlement 05: agreement",
+        "hash": "0x5d01318f2499858921933929e8532718ef013f7f1d085e1cc52a4fdc97c55cd8",
+        "block": "77746909",
+        "timestamp": "1796515945",
+        "status": "success",
+        "target": "vault",
+        "kind": "AgreementCreated",
+        "amount": "0",
+        "authorization": null,
+        "funded": false,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "70000000",
+          "30000000"
+        ],
+        "available": [
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Settlement 05: approval",
+        "hash": "0xbb04c8c7534abe68ae1c916706ae2881de5db1e8e59da4cbfd9ea191f83073fd",
+        "block": "77746931",
+        "timestamp": "1796515967",
+        "status": "success",
+        "target": "asset",
+        "kind": "Asset",
+        "amount": "0",
+        "authorization": null,
+        "funded": false,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "70000000",
+          "30000000"
+        ],
+        "available": [
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Settlement 05: payment",
+        "hash": "0xd6c6cda6d84f6880bff3f8c5ef563349fc7b01bce86a87c0f30fef5d7e0dd318",
+        "block": "77746948",
+        "timestamp": "1796515984",
+        "status": "success",
+        "target": "vault",
+        "kind": "OrderFunded",
+        "amount": "100000000",
+        "authorization": null,
+        "funded": true,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "100000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "70000000",
+          "30000000"
+        ],
+        "available": [
+          "56000000",
+          "24000000"
+        ],
+        "paid": [
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Settlement 05: first-withdrawal",
+        "hash": "0xd60f69df4f2f03a753bc4e20ee74c85b3a4f9eb8ff889f72864f824aded0ad6e",
+        "block": "77746977",
+        "timestamp": "1796516013",
+        "status": "success",
+        "target": "vault",
+        "kind": "Withdrawal",
+        "amount": "56000000",
+        "authorization": {
+          "input": 3,
+          "output": 1,
+          "circuit": 1
+        },
+        "funded": true,
+        "refunded": "0",
+        "withdrawn": "56000000",
+        "vault": "44000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "70000000",
+          "30000000"
+        ],
+        "available": [
+          "0",
+          "24000000"
+        ],
+        "paid": [
+          "56000000",
+          "0"
+        ]
+      },
+      {
+        "label": "Settlement 05: refund-1",
+        "hash": "0x682770d1da97761dd2ed86f7a92471a446a3fdb041132f875817838f8c80a5da",
+        "block": "77747000",
+        "timestamp": "1796516036",
+        "status": "success",
+        "target": "vault",
+        "kind": "Refunded",
+        "amount": "20000000",
+        "authorization": null,
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "56000000",
+        "vault": "24000000",
+        "obligation": "0",
+        "adjusted": [
+          "56000000",
+          "24000000"
+        ],
+        "available": [
+          "0",
+          "24000000"
+        ],
+        "paid": [
+          "56000000",
+          "0"
+        ]
+      },
+      {
+        "label": "Settlement 05: close-protection",
+        "hash": "0x99afff2043a9dd5c3c6ff9e2e20e60fc7c3ff21b04cfd17e78b5a2ba32bb2611",
+        "block": "77747012",
+        "timestamp": "1796516048",
+        "status": "success",
+        "target": "vault",
+        "kind": "ProtectionClosed",
+        "amount": "0",
+        "authorization": null,
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "56000000",
+        "vault": "24000000",
+        "obligation": "0",
+        "adjusted": [
+          "56000000",
+          "24000000"
+        ],
+        "available": [
+          "0",
+          "24000000"
+        ],
+        "paid": [
+          "56000000",
+          "0"
+        ]
+      },
+      {
+        "label": "Settlement 05: withdraw-affiliate",
+        "hash": "0x586f4e971b14274c694ea0a901c22e9a4485f9863a65bba34f069f3feaefc7d9",
+        "block": "77747047",
+        "timestamp": "1796516083",
+        "status": "success",
+        "target": "vault",
+        "kind": "Withdrawal",
+        "amount": "24000000",
+        "authorization": {
+          "input": 3,
+          "output": 1,
+          "circuit": 1
+        },
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "80000000",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "56000000",
+          "24000000"
+        ],
+        "available": [
+          "0",
+          "0"
+        ],
+        "paid": [
+          "56000000",
+          "24000000"
+        ]
+      },
+      {
+        "label": "Settlement 05: settle",
+        "hash": "0xd581a57986b0cd50374277db53242695b50eddd129628f4a7708b48550ada7d7",
+        "block": "77747061",
+        "timestamp": "1796516097",
+        "status": "success",
+        "target": "vault",
+        "kind": "Settled",
+        "amount": "0",
+        "authorization": null,
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "80000000",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "56000000",
+          "24000000"
+        ],
+        "available": [
+          "0",
+          "0"
+        ],
+        "paid": [
+          "56000000",
+          "24000000"
+        ]
+      }
+    ]
+  },
+  {
+    "orderId": "1",
+    "settlementId": "02",
+    "terms": {
+      "payment": "100000000",
+      "cap": "40000000",
+      "refundBy": "1797097937",
+      "shares": [
+        7000,
+        1500,
+        1000,
+        500
+      ],
+      "participants": [
+        "0x15E3478176C66E65C3EB84EF9c05B74DA93D9A8f",
+        "0x5f6F9D7eAb5530a7775f9788Ae8EF44359ac7750",
+        "0xdeC36b9B3A700efa3D60c383Dc6d02535b94Dece",
+        "0x3C0E51f9731c332A73d9B3c45a2F3805D91D8C79"
+      ]
+    },
+    "steps": [
+      {
+        "label": "Create agreement",
+        "hash": "0xf6a3be7c9fdaa42e3114961e7b0aed3327c895a078ef81fa3326470afda01876",
+        "block": "77724183",
+        "timestamp": "1796493219",
+        "status": "success",
+        "target": "vault",
+        "kind": "AgreementCreated",
+        "amount": "0",
+        "authorization": null,
+        "funded": false,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Claim demonstration rUSD",
+        "hash": "0x3befb933f9f9f959346900f4a222dbd157a89c95683dd1d19884ab60155e18b0",
+        "block": "77733958",
+        "timestamp": "1796502994",
+        "status": "success",
+        "target": "asset",
+        "kind": "Asset",
+        "amount": "0",
+        "authorization": null,
+        "funded": false,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Approve payment",
+        "hash": "0xc72e918753caad68074c555724f3f5dc3bef79bc41a6404e2ceb1971e972854a",
+        "block": "77733973",
+        "timestamp": "1796503009",
+        "status": "success",
+        "target": "asset",
+        "kind": "Asset",
+        "amount": "0",
+        "authorization": null,
+        "funded": false,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Fund 100 rUSD order",
+        "hash": "0xbc9de4233ff965af30ce9ac35d1f9cb1b5210b5bf80e568e9710638c835f0ffe",
+        "block": "77733998",
+        "timestamp": "1796503034",
+        "status": "success",
+        "target": "vault",
+        "kind": "OrderFunded",
+        "amount": "100000000",
+        "authorization": null,
+        "funded": true,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "100000000",
+        "obligation": "40000000",
+        "adjusted": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "available": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Request 20 rUSD refund",
+        "hash": "0x7cee0d55cfaffb1086e08d290a66f2602402362cfab6ddd85d68d43e0e2df130",
+        "block": "77734014",
+        "timestamp": "1796503050",
+        "status": "success",
+        "target": "vault",
+        "kind": "RefundRequested",
+        "amount": "20000000",
+        "authorization": null,
+        "funded": true,
+        "refunded": "0",
+        "withdrawn": "0",
+        "vault": "100000000",
+        "obligation": "40000000",
+        "adjusted": [
+          "70000000",
+          "15000000",
+          "10000000",
+          "5000000"
+        ],
+        "available": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Refund 20 rUSD",
+        "hash": "0x811957cc72490e7d12c72177a340e44af855f468ad710202db912e3cc9025598",
+        "block": "77734032",
+        "timestamp": "1796503068",
+        "status": "success",
+        "target": "vault",
+        "kind": "Refunded",
+        "amount": "20000000",
+        "authorization": null,
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "0",
+        "vault": "80000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "56000000",
+          "12000000",
+          "8000000",
+          "4000000"
+        ],
+        "available": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Withdraw 42 rUSD as merchant",
+        "hash": "0x9db83f55300512dd85a1f1d374ea46487fd886f623950e9802928583263e0270",
+        "block": "77734048",
+        "timestamp": "1796503084",
+        "status": "success",
+        "target": "vault",
+        "kind": "Withdrawal",
+        "amount": "42000000",
+        "authorization": {
+          "input": 3,
+          "output": 1,
+          "circuit": 1
+        },
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "42000000",
+        "vault": "38000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "56000000",
+          "12000000",
+          "8000000",
+          "4000000"
+        ],
+        "available": [
+          "0",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "42000000",
+          "0",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Withdraw 9 rUSD as affiliate",
+        "hash": "0xd66b7ee6a093f2bce74a4c6be23c82ae4004ac0261f2ce998107c66328aae431",
+        "block": "77734063",
+        "timestamp": "1796503099",
+        "status": "success",
+        "target": "vault",
+        "kind": "Withdrawal",
+        "amount": "9000000",
+        "authorization": {
+          "input": 3,
+          "output": 1,
+          "circuit": 1
+        },
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "51000000",
+        "vault": "29000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "56000000",
+          "12000000",
+          "8000000",
+          "4000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "6000000",
+          "3000000"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "0",
+          "0"
+        ]
+      },
+      {
+        "label": "Withdraw 6 rUSD as creator",
+        "hash": "0x74177d904938f548729e8ee15cac6d545e6a3f9683f74bbb109fa2944eb69f20",
+        "block": "77734080",
+        "timestamp": "1796503116",
+        "status": "success",
+        "target": "vault",
+        "kind": "Withdrawal",
+        "amount": "6000000",
+        "authorization": {
+          "input": 3,
+          "output": 1,
+          "circuit": 1
+        },
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "57000000",
+        "vault": "23000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "56000000",
+          "12000000",
+          "8000000",
+          "4000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "3000000"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "0"
+        ]
+      },
+      {
+        "label": "Withdraw 3 rUSD as marketplace",
+        "hash": "0x9888480b8f9bebecc27072b078253608dea482aa5bda0206060d73c24a6a71a2",
+        "block": "77734094",
+        "timestamp": "1796503130",
+        "status": "success",
+        "target": "vault",
+        "kind": "Withdrawal",
+        "amount": "3000000",
+        "authorization": {
+          "input": 3,
+          "output": 1,
+          "circuit": 1
+        },
+        "funded": true,
+        "refunded": "20000000",
+        "withdrawn": "60000000",
+        "vault": "20000000",
+        "obligation": "20000000",
+        "adjusted": [
+          "56000000",
+          "12000000",
+          "8000000",
+          "4000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ]
+      },
+      {
+        "label": "Refund remaining 20 rUSD",
+        "hash": "0x745af938a955170b584e4aa6989e70a6c6398545ceea7dd65a260a7e862c12bd",
+        "block": "77734112",
+        "timestamp": "1796503148",
+        "status": "success",
+        "target": "vault",
+        "kind": "Refunded",
+        "amount": "20000000",
+        "authorization": null,
+        "funded": true,
+        "refunded": "40000000",
+        "withdrawn": "60000000",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ]
+      },
+      {
+        "label": "Close protection",
+        "hash": "0xcd997dd9b68361710eebabe9bb61ee7641c88849a8b9af18d31321d055d6ba7c",
+        "block": "77734138",
+        "timestamp": "1796503174",
+        "status": "success",
+        "target": "vault",
+        "kind": "ProtectionClosed",
+        "amount": "0",
+        "authorization": null,
+        "funded": true,
+        "refunded": "40000000",
+        "withdrawn": "60000000",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ]
+      },
+      {
+        "label": "Finalize settlement",
+        "hash": "0xa0f899cb8598575b8a85788096bb8504d1872b276d64a66a8b01df49e3c4b368",
+        "block": "77734164",
+        "timestamp": "1796503200",
+        "status": "success",
+        "target": "vault",
+        "kind": "Settled",
+        "amount": "0",
+        "authorization": null,
+        "funded": true,
+        "refunded": "40000000",
+        "withdrawn": "60000000",
+        "vault": "0",
+        "obligation": "0",
+        "adjusted": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ],
+        "available": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "paid": [
+          "42000000",
+          "9000000",
+          "6000000",
+          "3000000"
+        ]
+      }
+    ]
+  }
+]

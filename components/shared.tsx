@@ -11,7 +11,7 @@ import { describeError, useWallet } from "@/web/wallet";
 export const paths = {
   workspace: "/workspace/", checkout: "/checkout/", participants: "/participants/",
   inspect: "/inspect/", proof: "/proof/", developers: "/developers/",
-  attacks: "/attacks/", settlements: "/settlements/",
+  attacks: "/attacks/", settlements: "/settlements/", demo: "/demo/",
 };
 export function orderLink(path: string, id: bigint) {
   const query = new URLSearchParams({ order: id.toString() });
@@ -33,7 +33,7 @@ export function WalletControl({ wallet }: { wallet: Wallet }) {
 
 const navigation = [
   { title: "Commerce", links: [["workspace", "Merchant", "M3 8l7-4 7 4-7 4z M3 8v6l7 4 7-4V8 M10 12v6"], ["checkout", "Checkout", "M3 5h14v11H3z M3 8h14m-11 5h3"], ["participants", "Earnings", "M4 15v-4m4 4V8m4 7V6m4 9V4"]] },
-  { title: "Verification", links: [["settlements", "Settlements", "M4 5h12M4 10h12M4 15h12"], ["inspect", "Explorer", "M13 13l4 4 M14 9a5 5 0 1 1-10 0 5 5 0 0 1 10 0"], ["attacks", "Break Revora", "M10 3l6 3v4c0 3-2 5-6 7-4-2-6-4-6-7V6z M7 10l2 2 4-4"], ["proof", "Proof", "M4 4h12v12H4z M7 10l2 2 4-4"], ["developers", "Developers", "M7 6l-4 4 4 4m6-8 4 4-4 4 M11 5l-2 10"]] },
+  { title: "Verification", links: [["demo", "Interactive Demo", "M6 4l10 6-10 6z"], ["settlements", "Settlements", "M4 5h12M4 10h12M4 15h12"], ["inspect", "Explorer", "M13 13l4 4 M14 9a5 5 0 1 1-10 0 5 5 0 0 1 10 0"], ["attacks", "Break Revora", "M10 3l6 3v4c0 3-2 5-6 7-4-2-6-4-6-7V6z M7 10l2 2 4-4"], ["proof", "Proof", "M4 4h12v12H4z M7 10l2 2 4-4"], ["developers", "Developers", "M7 6l-4 4 4 4m6-8 4 4-4 4 M11 5l-2 10"]] },
 ] as const;
 
 export function AppShell({ children, title, introduction, screen, wallet }: {
