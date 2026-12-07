@@ -1,6 +1,6 @@
 # Problem validation and product origin
 
-Research rechecked December 6, 2026. Revora began as **ReturnSplit** with a simple principle: “When a sale is reversed, every commission should reverse correctly too.”
+Research rechecked December 7, 2026. Revora began as **ReturnSplit** with a simple principle: “When a sale is reversed, every commission should reverse correctly too.”
 
 A digital sale can pay a merchant, affiliate, creator, marketplace, or distributor. If a refund is due after proceeds have moved, paying the buyer and recovering the participants’ shares can become separate tasks. The merchant or platform may need to fund the refund while reconciling earlier payouts.
 
@@ -13,7 +13,7 @@ A digital sale can pay a merchant, affiliate, creator, marketplace, or distribut
 | [Simple Affiliate commission balance FAQ](https://help.simple-affiliate.com/en/articles/4800441-faq-why-did-my-affiliate-s-commission-decrease-or-go-negative) | Reversing a paid commission can make the affiliate’s total owed balance negative. Future earnings offset the balance. The FAQ also describes a referral confirmation delay as a preventive option. |
 | [Simple Affiliate manual reversal guide](https://help.simple-affiliate.com/en/articles/5159161-how-to-manually-reverse-a-referral) | A merchant can reverse a referral and deduct the commission from the affiliate balance. A referral reversal in the affiliate ledger leaves the Shopify refund as a separate action. The guide describes proportional commission adjustment when a partial refund is processed through Shopify. |
 
-The original Simple Affiliate Help Center URLs above returned HTTP 404 when fetched directly. Indexed copies identified the original guidance. The publisher’s current articles corroborate the negative-balance and refund behavior and provide live links. [Earnings and refund FAQ](https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#unpaid) · [Refunds, cancellations and manual reversals](https://simple-affiliate.com/pages/sc-faq/what-happens-to-a-commission-after-a-refund)
+Both original Simple Affiliate Help Center URLs returned HTTP 404 in the December 7 direct check. Indexed copies identified the original guidance. The publisher’s current articles corroborate the negative-balance and refund behavior and provide live links. [Earnings and refund FAQ](https://simple-affiliate.com/blogs/faqs/faq-what-do-the-earnings-figures-on-the-affiliate-dashboard-mean#unpaid) · [Refunds, cancellations and manual reversals](https://simple-affiliate.com/pages/sc-faq/what-happens-to-a-commission-after-a-refund)
 
 These sources establish mechanisms and examples of operational dependencies. They do not establish how common these cases are, how costly they are, or how often covered platforms lose money. Provider behavior depends on the payment flow and the account configuration. [Broader alternative and pilot research](../MARKET-RESEARCH.md)
 

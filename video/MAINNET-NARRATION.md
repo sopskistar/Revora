@@ -1,37 +1,43 @@
 # Revora mainnet demo narration
 
-Production script. Target runtime 2:48. One natural, confident professional male narrator. Read the opening in the first five seconds, then aim for about 135–150 words per minute. Leave room for receipt and chart holds. Pair with the [storyboard and sources](MAINNET-STORYBOARD.md).
-
-### 0:00–0:05 · The problem
-
 Revora protects customer refunds before shared revenue is withdrawn.
 
-### 0:05–0:31 · Why ReturnSplit became Revora
+A single sale can reward a merchant, an affiliate, a creator and a marketplace. But when the customer requests a refund, recovering those earnings can become a problem of its own.
 
-When everyone earns from a sale, why should the merchant cover the entire refund? That question started ReturnSplit. The problem shows up in real payment workflows. Some Stripe Connect reversals depend on the recipient’s balance. Adyen recommends explicit splits for partial refunds. Simple Affiliate can recover a paid commission through later earnings. We wanted each order to carry its own refund protection.
+In our 2026 research, Stripe documented balance-dependent transfer reversals. Adyen documented marketplace refund allocation, and Simple Affiliate explained how refunds after payout can leave affiliates with negative balances.
 
-### 0:31–0:52 · How the reserve works
+That raised a question. Why recover refundable money after it leaves, when we can protect it before withdrawal?
 
-The merchant sets the split, refund cap and window before checkout. As soon as the buyer pays, the vault protects the committed amount. Participants can withdraw earnings only while the reserve stays covered. When the merchant approves an eligible refund, the vault sends funds back and recalculates each share.
+That's why we built Revora.
 
-### 0:52–1:16 · Agreement #1
+Before checkout, merchants define revenue shares, refund limits and protection periods. The settlement vault keeps refundable funds protected, while participants can withdraw only what is safely available.
 
-Here’s Agreement One on X Layer. The buyer paid one hundred demo rUSD. The first refund reduced the merchant’s entitlement from seventy to fifty-six, and the other shares fell with it. The completed ledger shows forty returned to the buyer, sixty withdrawn by participants, and zero left in the vault.
+When an eligible refund is approved, the buyer receives their money and everyone's entitlement is recalculated according to the agreement.
 
-### 1:16–1:42 · Agreement #5
+Here's Revora running on X Layer mainnet.
 
-Agreement Five shows why the timing matters. On a hundred-unit payment, the first withdrawal was fifty-six. That left forty-four in the vault, including the full twenty-unit reserve. An eligible twenty-unit refund went back to the buyer after that withdrawal. The final record balances at twenty refunded, eighty withdrawn, and zero remaining.
+In Agreement One, the buyer funded one hundred rUSD. After refunds, participant earnings were recalculated. Forty rUSD returned to the buyer, sixty was withdrawn by beneficiaries, and the vault finished with zero remaining.
 
-### 1:42–2:04 · What TapeOut authorizes
+Every operation is recorded onchain and independently verifiable.
 
-X Layer gives anyone a way to check the order and its receipts. On withdrawal, the vault passes two checks to TapeOut’s Cerebr circuit one. Is the amount within the participant’s entitlement? Does the remaining vault still cover the refund? Solidity also enforces both limits and calculates the balances.
+But Revora goes beyond splitting refunds.
 
-### 2:04–2:26 · Mainnet and security evidence
+In Agreement Five, a beneficiary withdrew fifty-six rUSD from a hundred-unit payment. Forty-four remained in the vault, including the full twenty-unit refund reserve.
 
-Two X Layer RPCs independently verified five completed settlements, fifty successful transactions and ten TapeOut authorizations. The activity uses unbacked demonstration rUSD. Break Revora shows fourteen defensive cases on local and fork environments, including an attempted withdrawal that would leave the refund reserve short.
+When the eligible refund arrived, the money was still available. The buyer was refunded without compromising the committed reserve or requiring recovery of the earlier withdrawal.
 
-### 2:26–2:48 · Who it’s for
+X Layer makes each settlement independently verifiable. Before applicable withdrawals, Revora uses TapeOut's Cerebr circuit to verify that the requested amount respects participant entitlements and leaves the required refund reserve protected.
 
-Revora is built for creator marketplaces, affiliate platforms and digital stores that share proceeds. We’ll reach marketplaces through direct outreach and developer integrations, and test a usage-based settlement fee with pilot partners. The value is simple. Keep the buyer’s refund funded and give everyone a ledger they can verify.
+The smart contract also enforces these financial limits directly, preventing withdrawals that would undermine committed refund obligations.
+
+We have completed five mainnet settlements, fifty successful transactions and ten TapeOut authorizations, independently checked through two X Layer RPCs.
+
+Break Revora also exposes fourteen defensive security cases, including attempts to withdraw protected funds. Mainnet validation uses unbacked demonstration rUSD.
+
+Revora is built for affiliate platforms, creator marketplaces and digital stores where multiple participants share revenue.
+
+Our proposed business model combines usage-based settlement fees with marketplace integrations. We'll target marketplace operators and developer partners, helping them reduce refund reconciliation complexity and keep committed refund obligations funded.
+
+Revora.
 
 Split the revenue. Share the refund.

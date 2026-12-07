@@ -18,10 +18,12 @@ The first target is a digital asset, course or creator marketplace with at least
 
 ## Ecosystem and evidence
 
+[Standard settlement](https://revora-six-sand.vercel.app/settlements/#settlement-01) · [Partial refund](https://revora-six-sand.vercel.app/settlements/#settlement-02) · [Full refund](https://revora-six-sand.vercel.app/settlements/#settlement-03) · [Sequential refunds](https://revora-six-sand.vercel.app/settlements/#settlement-04) · [Reserve-protected payout](https://revora-six-sand.vercel.app/settlements/#settlement-05)
+
 - [Public website](https://revora-six-sand.vercel.app/) and [public GitHub repository](https://github.com/sopskistar/Revora).
 - [Cerebr processor](https://www.okx.com/web3/explorer/xlayer/address/0xB04EB79D1A5EECaabAAfF7B77d7c27578EE693FF), circuit ID 1. The contract invokes the circuit to combine participant entitlement and global reserve checks. It also checks both numerically in Solidity. [TapeOut evidence](TAPEOUT-INTEGRATION.md)
-- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public vault and rUSD asset are source-verified. Both official X Layer RPCs independently verified five mainnet settlements, 50 successful transaction receipts and 10 Cerebr authorizations. [Deployment and receipts](LIVE-SETTLEMENTS.md) The fork uses real upstream code and unbacked demo rUSD.
-- [Settlement inspector screenshots](evidence/design/after/) and [final demo storyboard](video/MAINNET-STORYBOARD.md) and [narration](video/MAINNET-NARRATION.md). The existing 2:52 recording covers the isolated fork. The final mainnet video is pending production acceptance. [Fork video reproduction](video/README.md)
+- [Latest mainnet read-only proof](evidence/xlayer-tapeout-final-proof.json), [test evidence](TEST-EVIDENCE.md) and [isolated-fork transactions](evidence/local-script-settlement.json). The public [vault](https://www.okx.com/web3/explorer/xlayer/address/0x950Da09A280FF074031dEaD65C704df760D1B914) and [rUSD asset](https://www.okx.com/web3/explorer/xlayer/address/0x390bC613b1856897b8cDa1138DbAC2BfFc20e525) are source-verified. Both official X Layer RPCs independently verified five mainnet settlements, 50 successful transaction receipts and 10 Cerebr authorizations. [Deployment and receipts](LIVE-SETTLEMENTS.md) The five orders total 430 rUSD paid, 140 refunded and 290 withdrawn, with zero left in the vault and zero outstanding reserves. Aggregate network fees were 0.000225764250813686 OKB. Mainnet validation uses unbacked demonstration rUSD. The amounts document protocol execution.
+- [Production screenshots](docs/screenshots/), [mainnet storyboard](video/MAINNET-STORYBOARD.md) and [approved narration](video/MAINNET-NARRATION.md). The final video URL is pending production and owner approval.
 
 ```mermaid
 flowchart LR
@@ -43,7 +45,7 @@ Potential additions include marketplace integration APIs, merchant subscriptions
 
 ## Scope and readiness
 
-Revora focuses on digital-product settlement. It excludes a full marketplace, fiat rails, lending, cross-chain transfers and dispute arbitration. It is tested on an X Layer fork and has live TapeOut read-only proof. All five mainnet settlements are independently verified. Final media and submission approval are pending. [Acceptance checklist](SUBMISSION.md) The official submission form is login-gated in the unauthenticated check. [Competition requirements](HACKATHON-REQUIREMENTS.md)
+Revora focuses on digital-product settlement. It excludes a full marketplace, fiat rails, lending, cross-chain transfers and dispute arbitration. It is tested on an X Layer fork and has live TapeOut read-only proof. All five mainnet settlements are independently verified. Final media and submission approval are pending. [Acceptance checklist](SUBMISSION.md) The [official submission form](https://forms.gle/EoDNbxQ65dev1wFd9) requires Google sign-in. The official deadline is December 7, 2026 at 23:59 UTC (December 8 at 00:59 WAT). [Competition requirements](HACKATHON-REQUIREMENTS.md)
 
 ## Judge verification
 
@@ -53,4 +55,4 @@ Revora focuses on digital-product settlement. It excludes a full marketplace, fi
 
 ## Defensive evidence
 
-[Break Revora](https://revora-six-sand.vercel.app/attacks/) presents 14 defensive cases from local and isolated fork verification. See the [reproducible security checks](ATTACKS.md). [Live Settlements](https://revora-six-sand.vercel.app/settlements/) links funded agreements to their actual inspector records and transaction receipts. The final video uses one professional male narrator throughout.
+[Break Revora](https://revora-six-sand.vercel.app/attacks/) presents 14 defensive cases from local and isolated fork verification. See the [reproducible security checks](ATTACKS.md). [Live Settlements](https://revora-six-sand.vercel.app/settlements/) links funded agreements to their actual inspector records and transaction receipts. The planned demo uses one professional male narrator throughout.

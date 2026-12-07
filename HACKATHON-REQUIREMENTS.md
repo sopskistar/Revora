@@ -1,6 +1,6 @@
 # OKX X Layer TapeOut Accelerate requirements
 
-Verified December 2 and rechecked December 5 and December 6, 2026 from the [official English event page](https://web3.okx.com/xlayer/build-x-series). The event instructions list December 7, 2026 at 23:59 UTC (December 8 at 00:59 WAT) and the terms and FAQ call the deadline provisional. The official page governs schedule changes.
+Verified December 2 and rechecked December 5, December 6 and December 7, 2026 from the [official English event page](https://web3.okx.com/xlayer/build-x-series). The event instructions list December 7, 2026 at 23:59 UTC (December 8 at 00:59 WAT) and the terms and FAQ call the deadline provisional. The official page governs schedule changes.
 
 | Item | Finding |
 | --- | --- |
@@ -18,4 +18,4 @@ Verified December 2 and rechecked December 5 and December 6, 2026 from the [offi
 | Description | Explain the product, who uses it, how to reach them, revenue model, why users would pay and why they would keep using it. |
 | Judging | User value and commercial potential, innovation, ecosystem use, product completeness and UX, and the demo video. |
 
-[Official Google Form](https://forms.gle/EoDNbxQ65dev1wFd9) redirected to Google Forms and returned HTTP 401 to unauthenticated requests on December 2 and December 5. Exact form fields and any additional materials are unverified. [Organizer support](https://t.me/%2B-7ouB60aYig2MmM1) should be reached through the link published on the event page. The official form has not been submitted.
+[Official Google Form](https://forms.gle/EoDNbxQ65dev1wFd9) redirected to Google Forms and returned HTTP 401 to unauthenticated requests on December 2, December 5 and December 7. Exact form fields and any additional materials are unverified. [Organizer support](https://t.me/%2B-7ouB60aYig2MmM1) should be reached through the link published on the event page. The official form has not been submitted.

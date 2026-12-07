@@ -90,3 +90,9 @@ The approval, refunds and withdrawals in the Foundry tests executed on a fork. T
 - `npm run test:model` passed all five checks, and the full Foundry X Layer fork run passed all 28 tests across four suites. `npm run security:verify` independently replayed all 14 Break Revora cases. `npm run build` and the TypeScript check passed.
 - The completed build passed both Playwright fork cases after the receipt index was present. An earlier concurrent run reached the inspector before that artifact was generated. Chromium against the built export read the five actual mainnet orders and checked all 44 operation links and timestamps, beneficiary amounts, final receipts and desktop, tablet and phone layouts.
 - The public Vercel release passed the nine-route Chromium sweep, all five detail pages, all 44 operation links and UTC timestamps, three viewport checks, and loading, empty, error, and recovery fixtures. [Production browser report](evidence/design/five-mainnet-settlements/browser.json)
+
+## December 7 public release
+
+- Fresh Chromium against the unauthenticated production domain returned HTTP 200 for nine routes and checked all five settlement timelines and inspector deep links. All 44 operation hashes, links and UTC timestamps matched the dual-RPC receipt evidence. Desktop, tablet and phone checks passed at 1440, 768 and 390 pixels. [Browser report](evidence/design/five-mainnet-settlements/browser-release-2026-12-07.json)
+- Browser-only fault injection against the public settlement page verified loading, RPC failure, index refresh, independent history retry and the empty state. Recovery used the actual read-only RPC.
+- GitHub's manually dispatched security workflow succeeded on the deployed application commit, `22c6effe0fa1143db25b6fb98f542178e73e369a`. [Security replay](https://github.com/sopskistar/Revora/actions/runs/47730290412)
